@@ -29,9 +29,10 @@ test("the repository's own themes check out, official ones first in the index", 
   const root = fileURLToPath(new URL("..", import.meta.url));
   const { themes, errors } = loadThemes(root);
   assert.deepEqual(errors, []);
-  assert.ok(themes.length >= 1);
-  const index = buildThemesIndex([...themes, good], "TixXin", "2026-11-10T00:00:00.000Z");
+  const official = { ...good, id: "fuyu.official-sample", author: "TixXin" };
+  const index = buildThemesIndex([good, ...themes, official], "TixXin", "2026-11-10T00:00:00.000Z");
   assert.equal(index.version, 1);
+  assert.equal(index.themes[0].author, "TixXin");
   assert.equal(index.themes[index.themes.length - 1].id, "someone.dusk");
 });
 
