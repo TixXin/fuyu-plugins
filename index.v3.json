@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1795862981,
-  "generatedAt": "2026-11-28T10:49:41Z",
-  "expires": "2026-12-05T10:49:41Z",
+  "serial": 1795949768,
+  "generatedAt": "2026-11-29T10:56:08Z",
+  "expires": "2026-12-06T10:56:08Z",
   "plugins": [
     {
       "name": "@fuyu/alarm",
