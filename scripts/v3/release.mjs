@@ -1,5 +1,7 @@
 // After a merge: publishes each built version as a GitHub release (the .fuyu,
-// its icon and screenshots) and assembles the unsigned index.v3.json. Runs in a
+// its icon and screenshots) and assembles the unsigned index.v3.json, with the
+// action versions the plan found (they need no release: the index points at the
+// file in this repository at the commit that brought it to main). Runs in a
 // job that can write releases but has no signing key and runs no author code: it
 // only checks the build job's files against their listed hashes and uploads them.
 //
@@ -15,6 +17,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFil
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { actionFiles } from "./lib/actions.mjs";
 import { bundleFiles } from "./lib/bundles.mjs";
 import { INDEX_FILE, currentRevoked, readTrust } from "./lib/documents.mjs";
 import { sha256File } from "./lib/listing.mjs";
@@ -111,9 +114,10 @@ export async function releaseAll({ plan, buildsDir, repo, target, runId, rehears
   const trust = readTrust(root);
   const revoked = currentRevoked(root, trust);
   const previous = readJson(path.join(root, INDEX_FILE));
-  const { doc, pending, bundleProblems } = assembleIndex({ submissions: validSubmissions(root), previous, released, now, revokedSerial: revoked?.serial ?? null, bundles: bundleFiles(root) });
+  const actions = { files: actionFiles(root).files, released: plan.actions ?? [] };
+  const { doc, pending, bundleProblems } = assembleIndex({ submissions: validSubmissions(root), previous, released, now, revokedSerial: revoked?.serial ?? null, bundles: bundleFiles(root), actions });
   failed.push(...bundleProblems);
-  return { doc, released: [...released.keys()], failed, pending };
+  return { doc, released: [...released.keys(), ...actions.released.map((action) => `${action.id}@${action.version}`)], failed, pending };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -139,6 +143,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const summary = [
     `### index.v3.json: serial ${result.doc.serial}, expires ${result.doc.expires}`,
     ...(result.doc.bundles ?? []).map((bundle) => `- Bundle ${bundle.id}: ${bundle.plugins.join(", ")}`),
+    `- Actions: ${(result.doc.actions ?? []).length}`,
     ...result.released.map((key) => `- Released ${key}`),
     ...result.failed.map((line) => `- ❌ ${line}`),
     ...plan.errors.map((line) => `- ❌ ${line}`),

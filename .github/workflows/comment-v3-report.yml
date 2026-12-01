@@ -3,7 +3,8 @@
 # may comment, on the check run's report artifact. The fork controls that
 # artifact, so scripts/v3/comment.mjs posts it only on the pull request whose
 # head is the commit that was checked, and flags pull requests that change
-# anything besides plugins/ and themes/ (their report came from their own code).
+# anything besides plugins/, themes/ and actions/ (their report came from their
+# own code).
 # Same-repository pull requests are commented on by the check itself.
 name: Comment the v3 report
 

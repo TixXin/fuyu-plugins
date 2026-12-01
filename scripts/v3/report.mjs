@@ -1,5 +1,6 @@
 // Puts a pull request's v3 results together: the plan's problems and notes, each
-// version's build and review, and a rehearsal of the index (assembled from what
+// version's build and review, each action's review (a red one fails the check),
+// and a rehearsal of the index (assembled from what
 // was built, signed with a throwaway key and opened as the island opens it).
 //
 //   node scripts/v3/report.mjs --plan <dir> --builds <dir> --out <dir> [--pr <number>] [--head-sha <sha>]
@@ -11,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { MARKER } from "./comment.mjs";
+import { actionFiles, actionSection, actionVersionEntry, publisherOf } from "./lib/actions.mjs";
 import { bundleFiles } from "./lib/bundles.mjs";
 import { INDEX_FILE } from "./lib/documents.mjs";
 import { assembleIndex, ephemeralTrust, indexText, releaseTag, signIndex, versionEntry } from "./lib/market-index.mjs";
@@ -53,17 +55,32 @@ function versionSection(build, status, listing, review) {
   return lines.join("\n");
 }
 
-/** Assembles the index the merge would produce and signs it with a throwaway key. */
-export function rehearseIndex(root, listings, { now = Date.now(), repo = "TixXin/fuyu-plugins" } = {}) {
+/**
+ * Assembles the index the merge would produce and signs it with a throwaway key.
+ * `actions` are the plan's reviewed actions; their entries point at a stand-in
+ * commit, since the one that brings them to main does not exist yet.
+ */
+export function rehearseIndex(root, listings, { now = Date.now(), repo = "TixXin/fuyu-plugins", actions = [] } = {}) {
   const previous = readJson(path.join(root, INDEX_FILE));
   const publishedAt = new Date(now).toISOString().replace(/\.\d{3}Z$/, "Z");
   const released = new Map(
     listings.map((listing) => [`${listing.name}@${listing.version}`, versionEntry(listing, { repo, tag: releaseTag(listing.name, listing.version), publishedAt, reviewedAt: publishedAt })]),
   );
-  const { doc, pending } = assembleIndex({ submissions: validSubmissions(root), previous, released, now, bundles: bundleFiles(root) });
+  const files = actionFiles(root).files;
+  const releasedActions = actions.map((action) => {
+    const { text } = files.find((item) => item.file === action.file);
+    return { id: action.id, publisher: publisherOf(action.file), entry: actionVersionEntry({ text, file: action.file, commit: "0".repeat(40), publishedAt, risk: action.summary.risk, repo }) };
+  });
+  const { doc, pending } = assembleIndex({ submissions: validSubmissions(root), previous, released, now, bundles: bundleFiles(root), actions: { files, released: releasedActions } });
   const { privateKey, trust } = ephemeralTrust();
   const { keyId } = signIndex(indexText(doc), privateKey, trust, { lastSerial: previous?.serial ?? null, now });
-  return { keyId, plugins: doc.plugins.length, versions: doc.plugins.reduce((sum, plugin) => sum + plugin.versions.length, 0), pending };
+  return {
+    keyId,
+    plugins: doc.plugins.length,
+    versions: doc.plugins.reduce((sum, plugin) => sum + plugin.versions.length, 0),
+    actions: (doc.actions ?? []).length,
+    pending,
+  };
 }
 
 export function buildReport({ plan, buildsDir, root = ROOT, now = Date.now() }) {
@@ -79,17 +96,22 @@ export function buildReport({ plan, buildsDir, root = ROOT, now = Date.now() }) 
     if (listing) listings.push(listing);
     sections.push(versionSection(build, status, listing, review));
   }
+  const actions = plan.actions ?? [];
+  for (const action of actions) {
+    if (action.tier === "red") ok = false;
+    sections.push(actionSection(action));
+  }
   let rehearsal = null;
-  if (plan.builds.length > 0 && ok) {
+  if ((plan.builds.length > 0 || actions.length > 0) && ok) {
     try {
-      const result = rehearseIndex(root, listings, { now });
-      rehearsal = `✅ 演练 / Rehearsal: 合入后的 \`index.v3.json\` 能组装（${result.plugins} 个插件、${result.versions} 个版本），用临时密钥 \`${result.keyId}\` 签名后按岛屿的规则打开通过 / the index this merge would produce assembles, and a throwaway key's signature opens as the island opens it.`;
+      const result = rehearseIndex(root, listings, { now, actions });
+      rehearsal = `✅ 演练 / Rehearsal: 合入后的 \`index.v3.json\` 能组装（${result.plugins} 个插件、${result.versions} 个版本、${result.actions} 个动作），用临时密钥 \`${result.keyId}\` 签名后按岛屿的规则打开通过 / the index this merge would produce assembles, and a throwaway key's signature opens as the island opens it.`;
     } catch (error) {
       ok = false;
       rehearsal = `❌ 演练 / Rehearsal: ${error.message}`;
     }
   }
-  const hasContent = plan.builds.length > 0 || plan.errors.length > 0 || plan.notes.length > 0;
+  const hasContent = plan.builds.length > 0 || actions.length > 0 || plan.errors.length > 0 || plan.notes.length > 0;
   const lines = [MARKER, "## 插件市场第 3 版 / Plugin market v3", ""];
   if (!hasContent) lines.push("这个 PR 没有第 3 版的提交 / No v3 submission in this pull request.");
   else {

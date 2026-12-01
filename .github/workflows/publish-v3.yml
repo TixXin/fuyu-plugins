@@ -1,15 +1,19 @@
-# Lists v3 plugin versions once a maintainer has approved and merged them, and
-# re-signs index.v3.json every day (the island treats it as expired after 7 days).
+# Lists v3 plugin and action versions once a maintainer has approved and merged
+# them, and re-signs index.v3.json every day (the island treats it as expired
+# after 7 days).
 #
 #   plan     which submitted versions index.v3.json lacks; signatures and official
-#            commits are checked again; when each version reached main is its review time
-#   build    no secrets, read-only token: each version is built and reviewed from its
+#            commits are checked again; when each version reached main is its review time.
+#            Action versions (actions/<user>/<name>.fuyu-action.json) are reviewed again
+#            here and need no build or release: the index points at the file at the
+#            commit that brought it to main, and that commit's time is when it was published
+#   build    plugins only. No secrets, read-only token: each version is built and reviewed from its
 #            commit like the pull request check did; a build error or a red review
 #            keeps it out
 #   release  may write releases, runs no plugin code: checks the build's files against
 #            their hashes, publishes one release per version (.fuyu, icon, screenshots),
 #            checks the public addresses and assembles the unsigned index, with the
-#            bundles of bundles/ whose plugins are all listed
+#            bundles of bundles/ whose plugins are all listed and the planned actions
 #   sign     the "release" environment's FUYU_INDEX_V3_SIGNING_KEY; installs nothing and
 #            loads only @fuyu/plugin-market, gets only the assembled index.v3.json
 #   push     the "ci-push" environment's deploy key, the one thing that may push to main
@@ -25,6 +29,7 @@ on:
     branches: [main]
     paths:
       - "plugins/v3/**"
+      - "actions/**"
       - "bundles/**"
       - "revoked.v3.json"
       - "revoked.v3.json.sig"

@@ -5,7 +5,9 @@
 #   v3-plan    checks the changed plugins/v3/<scope>/<name>.json files, author
 #              signatures (official plugins: the commit is on TixXin/fuyu's
 #              protected main), who may change what, bundles/<id>.json,
-#              revoked.v3.json and the trust root, and lists the versions to build
+#              revoked.v3.json and the trust root, and lists the versions to build;
+#              changed actions/<user>/<name>.fuyu-action.json files are reviewed
+#              here (no build) against the newest listed version
 #   v3-build   one job per version, treated as running hostile code: no secrets,
 #              read-only token, the author's commit fetched by id, dependencies
 #              from the npm registry without install scripts, built with the
@@ -14,7 +16,8 @@
 #   v3-report  puts it together, rehearses the index the merge would produce
 #              (signed with a throwaway key, opened as the island opens it),
 #              comments on the pull request (the "Comment the v3 report"
-#              workflow does it for forks) and fails on any problem or red review
+#              workflow does it for forks) and fails on any problem or red review,
+#              of a plugin or of an action
 # The main ruleset requires "check" and "v3-report".
 name: Check submission
 
