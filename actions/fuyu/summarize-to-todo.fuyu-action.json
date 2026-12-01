@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "@fuyu/summarize-to-todo",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "总结成待办",
+    "en": "Summarize to to-do"
+  },
+  "description": {
+    "zh-CN": "让 AI 把选中的文字总结成一句话，加到今天的待办，原文放进备注",
+    "en": "Has AI sum up the selection in one line and adds it to today's to-dos, with the full text as the note"
+  },
+  "icon": "list-plus",
+  "keywords": [
+    "待办",
+    "总结",
+    "AI",
+    "摘要",
+    "todo",
+    "summary",
+    "task"
+  ],
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "minLength": 20,
+    "maxLength": 20000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "id": "sum",
+      "type": "ai",
+      "task": "summarize",
+      "text": "{{input}}"
+    },
+    {
+      "type": "todo",
+      "title": "{{steps.sum|first-line|truncate:120}}",
+      "date": "{{today}}",
+      "note": "{{input}}"
+    },
+    {
+      "type": "show",
+      "text": {
+        "zh-CN": "已加到今天的待办：{{steps.sum|first-line}}",
+        "en": "Added to today: {{steps.sum|first-line}}"
+      }
+    }
+  ]
+}

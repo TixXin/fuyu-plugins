@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "@fuyu/translate-and-copy",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "翻译后复制",
+    "en": "Translate and copy"
+  },
+  "description": {
+    "zh-CN": "用翻译设置里的 AI 翻译选中的文字，译文直接放进剪贴板",
+    "en": "Translates the selection with the AI from your translation settings and puts the result on the clipboard"
+  },
+  "icon": "languages",
+  "keywords": [
+    "翻译",
+    "复制",
+    "剪贴板",
+    "AI",
+    "translate",
+    "copy",
+    "clipboard"
+  ],
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "maxLength": 20000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "id": "translated",
+      "type": "ai",
+      "task": "translate",
+      "text": "{{input}}"
+    },
+    {
+      "type": "copy",
+      "text": "{{steps.translated}}"
+    },
+    {
+      "type": "show",
+      "text": {
+        "zh-CN": "已复制：{{steps.translated}}",
+        "en": "Copied: {{steps.translated}}"
+      },
+      "actions": [
+        "paste"
+      ]
+    }
+  ]
+}

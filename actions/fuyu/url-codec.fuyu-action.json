@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "@fuyu/url-codec",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "网址编解码",
+    "en": "URL encode / decode"
+  },
+  "description": {
+    "zh-CN": "带 %XX 的文字解码成原文，其他文字编码成网址能用的格式，按输入自动判断方向",
+    "en": "Decodes text with %XX escapes and percent-encodes anything else, picking the direction from the input"
+  },
+  "icon": "link",
+  "keywords": [
+    "网址",
+    "URL",
+    "编码",
+    "解码",
+    "百分号",
+    "encode",
+    "decode",
+    "percent"
+  ],
+  "keyword": "urlc",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "maxLength": 100000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "id": "plain",
+      "type": "transform",
+      "op": "replace",
+      "text": "{{input|trim}}",
+      "pattern": "^[\\s\\S]*%[0-9A-Fa-f]{2}[\\s\\S]*$",
+      "replacement": ""
+    },
+    {
+      "id": "encoded",
+      "type": "transform",
+      "op": "url-encode",
+      "text": "{{steps.plain}}"
+    },
+    {
+      "id": "escaped",
+      "type": "transform",
+      "op": "replace",
+      "text": "{{input|trim}}",
+      "pattern": "^(?![\\s\\S]*%[0-9A-Fa-f]{2})[\\s\\S]*$",
+      "replacement": ""
+    },
+    {
+      "id": "decoded",
+      "type": "transform",
+      "op": "url-decode",
+      "text": "{{steps.escaped}}"
+    },
+    {
+      "type": "show",
+      "text": "{{steps.encoded}}{{steps.decoded}}",
+      "actions": [
+        "copy",
+        "paste"
+      ]
+    }
+  ]
+}

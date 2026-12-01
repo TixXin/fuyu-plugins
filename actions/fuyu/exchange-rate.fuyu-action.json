@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "id": "@fuyu/exchange-rate",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "查汇率",
+    "en": "Exchange rate"
+  },
+  "description": {
+    "zh-CN": "查两种货币今天的汇率，数据是欧洲央行每天的参考汇率，来自免密钥的 Frankfurter（frankfurter.dev）",
+    "en": "Looks up today's rate between two currencies: the European Central Bank's daily reference rates from Frankfurter (frankfurter.dev), no key needed"
+  },
+  "icon": "coins",
+  "keywords": [
+    "汇率",
+    "货币",
+    "外汇",
+    "换算",
+    "exchange",
+    "currency",
+    "rate",
+    "forex"
+  ],
+  "keyword": "fx",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "none"
+  },
+  "params": [
+    {
+      "id": "from",
+      "label": {
+        "zh-CN": "从",
+        "en": "From"
+      },
+      "type": "select",
+      "options": [
+        "USD",
+        "CNY",
+        "EUR",
+        "JPY",
+        "GBP",
+        "HKD",
+        "KRW",
+        "AUD",
+        "CAD",
+        "CHF",
+        "SGD",
+        "THB",
+        "INR"
+      ],
+      "default": "USD"
+    },
+    {
+      "id": "to",
+      "label": {
+        "zh-CN": "换成",
+        "en": "To"
+      },
+      "type": "select",
+      "options": [
+        "USD",
+        "CNY",
+        "EUR",
+        "JPY",
+        "GBP",
+        "HKD",
+        "KRW",
+        "AUD",
+        "CAD",
+        "CHF",
+        "SGD",
+        "THB",
+        "INR"
+      ],
+      "default": "CNY"
+    }
+  ],
+  "surfaces": [
+    "search",
+    "island"
+  ],
+  "steps": [
+    {
+      "id": "reply",
+      "type": "http",
+      "method": "GET",
+      "url": "https://api.frankfurter.dev/v2/rate/{{params.from|url}}/{{params.to|url}}",
+      "timeoutMs": 10000
+    },
+    {
+      "id": "rate",
+      "type": "transform",
+      "op": "json-get",
+      "text": "{{steps.reply}}",
+      "path": "rate"
+    },
+    {
+      "id": "date",
+      "type": "transform",
+      "op": "json-get",
+      "text": "{{steps.reply}}",
+      "path": "date"
+    },
+    {
+      "type": "show",
+      "text": {
+        "zh-CN": "1 {{params.from}} = {{steps.rate}} {{params.to}}（{{steps.date}}，欧洲央行）",
+        "en": "1 {{params.from}} = {{steps.rate}} {{params.to}} ({{steps.date}}, ECB)"
+      },
+      "actions": [
+        "copy"
+      ]
+    }
+  ]
+}
