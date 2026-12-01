@@ -140,6 +140,24 @@ PR 会自动检查：
    - 维护者写进 `market/v3/trusted-authors.json` 的信任作者，自己作用域的首次上架和 🟡 黄档也自动批准；换密钥、换仓库或文件夹仍要维护者批。
 6. 维护者批准并合入后，市场重新构建这个版本，发到本仓库的 Releases（标签 `v3.<作用域>.<名字>@<版本>`，附件是 `.fuyu`、图标和截图），几分钟后签名的 `index.v3.json` 更新。岛屿在上架 3 天后才自动更新到它（冷静期）；维护者标了紧急的版本不等。
 
+## 提交动作（`.fuyu-action.json`）
+
+「动作」是浮屿里不写代码、由几个步骤拼成的小功能（例如「选中文字 → 在 GitHub 搜索」），格式见 [动作格式](https://github.com/TixXin/fuyu/blob/main/docs/architecture/plugins/actions.md)。动作**不用构建、不用发 Release、不用提交号**：PR 里的文件就是动作本身。
+
+1. 在浮屿的 设置 → 动作 里做好并试过，用「导出文件」得到 `.fuyu-action.json`。
+2. 开 PR，新增或修改一个文件 `actions/<你的 GitHub 用户名>/<名字>.fuyu-action.json`：
+   - 文件里的 `id` 必须是 `@<GitHub 用户名的小写>/<名字>`，和文件位置对上，例如 `actions/someone/search-github.fuyu-action.json` 里是 `"id": "@someone/search-github"`；
+   - 文件必须是**两格缩进的 JSON，结尾一个换行**（「导出文件」就是这样写的）。上架后岛上会按 SHA-256 认出它是哪个版本，所以格式不能随手改；
+   - 只能改自己用户名下的文件夹；别人文件夹下的文件、`actions/fuyu/`（官方 `@fuyu/*` 动作）和删除动作只有维护者能做；
+   - 发新版本：直接改这个文件，把 `version` 调高。已经上架的版本不会变，也不能用同一个版本号换内容。
+3. PR 检查校验格式，推出风险等级和「它会做什么」（连哪些域名、调哪些插件、用不用 AI、出现在哪些入口），和当前已上架的最新版本对比后分档，贴在 PR 上：
+   - 🟢 绿：只有无 / 低风险步骤，而且和上一版比没有多连域名、多调插件或多用 AI；
+   - 🟡 黄：有中风险步骤（联网、AI、调插件命令），或者第一次上架，或者比上一版多了域名、插件或 AI。维护者要逐条看过再批准；
+   - 🔴 红：不会上架，检查失败。包括格式校验没过（网址的域名必须写死，例如 `https://{{input}}/x` 不行）、文件不是两格缩进的 JSON、`id` 和文件位置对不上、版本号不比上一版新、**带「运行程序」（`run`）步骤：市场第一版不收**（本地自己建的和用文件分享的动作可以用）。
+4. 本仓库的协作者和信任作者（`market/v3/trusted-authors.json`）更新**自己已上架的动作**、PR 只改了自己文件夹下的动作文件、而且是 🟢 绿：检查通过后由 `Approve routine v3 updates` 自动批准，作者自己合入。🟡 黄和 🔴 红都要维护者手动处理，信任作者也一样。
+5. 合入后市场把这个版本写进签名的 `index.v3.json`，地址钉在把它带进 `main` 的那个提交上，所以内容不会再变。岛屿在它进 `main` **3 天后**才自动更新到它（冷静期，和插件一样）。
+6. 有问题的动作由维护者写进 `revoked.v3.json` 的 `actions` 撤销。
+
 ---
 
 套装（`bundles/<id>.json`，市场页上「一次装上几个」的那一行）由维护者维护，目前只收官方插件，不接受第三方提交；想推荐一组搭配，开 issue 说明。
@@ -157,6 +175,8 @@ PR 会自动检查：
 5. New versions: just publish a new release. The index is rebuilt on a schedule that GitHub runs every few hours rather than every hour (sometimes over 10), and islands check the market every 6 hours, so expect about half a day. Updates that ask for new permissions, add a webview page, change the runtime or do not match the source at their tag wait for a maintainer, who approves them with `"approved": "<version>"`.
 
 v3 plugins (`@scope/name`, `.fuyu` packages) need no release of your own: run `npx fuyu-plugin keygen` once, push the version to your repository (dependencies only from registry.npmjs.org, locked by `package-lock.json`; the market runs `npm ci --ignore-scripts`), run `npx fuyu-plugin sign --commit <sha>`, and open a pull request that adds its `version`, `repository`, `commit` and `authorSignature` as one line of `versions` in `plugins/v3/<scope>/<name>.json` (scope = the lowercase owner of the repository, which you must own). The check builds that commit with pinned tools and no secrets, compares it with the last listed version and posts a green, yellow or red report; red is never listed. Once a maintainer approves and merges, the market rebuilds it, publishes it to this repository's releases and signs `index.v3.json`; islands update to it by themselves 3 days later.
+
+Actions (no-code step files, `.fuyu-action.json`) need no build, release or commit id: open a pull request that adds or changes `actions/<your GitHub login>/<name>.fuyu-action.json`, whose `id` is `@<login in lowercase>/<name>`. The file must be JSON indented by two spaces with one newline at the end (what the island's Export file writes); bump `version` for each new version. You may change only your own folder; `actions/fuyu/` (official `@fuyu/*` actions) and removals are for maintainers. The check reviews the file against the newest listed version: green (no or low-risk steps, nothing new to connect to, call or ask AI), yellow (medium-risk steps, a first listing, or new domains, plugins or AI; a maintainer reads it) or red (not listed: fails the format check, including a domain that is not written out such as `https://{{input}}/x`, is not two-space JSON, has an id that does not match its place, is not a newer version, or has a `run` step, which the market does not take yet). Collaborators' and trusted authors' green updates of their own listed actions are approved automatically. Once merged, the index lists the file at the commit that brought it to main, and islands update to it 3 days later.
 
 Bundles (`bundles/<id>.json`, the sets the market page installs in one go) are kept by the maintainers and hold only official plugins for now; they are not open to submissions. To suggest one, open an issue.
 

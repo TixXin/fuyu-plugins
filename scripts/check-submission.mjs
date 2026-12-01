@@ -24,8 +24,8 @@ import { revokedErrors } from "./sign.mjs";
 
 const MAINTAINERS = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const SUBMISSION_FILE = /^plugins\/[^/]+\.json$/;
-/** v3 submissions (plugins/v3/<scope>/<name>.json) are checked by scripts/v3/plan.mjs. */
-const V3_SUBMISSION = /^plugins\/v3\//;
+/** v3 submissions (plugins/v3/<scope>/<name>.json) and actions (actions/<user>/<name>.fuyu-action.json) are checked by scripts/v3/plan.mjs. */
+const V3_SUBMISSION = /^(plugins\/v3|actions)\//;
 
 function git(args) {
   const result = spawnSync("git", args, { encoding: "utf8" });

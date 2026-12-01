@@ -7,7 +7,8 @@
 // check run's artifact: the number and text are the fork's to choose, so the
 // comment goes only to the pull request whose head is the commit that was
 // checked, and a pull request that changes the market's own scripts or
-// workflows is flagged, because its report came from its own code.
+// workflows is flagged, because its report came from its own code (anything
+// outside plugins/, themes/ and actions/).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,7 @@ import { parseArgs } from "node:util";
 import { api } from "../lib/github.mjs";
 
 export const MARKER = "<!-- fuyu-market-v3-report -->";
-const SUBMISSION_PATHS = /^(plugins|themes)\//;
+const SUBMISSION_PATHS = /^(plugins|themes|actions)\//;
 const BOT = "github-actions[bot]";
 
 export async function all(request, url) {
@@ -39,7 +40,7 @@ export async function postReport({ repo, number, headSha, body, request = api })
   const files = await all(request, `/repos/${repo}/pulls/${number}/files`);
   const outside = files.map((file) => file.filename).filter((name) => !SUBMISSION_PATHS.test(name));
   const warning = outside.length
-    ? `> ⚠️ 这个 PR 还改了 ${outside.slice(0, 5).map((name) => `\`${name}\``).join("、")}${outside.length > 5 ? ` 等 ${outside.length} 个文件` : ""}：下面的报告由 PR 自己的代码生成，不能当作市场的结论。 / This pull request also changes files outside plugins/ and themes/, so the report below was made by its own code and proves nothing.\n\n`
+    ? `> ⚠️ 这个 PR 还改了 ${outside.slice(0, 5).map((name) => `\`${name}\``).join("、")}${outside.length > 5 ? ` 等 ${outside.length} 个文件` : ""}：下面的报告由 PR 自己的代码生成，不能当作市场的结论。 / This pull request also changes files outside plugins/, themes/ and actions/, so the report below was made by its own code and proves nothing.\n\n`
     : "";
   const text = body.replace(MARKER, `${MARKER}\n${warning}`.trimEnd() + "\n");
   const comments = await all(request, `/repos/${repo}/issues/${number}/comments`);
