@@ -1,6 +1,8 @@
 // Decides which plugin versions to build, and checks everything that needs no
 // build: submission files, author signatures, who may change what, official
-// commits, bundles, revoked.v3.json and the trust root.
+// commits, bundles, revoked.v3.json and the trust root. Actions
+// (actions/<user>/<name>.fuyu-action.json) need no build: they are reviewed
+// here and listed in the plan's "actions".
 //
 //   node scripts/v3/plan.mjs --mode pr --out <dir>       a pull request (BASE_SHA, PR_AUTHOR, AUTHOR_ASSOCIATION)
 //   node scripts/v3/plan.mjs --mode publish --out <dir>  the branch as it is: versions not yet in index.v3.json
@@ -11,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { api } from "../lib/github.mjs";
+import { pendingActions, planActionChanges } from "./lib/actions.mjs";
 import { BUNDLES_DIR, BUNDLE_FILE_PATTERN, listedBundles } from "./lib/bundles.mjs";
 import { INDEX_FILE, REVOKED_FILE, TRUST_FILE, parseTrust, revokedChangeProblems, signatureFile, trustProblems } from "./lib/documents.mjs";
 import { changedFiles, fileAt, firstAddedAt } from "./lib/git.mjs";
@@ -149,11 +152,19 @@ export async function planPullRequest(root, { base, author, association, request
     errors.push(...problems);
     if (problems.length === 0) notes.push({ name: REVOKED_FILE, lines: ["Signed by a revocation key; entries only grow."] });
   }
-  return { mode: "pr", errors, notes: notes.filter((note) => note.lines.length > 0), builds };
+  let actions = [];
+  if (changes.some(({ file }) => file.startsWith("actions/"))) {
+    const index = parse(fileAt(base, INDEX_FILE, root), INDEX_FILE, errors);
+    const planned = planActionChanges(root, { base, changes, author, maintainer, index });
+    errors.push(...planned.errors);
+    notes.push(...planned.notes);
+    actions = planned.actions;
+  }
+  return { mode: "pr", errors, notes: notes.filter((note) => note.lines.length > 0), builds, actions };
 }
 
 /** The branch as it is: every submitted version that index.v3.json does not list yet. */
-export async function planPublish(root, { request = api, now = Date.now() } = {}) {
+export async function planPublish(root, { request = api, now = Date.now(), repo = process.env.GITHUB_REPOSITORY || undefined } = {}) {
   const errors = [];
   const notes = [];
   const builds = [];
@@ -192,7 +203,10 @@ export async function planPublish(root, { request = api, now = Date.now() } = {}
     }
     notes.push({ name: submission.name, lines: pending.map((line) => `To list: ${line.version} (${line.commit}).`) });
   }
-  return { mode: "publish", errors, notes, builds };
+  const actions = pendingActions(root, { index, repo });
+  errors.push(...actions.errors);
+  notes.push(...actions.notes);
+  return { mode: "publish", errors, notes, builds, actions: actions.actions };
 }
 
 export function writePlan(plan, out) {
@@ -219,4 +233,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const error of written.errors) console.error(`error: ${error}`);
   for (const build of written.builds) console.log(`build ${build.id}: ${build.name} ${build.version} (${build.commit})${build.previous ? `, compared with ${build.previous.version}` : ""}`);
   if (written.builds.length === 0) console.log("Nothing to build.");
+  for (const action of written.actions ?? []) console.log(`action ${action.id} ${action.version}: ${action.tier}`);
 }

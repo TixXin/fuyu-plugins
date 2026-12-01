@@ -76,7 +76,9 @@ const describe = (problems) => (problems?.length ? `: ${problems.map((item) => `
 /**
  * Problems with a change to revoked.v3.json: it must be signed by a revocation key
  * of the base's trust root, its serial must grow, and entries and withdrawals are
- * only ever added, never changed or dropped.
+ * only ever added, never changed or dropped. "actions" (revoked market actions,
+ * "name" being the action id) follows the same rules as "entries", and an id
+ * moved from one list to the other counts as changed.
  */
 export function revokedChangeProblems({ before, beforeSignature, after, afterSignature, trust, now = Date.now() }) {
   if (after == null) return before == null ? [] : [`${REVOKED_FILE} cannot be removed.`];
@@ -90,8 +92,9 @@ export function revokedChangeProblems({ before, beforeSignature, after, afterSig
   if (!previous || previous.status === "rejected") return [];
   const errors = [];
   if (opened.doc.serial === previous.doc.serial && after !== before) errors.push(`${REVOKED_FILE}: a changed list needs a higher serial.`);
-  const entries = new Map(opened.doc.entries.map((entry) => [entry.id, entry]));
-  for (const entry of previous.doc.entries) {
+  const all = (doc) => [...doc.entries.map((entry) => ({ ...entry, list: "entries" })), ...(doc.actions ?? []).map((entry) => ({ ...entry, list: "actions" }))];
+  const entries = new Map(all(opened.doc).map((entry) => [entry.id, entry]));
+  for (const entry of all(previous.doc)) {
     if (!entries.has(entry.id)) errors.push(`${REVOKED_FILE}: entry ${entry.id} was dropped; entries are never removed (withdraw it instead).`);
     else if (JSON.stringify(entries.get(entry.id)) !== JSON.stringify(entry)) errors.push(`${REVOKED_FILE}: entry ${entry.id} changed; an id keeps its first content (use a new id).`);
   }

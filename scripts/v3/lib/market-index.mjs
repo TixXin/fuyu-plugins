@@ -3,6 +3,7 @@
 // hash, publish time) carry over from the previous index, so a listed version
 // never changes; only "urgent" follows what the maintainers currently say.
 import { generateKeyPairSync } from "node:crypto";
+import { assembleActions } from "./actions.mjs";
 import { listedBundles } from "./bundles.mjs";
 import { loadMarket } from "./tools.mjs";
 import { OFFICIAL_REPOSITORY, compareVersions, isOfficialName, ownerOf, parseName } from "./submission.mjs";
@@ -55,9 +56,13 @@ export function versionEntry(listing, { repo, tag, publishedAt, reviewedAt }) {
  * are neither are left out and returned in `pending`. `bundles` are the bundle
  * files ({ file, text }); one with a problem is left out and reported in
  * `bundleProblems`, and with none listed the index has no "bundles" at all.
+ * `actions` are the action files on the branch ({ file, id }) and the action
+ * versions released in this run ([{ id, publisher, entry }]); listed action
+ * versions carry over from the previous index (see lib/actions.mjs), and with
+ * none the index has no "actions".
  * Throws when the result does not pass the island's own validation.
  */
-export function assembleIndex({ submissions, previous = null, released = new Map(), now = Date.now(), revokedSerial = null, bundles = [] }) {
+export function assembleIndex({ submissions, previous = null, released = new Map(), now = Date.now(), revokedSerial = null, bundles = [], actions = { files: [], released: [] } }) {
   const before = new Map((previous?.plugins ?? []).map((plugin) => [plugin.name, plugin]));
   const plugins = [];
   const pending = [];
@@ -87,6 +92,7 @@ export function assembleIndex({ submissions, previous = null, released = new Map
     });
   }
   const chosen = listedBundles(bundles, new Set(plugins.map((plugin) => plugin.name)));
+  const listedActions = assembleActions({ files: actions.files, previous, released: actions.released });
   const doc = {
     format: market.FORMAT,
     serial: Math.max(Math.floor(now / 1000), (previous?.serial ?? 0) + 1),
@@ -95,6 +101,7 @@ export function assembleIndex({ submissions, previous = null, released = new Map
     ...(revokedSerial == null ? {} : { revokedSerial }),
     plugins,
     ...(chosen.bundles.length > 0 ? { bundles: chosen.bundles } : {}),
+    ...(listedActions.length > 0 ? { actions: listedActions } : {}),
   };
   const problems = market.validateIndex(doc);
   if (problems.length > 0) throw new Error(`the assembled index is not valid:\n${problems.map((item) => `${item.path} ${item.message}`).join("\n")}`);
