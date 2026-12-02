@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "@fuyu/json-format",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "JSON 格式化",
+    "en": "Format JSON"
+  },
+  "description": {
+    "zh-CN": "把 JSON 整理成两格缩进，可以复制或粘贴回去",
+    "en": "Indents JSON by two spaces, ready to copy or paste back"
+  },
+  "icon": "braces",
+  "keywords": [
+    "JSON",
+    "格式化",
+    "美化",
+    "缩进",
+    "format",
+    "pretty",
+    "indent"
+  ],
+  "keyword": "json",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "match": "json"
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "id": "formatted",
+      "type": "transform",
+      "op": "json-format",
+      "text": "{{input}}"
+    },
+    {
+      "type": "show",
+      "text": "{{steps.formatted}}",
+      "actions": [
+        "copy",
+        "paste"
+      ]
+    }
+  ]
+}

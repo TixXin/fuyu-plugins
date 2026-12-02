@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "@fuyu/github-search",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "用 GitHub 搜",
+    "en": "Search with GitHub"
+  },
+  "description": {
+    "zh-CN": "在 GitHub 上搜选中的文字：代码、仓库、issue",
+    "en": "Search GitHub for the selected text: code, repositories and issues"
+  },
+  "icon": "search-code",
+  "keywords": [
+    "GitHub",
+    "搜索",
+    "代码",
+    "仓库",
+    "search",
+    "code",
+    "repository"
+  ],
+  "keyword": "gh",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "maxLength": 2000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "type": "openUrl",
+      "url": "https://github.com/search?q={{input|url}}"
+    }
+  ]
+}

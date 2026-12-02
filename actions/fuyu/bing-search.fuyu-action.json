@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "@fuyu/bing-search",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "用必应搜",
+    "en": "Search with Bing"
+  },
+  "description": {
+    "zh-CN": "用必应搜选中的文字，在浏览器里打开结果",
+    "en": "Search Bing for the selected text and open the results in the browser"
+  },
+  "icon": "search",
+  "keywords": [
+    "必应",
+    "Bing",
+    "搜索",
+    "网页",
+    "search",
+    "web"
+  ],
+  "keyword": "bing",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "maxLength": 2000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "type": "openUrl",
+      "url": "https://www.bing.com/search?q={{input|url}}"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "@fuyu/base64",
+  "version": "1.0.0",
+  "title": {
+    "zh-CN": "Base64 编解码",
+    "en": "Base64 encode / decode"
+  },
+  "description": {
+    "zh-CN": "像 Base64 的文字解码成原文，其他文字编码成 Base64，按输入自动判断方向",
+    "en": "Decodes text that looks like Base64 and encodes anything else, picking the direction from the input"
+  },
+  "icon": "binary",
+  "keywords": [
+    "Base64",
+    "编码",
+    "解码",
+    "转换",
+    "encode",
+    "decode"
+  ],
+  "keyword": "b64",
+  "engines": {
+    "fuyu": ">=0.3.15-beta.4"
+  },
+  "accepts": {
+    "input": "text",
+    "maxLength": 100000
+  },
+  "surfaces": [
+    "selection",
+    "clipboard",
+    "search"
+  ],
+  "steps": [
+    {
+      "id": "plain",
+      "type": "transform",
+      "op": "replace",
+      "text": "{{input|trim}}",
+      "pattern": "^(?=[\\s\\S]{8})(?=[^A-Za-z]*[A-Za-z])(?=[^0-9+/=]*[0-9+/=])(?:[A-Za-z0-9+/]{4})+(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+      "replacement": ""
+    },
+    {
+      "id": "encoded",
+      "type": "transform",
+      "op": "base64-encode",
+      "text": "{{steps.plain}}"
+    },
+    {
+      "id": "packed",
+      "type": "transform",
+      "op": "replace",
+      "text": "{{input|trim}}",
+      "pattern": "^(?!(?=[\\s\\S]{8})(?=[^A-Za-z]*[A-Za-z])(?=[^0-9+/=]*[0-9+/=])(?:[A-Za-z0-9+/]{4})+(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$)[\\s\\S]*$",
+      "replacement": ""
+    },
+    {
+      "id": "decoded",
+      "type": "transform",
+      "op": "base64-decode",
+      "text": "{{steps.packed}}"
+    },
+    {
+      "type": "show",
+      "text": "{{steps.encoded}}{{steps.decoded}}",
+      "actions": [
+        "copy",
+        "paste"
+      ]
+    }
+  ]
+}
