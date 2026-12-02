@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796162583,
-  "generatedAt": "2026-12-01T22:03:03Z",
-  "expires": "2026-12-08T22:03:03Z",
+  "serial": 1796186166,
+  "generatedAt": "2026-12-02T04:36:06Z",
+  "expires": "2026-12-09T04:36:06Z",
   "plugins": [
     {
       "name": "@fuyu/alarm",
@@ -4608,6 +4608,369 @@
         "@fuyu/todo-digest"
       ],
       "onboarding": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "@fuyu/base64",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/base64.fuyu-action.json",
+          "sha256": "abfea821e8c053420a967330841d4b4751eca62a1b8971c3df0b50fa24883da2",
+          "size": 1721,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "none",
+          "title": {
+            "zh-CN": "Base64 编解码",
+            "en": "Base64 encode / decode"
+          },
+          "description": {
+            "zh-CN": "像 Base64 的文字解码成原文，其他文字编码成 Base64，按输入自动判断方向",
+            "en": "Decodes text that looks like Base64 and encodes anything else, picking the direction from the input"
+          },
+          "icon": "binary",
+          "keywords": [
+            "Base64",
+            "编码",
+            "解码",
+            "转换",
+            "encode",
+            "decode"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/bing-search",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/bing-search.fuyu-action.json",
+          "sha256": "9d17c18ac8a81a462726d24fe4e68a20b0670d7dd70e9b1f56a4417fde53eb32",
+          "size": 760,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "low",
+          "title": {
+            "zh-CN": "用必应搜",
+            "en": "Search with Bing"
+          },
+          "description": {
+            "zh-CN": "用必应搜选中的文字，在浏览器里打开结果",
+            "en": "Search Bing for the selected text and open the results in the browser"
+          },
+          "icon": "search",
+          "keywords": [
+            "必应",
+            "Bing",
+            "搜索",
+            "网页",
+            "search",
+            "web"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/exchange-rate",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/exchange-rate.fuyu-action.json",
+          "sha256": "d4c957174a1d7c69e56b529b4a8652ac2046227d18408e7099e3d30a96f2ed83",
+          "size": 2321,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "medium",
+          "title": {
+            "zh-CN": "查汇率",
+            "en": "Exchange rate"
+          },
+          "description": {
+            "zh-CN": "查两种货币今天的汇率，数据是欧洲央行每天的参考汇率，来自免密钥的 Frankfurter（frankfurter.dev）",
+            "en": "Looks up today's rate between two currencies: the European Central Bank's daily reference rates from Frankfurter (frankfurter.dev), no key needed"
+          },
+          "icon": "coins",
+          "keywords": [
+            "汇率",
+            "货币",
+            "外汇",
+            "换算",
+            "exchange",
+            "currency",
+            "rate",
+            "forex"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/github-search",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/github-search.fuyu-action.json",
+          "sha256": "26af64603817e09ba5e7471ff33b8e6850b324d1ec61b74fe00d85663a472418",
+          "size": 786,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "low",
+          "title": {
+            "zh-CN": "用 GitHub 搜",
+            "en": "Search with GitHub"
+          },
+          "description": {
+            "zh-CN": "在 GitHub 上搜选中的文字：代码、仓库、issue",
+            "en": "Search GitHub for the selected text: code, repositories and issues"
+          },
+          "icon": "search-code",
+          "keywords": [
+            "GitHub",
+            "搜索",
+            "代码",
+            "仓库",
+            "search",
+            "code",
+            "repository"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/json-format",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/json-format.fuyu-action.json",
+          "sha256": "7adad698e0e8985cdb327d4a910f4d7078433fec816f58d72bcb1ba313665b0d",
+          "size": 916,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "none",
+          "title": {
+            "zh-CN": "JSON 格式化",
+            "en": "Format JSON"
+          },
+          "description": {
+            "zh-CN": "把 JSON 整理成两格缩进，可以复制或粘贴回去",
+            "en": "Indents JSON by two spaces, ready to copy or paste back"
+          },
+          "icon": "braces",
+          "keywords": [
+            "JSON",
+            "格式化",
+            "美化",
+            "缩进",
+            "format",
+            "pretty",
+            "indent"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/summarize-to-todo",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/summarize-to-todo.fuyu-action.json",
+          "sha256": "d63b4d5d130006d30de51d99ddbbcfcc8770553c83bb1806e5c6f7e4c1c158ff",
+          "size": 1190,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "medium",
+          "title": {
+            "zh-CN": "总结成待办",
+            "en": "Summarize to to-do"
+          },
+          "description": {
+            "zh-CN": "让 AI 把选中的文字总结成一句话，加到今天的待办，原文放进备注",
+            "en": "Has AI sum up the selection in one line and adds it to today's to-dos, with the full text as the note"
+          },
+          "icon": "list-plus",
+          "keywords": [
+            "待办",
+            "总结",
+            "AI",
+            "摘要",
+            "todo",
+            "summary",
+            "task"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/timestamp-convert",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/timestamp-convert.fuyu-action.json",
+          "sha256": "dc6e2c8079d19964007972a727e0c5e539c5e4012eb7b358e2030fa3ff183325",
+          "size": 2071,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "none",
+          "title": {
+            "zh-CN": "时间戳互转",
+            "en": "Timestamp ⇄ date"
+          },
+          "description": {
+            "zh-CN": "Unix 时间戳（秒或毫秒）换成本地时间，日期换成秒级时间戳，按输入自动判断方向",
+            "en": "Turns a Unix timestamp (seconds or milliseconds) into local time, or a date into a timestamp in seconds, picking the direction from the input"
+          },
+          "icon": "calendar-clock",
+          "keywords": [
+            "时间戳",
+            "日期",
+            "时间",
+            "转换",
+            "timestamp",
+            "date",
+            "unix",
+            "epoch"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/translate-and-copy",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/translate-and-copy.fuyu-action.json",
+          "sha256": "4492ab05906d2e1ff6f6c124b5f6781c98d720e7f286d9e81a370759b3dfd804",
+          "size": 1119,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "medium",
+          "title": {
+            "zh-CN": "翻译后复制",
+            "en": "Translate and copy"
+          },
+          "description": {
+            "zh-CN": "用翻译设置里的 AI 翻译选中的文字，译文直接放进剪贴板",
+            "en": "Translates the selection with the AI from your translation settings and puts the result on the clipboard"
+          },
+          "icon": "languages",
+          "keywords": [
+            "翻译",
+            "复制",
+            "剪贴板",
+            "AI",
+            "translate",
+            "copy",
+            "clipboard"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/url-codec",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "firstPublishedAt": "2026-12-02T04:35:40Z",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "url": "https://raw.githubusercontent.com/TixXin/fuyu-plugins/4fff4e9b27318cd4177c3500c0bda4562de32f7e/actions/fuyu/url-codec.fuyu-action.json",
+          "sha256": "165788c0248124bb01399803ff38985ebc0279c7766caa8fc86fcb1861ef72ca",
+          "size": 1571,
+          "engines": {
+            "fuyu": ">=0.3.15-beta.4"
+          },
+          "risk": "none",
+          "title": {
+            "zh-CN": "网址编解码",
+            "en": "URL encode / decode"
+          },
+          "description": {
+            "zh-CN": "带 %XX 的文字解码成原文，其他文字编码成网址能用的格式，按输入自动判断方向",
+            "en": "Decodes text with %XX escapes and percent-encodes anything else, picking the direction from the input"
+          },
+          "icon": "link",
+          "keywords": [
+            "网址",
+            "URL",
+            "编码",
+            "解码",
+            "百分号",
+            "encode",
+            "decode",
+            "percent"
+          ],
+          "publishedAt": "2026-12-02T04:35:40Z",
+          "reviewedAt": "2026-12-02T04:35:40Z"
+        }
+      ]
     }
   ]
 }
