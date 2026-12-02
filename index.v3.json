@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796186270,
-  "generatedAt": "2026-12-02T04:37:50Z",
-  "expires": "2026-12-09T04:37:50Z",
+  "serial": 1796186505,
+  "generatedAt": "2026-12-02T04:41:45Z",
+  "expires": "2026-12-09T04:41:45Z",
   "plugins": [
     {
       "name": "@fuyu/alarm",
@@ -12,6 +12,123 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "1.2.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "da6ffeacdc4d0a12b0e56c1dd6a76724e3a2c37b",
+          "engines": {
+            "fuyu": ">=0.3.10"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.1/fuyu-alarm-1.2.1.fuyu",
+          "sha256": "ee52b964ea56cc96d59df3d38b370d4670526ecc39fc30042dfdc4cdb2a18bb6",
+          "size": 133225,
+          "publishedAt": "2026-12-02T04:41:45Z",
+          "reviewedAt": "2026-12-02T04:35:52Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "闹钟",
+              "en": "Alarm"
+            },
+            "description": {
+              "zh-CN": "到点在岛上响铃提醒，可以按星期重复，没睡醒就贪睡几分钟。",
+              "en": "Rings on the island at the time you set, repeats on the weekdays you pick, and lets you snooze."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "reminders/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.runner/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "dismiss",
+                "title": {
+                  "zh-CN": "停止闹钟响铃",
+                  "en": "Dismiss ringing alarm"
+                }
+              },
+              {
+                "id": "snooze",
+                "title": {
+                  "zh-CN": "闹钟贪睡",
+                  "en": "Snooze ringing alarm"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "闹钟",
+              "闹铃",
+              "起床",
+              "提醒",
+              "贪睡",
+              "alarm",
+              "alarm clock",
+              "wake up",
+              "reminder",
+              "snooze"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.1/fuyu-alarm-1.2.1.icon.svg",
+            "sha256": "aaa303ed86d5d08eb91e194c88b49ba851d5a7497aa1ccba119e74926ea0f390"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.1/fuyu-alarm-1.2.1.screenshot-1.png",
+              "sha256": "33e2ca09f18afd3c071b19b43db79ef134e841fb17844dfaeb70af49c27e0275",
+              "caption": {
+                "zh-CN": "岛上页面：添加闹钟，看全部闹钟",
+                "en": "Island page: add alarms and see them all"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.1/fuyu-alarm-1.2.1.screenshot-2.png",
+              "sha256": "b3fbd293353f0ec6026e141dc588704c36a68de79d441673a2d5bcf61381cb0d",
+              "caption": {
+                "zh-CN": "收起条：可以常驻显示下一次闹钟",
+                "en": "Collapsed bar: can always show the next alarm"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.1/fuyu-alarm-1.2.1.screenshot-3.png",
+              "sha256": "c8a4d5b92c095890b9317cb2ad9a0088ae06b89464d2849daae1ab07450bc518",
+              "caption": {
+                "zh-CN": "到点在岛上响铃，可以贪睡",
+                "en": "Rings on the island, with snooze"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "70bcd9f1bfcb59611584c57c1128733f40dc240789ac3aa6e5f1bf843f0ac663",
+            "README.md": "f33b79118eb8ca3a4532a575de591975fb1376e4570800f23d7799caca4efdb8"
+          }
+        },
         {
           "version": "1.2.0",
           "repository": "https://github.com/TixXin/fuyu",
