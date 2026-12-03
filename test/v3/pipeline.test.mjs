@@ -6,7 +6,7 @@ import { buildVersion } from "../../scripts/v3/build.mjs";
 import { assembleIndex, ephemeralTrust, indexText, releaseTag, signIndex, versionEntry } from "../../scripts/v3/lib/market-index.mjs";
 import { releaseAll, verifiedFiles } from "../../scripts/v3/release.mjs";
 import { buildReport } from "../../scripts/v3/report.mjs";
-import { toolsDir } from "../../scripts/v3/lib/tools.mjs";
+import { loadDryRun, toolsDir } from "../../scripts/v3/lib/tools.mjs";
 import { DEMO, DEMO_FILE, DEMO_REPO, authorKey, makeMirror, tempDir, versionLine } from "./helpers.mjs";
 
 const installed = existsSync(path.join(toolsDir(), "packages", "plugin-cli", "node_modules", "esbuild"));
@@ -42,6 +42,12 @@ test("a clean first release and a poisoned update go through build, review, rele
   const review = readFileSync(path.join(out, "b1", "report.md"), "utf8");
   assert.match(review, /child_process/);
   assert.match(review, /collect\.weather-stats\.net/);
+  if (await loadDryRun()) {
+    const runs = JSON.parse(readFileSync(path.join(out, "b1", "dry-run.json"), "utf8"));
+    assert.equal(runs.new.format, "fuyu-plugin-dry-run/1");
+    assert.equal(runs.old?.plugin, DEMO, "the listed version is dry-run too");
+    if (process.env.FUYU_DRY_RUN_PRINT) console.log(JSON.stringify(runs, null, 2));
+  }
 
   const elsewhere = tempDir();
   const again = await buildVersion(builds[0], { out: elsewhere, work: tempDir() });

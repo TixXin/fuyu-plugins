@@ -46,6 +46,17 @@ async function load(name) {
   return import(pathToFileURL(file).href);
 }
 
+/**
+ * The dry run of @fuyu/plugin-review (runs a built plugin under Node's
+ * --permission and returns what it accessed), or null when the pinned tools
+ * predate it. Needs `--install`.
+ */
+export async function loadDryRun() {
+  checkCheckout();
+  const file = path.join(toolsDir(), "packages", "plugin-review", "src", "dry-run", "run.mjs");
+  return existsSync(file) ? import(pathToFileURL(file).href) : null;
+}
+
 export const loadMarket = () => load("plugin-market");
 export const loadManifest = () => load("plugin-manifest");
 export const loadReview = () => load("plugin-review");

@@ -94,6 +94,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
+          node-version: 26
+      - name: Keep Node 26 for the dry run
+        run: echo "FUYU_DRY_RUN_NODE=$(command -v node)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
           node-version: 22
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs --install
