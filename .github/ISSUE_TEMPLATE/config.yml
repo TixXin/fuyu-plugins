@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: 插件开发文档 / Plugin docs
-    url: https://github.com/TixXin/fuyu/tree/main/docs/plugins
+    url: https://tixxin.github.io/Fuyu/
     about: 怎么写插件、怎么提交 / How to write and submit a plugin
+  - name: 想要的插件 / Wanted plugins
+    url: https://tixxin.github.io/Fuyu/ideas
+    about: 用户想要的插件，想做哪个就开 issue 说一声 / Plugins users asked for; tell us which one you take

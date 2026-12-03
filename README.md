@@ -5,6 +5,8 @@
 仓库原名 `TixXin/focusd-plugins`，2026-11-10 改名；已发布的岛屿仍请求旧地址，由 GitHub 重定向，所以旧名字不能再用来建仓库。点赞帖的地址在 `stars.json` 里仍写旧仓库名，旧版岛屿只认它。The repository was renamed from `TixXin/focusd-plugins`; islands already released reach it through GitHub's redirect, and `stars.json` keeps discussion links under the old name for them.
 
 - **提交插件 / Submit a plugin**：见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **写插件 / Write a plugin**：[插件文档](https://tixxin.github.io/Fuyu/)：教程、命令行、服务和插槽参考、上架规则。Docs for plugin authors: tutorial, command line, services and slots, market rules.
+- **想要的插件 / Wanted plugins**：[题目墙](https://tixxin.github.io/Fuyu/ideas)列着用户想要、浮屿不打算内置的插件。想做哪个，先[开一个 issue](../../issues/new) 说一声，标题写「想做：<题目>」，免得撞车。Plugins users asked for; open an issue titled "想做：<topic>" before you start.
 - **报告插件问题 / Report a plugin**：[开一个 issue](../../issues/new/choose)。
 - **插件平台的底座 / The base under the plugin platform**：[tauri-cordis](https://github.com/TixXin/tauri-cordis)（MIT）。这个市场用的清单校验、包格式、索引校验和版本审核，同一套代码在那边开源，别的 Tauri 应用也能用来搭自己的市场。The manifest checks, package format, index verification and version review this market runs on are open source there, for any Tauri app that wants a market of its own.
 
