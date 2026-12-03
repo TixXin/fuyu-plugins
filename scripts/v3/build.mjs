@@ -5,9 +5,10 @@
 //
 //   node scripts/v3/build.mjs --plan <plan.json> --id <id> --out <dir> [--work <dir>]
 //
-// Writes <out>/<id>/: status.json always; report.md and report.json when the
-// review ran; listing.json, the .fuyu, the icon, screenshots and the try package
-// (when the plugin has an island part and shots/sample.ts) when the version may be listed. Exits 1 when it may not (build error, red review, leaked secret).
+// Writes <out>/<id>/: status.json always; report.md, report.json and
+// dry-run.json when the review ran; listing.json, the .fuyu, the icon, screenshots
+// and the try package (when the plugin has an island part and shots/sample.ts)
+// when the version may be listed. Exits 1 when it may not (build error, red review, leaked secret).
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -16,7 +17,7 @@ import { parseArgs } from "node:util";
 import { scanFolder } from "../lib/secrets.mjs";
 import { docHashes, extractAssets, extractTry, fileBase, manifestSummary, platformsOf } from "./lib/listing.mjs";
 import { prepareSource } from "./lib/source.mjs";
-import { buildConfig, loadCli, toolsPin } from "./lib/tools.mjs";
+import { buildConfig, loadCli, loadDryRun, toolsPin } from "./lib/tools.mjs";
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
@@ -52,6 +53,33 @@ async function previousSide(entry, work, cli, config) {
   }
 }
 
+/**
+ * Runs both builds once under Node's --permission (no network, no programs,
+ * no files outside the plugin) and keeps what they touched for the review.
+ * FUYU_DRY_RUN_NODE picks the Node that runs them: the permission channels
+ * that record files and programs need Node 24.20 / 25.8 or later. A dry run
+ * that cannot start only adds a note; it never fails the check.
+ */
+async function dryRuns(previousBuilt, newBuilt, dir, status) {
+  const tools = await loadDryRun();
+  if (!tools) {
+    status.notes.push("The pinned tools have no dry run yet, so the review does not include one.");
+    return { old: null, new: null };
+  }
+  const node = process.env.FUYU_DRY_RUN_NODE || process.execPath;
+  const run = async (built, label) => {
+    try {
+      return await tools.dryRun(built, { node });
+    } catch (error) {
+      status.notes.push(`The dry run of the ${label} version did not run (${describeError(error).split("\n")[0]}).`);
+      return null;
+    }
+  };
+  const result = { old: previousBuilt ? await run(previousBuilt, "listed") : null, new: await run(newBuilt, "new") };
+  writeFileSync(path.join(dir, "dry-run.json"), json(result));
+  return result;
+}
+
 export async function buildVersion(entry, { out, work, config = buildConfig() }) {
   const cli = await loadCli();
   const dir = path.join(out, entry.id);
@@ -72,7 +100,8 @@ export async function buildVersion(entry, { out, work, config = buildConfig() })
     status.warnings = packed.warnings.map((issue) => `${issue.code ? `${issue.code}: ` : ""}${issue.message}`);
     const previous = await previousSide(entry, work, cli, config);
     if (previous.note) status.notes.push(previous.note);
-    const { report, markdown } = cli.reviewSources({ oldSpec: previous.dir ?? "-", newSpec: newDir, oldBuilt: previous.built, newBuilt: packed.outDir });
+    const runs = await dryRuns(previous.built, packed.outDir, dir, status);
+    const { report, markdown } = cli.reviewSources({ oldSpec: previous.dir ?? "-", newSpec: newDir, oldBuilt: previous.built, newBuilt: packed.outDir, oldDryRun: runs.old, newDryRun: runs.new });
     writeFileSync(path.join(dir, "report.json"), json(report));
     writeFileSync(path.join(dir, "report.md"), markdown);
     status.tier = report.tier;
