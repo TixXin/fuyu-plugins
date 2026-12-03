@@ -34,6 +34,7 @@ export function verifiedFiles(dir, listing) {
     { name: listing.file, sha256: listing.sha256, size: listing.size },
     { name: listing.icon.file, sha256: listing.icon.sha256 },
     ...listing.screenshots.map((shot) => ({ name: shot.file, sha256: shot.sha256 })),
+    ...Object.values(listing.try ?? {}).map((item) => ({ name: item.file, sha256: item.sha256, size: item.size })),
   ];
   return files.map(({ name, sha256, size }) => {
     if (path.basename(name) !== name) throw new Error(`${name} is not a plain file name.`);

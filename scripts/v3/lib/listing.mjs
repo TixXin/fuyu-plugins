@@ -8,6 +8,9 @@ export const PLATFORMS = ["windows", "macos"];
 export const MAX_SCREENSHOTS = 6;
 export const MAX_KEYWORDS = 32;
 export const MAX_DOCS = 16;
+export const MAX_TRY_BYTES = 4 * 1024 * 1024;
+/** The try package's files as fuyu-plugin's tryPackage() writes them, and the release file name each gets. */
+export const TRY_FILES = Object.freeze({ page: ["index.html", "try-page.html"], script: ["try.js", "try.js"], style: ["try.css", "try.css"] });
 
 const DOC_NAME = /^(?:README|CHANGELOG)(?:\.[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)?\.md$/i;
 
@@ -102,3 +105,32 @@ export const platformsOf = (built, appKey = "fuyu") => {
   const listed = built[appKey]?.platforms;
   return Array.isArray(listed) && listed.length > 0 ? PLATFORMS.filter((name) => listed.includes(name)) : [...PLATFORMS];
 };
+
+/**
+ * Builds the version's try package (the island part running on shots/sample.ts, for
+ * "try before install") with the tools' tryPackage() and copies its three files next
+ * to the build as <base>.try-page.html, <base>.try.js and <base>.try.css. Returns
+ * { files: { page, script, style } } with { file, sha256, size } each, { note } when it
+ * could not be built (the version is still listed, only without a try), or null when
+ * the plugin has no island part or no sample. Bundling does not run the author's code.
+ */
+export async function extractTry(cli, sourceDir, built, out, base, work, appKey = "fuyu") {
+  if (typeof cli.tryPackage !== "function" || typeof built?.[appKey]?.client?.island !== "string") return null;
+  if (typeof cli.findSample === "function" && !cli.findSample(sourceDir)) return null;
+  let made;
+  try {
+    made = await cli.tryPackage(sourceDir, { outDir: path.join(work, "try"), appKey });
+  } catch (error) {
+    return { note: `No try package: ${String(error?.message ?? error).split("\n")[0]}` };
+  }
+  const files = {};
+  for (const [key, [name, suffix]] of Object.entries(TRY_FILES)) {
+    const from = path.join(made.outDir, name);
+    const size = statSync(from).size;
+    if (size === 0 || size > MAX_TRY_BYTES) return { note: `No try package: ${name} is ${size} bytes (at most ${MAX_TRY_BYTES}).` };
+    const target = `${base}.${suffix}`;
+    copyFileSync(from, path.join(out, target));
+    files[key] = { file: target, sha256: sha256File(from), size };
+  }
+  return { files };
+}

@@ -6,15 +6,15 @@
 //   node scripts/v3/build.mjs --plan <plan.json> --id <id> --out <dir> [--work <dir>]
 //
 // Writes <out>/<id>/: status.json always; report.md and report.json when the
-// review ran; listing.json, the .fuyu, the icon and screenshots when the version
-// may be listed. Exits 1 when it may not (build error, red review, leaked secret).
+// review ran; listing.json, the .fuyu, the icon, screenshots and the try package
+// (when the plugin has an island part and shots/sample.ts) when the version may be listed. Exits 1 when it may not (build error, red review, leaked secret).
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { scanFolder } from "../lib/secrets.mjs";
-import { docHashes, extractAssets, fileBase, manifestSummary, platformsOf } from "./lib/listing.mjs";
+import { docHashes, extractAssets, extractTry, fileBase, manifestSummary, platformsOf } from "./lib/listing.mjs";
 import { prepareSource } from "./lib/source.mjs";
 import { buildConfig, loadCli, toolsPin } from "./lib/tools.mjs";
 
@@ -83,6 +83,8 @@ export async function buildVersion(entry, { out, work, config = buildConfig() })
     if (report.tier === "red") throw new Error("the review is red: the market does not list this version.");
     const built = JSON.parse(readFileSync(path.join(packed.outDir, "package.json"), "utf8"));
     const assets = extractAssets(packed.outDir, built, dir, base);
+    const tried = await extractTry(cli, newDir, built, dir, base, work);
+    if (tried?.note) status.notes.push(tried.note);
     const listing = {
       id: entry.id,
       name: entry.name,
@@ -103,6 +105,7 @@ export async function buildVersion(entry, { out, work, config = buildConfig() })
       icon: assets.icon,
       screenshots: assets.screenshots,
       docs: docHashes(packed.outDir),
+      ...(tried?.files ? { try: tried.files } : {}),
       tier: report.tier,
       builtWith: built.fuyu?.builtWith ?? null,
       tools: toolsPin().commit,
