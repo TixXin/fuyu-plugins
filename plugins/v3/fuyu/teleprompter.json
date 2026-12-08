@@ -1,0 +1,11 @@
+{
+  "name": "@fuyu/teleprompter",
+  "path": "plugins/v3/official/teleprompter",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "beefab7d208c0fad26c1d59620315788dae3d529"
+    }
+  ]
+}

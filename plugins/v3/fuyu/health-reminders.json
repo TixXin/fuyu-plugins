@@ -1,0 +1,11 @@
+{
+  "name": "@fuyu/health-reminders",
+  "path": "plugins/v3/official/health-reminders",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "b636112e3de026e813aac2ef7de35d30f29552f6"
+    }
+  ]
+}
