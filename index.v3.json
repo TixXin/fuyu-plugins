@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796825520,
-  "generatedAt": "2026-12-09T14:12:00Z",
-  "expires": "2026-12-16T14:12:00Z",
+  "serial": 1796825737,
+  "generatedAt": "2026-12-09T14:15:37Z",
+  "expires": "2026-12-16T14:15:37Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -6186,6 +6186,142 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "1.8.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "da9540d7bc6588cd08b7589ac99880c8bd74efff",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.fuyu",
+          "sha256": "0790c0f49a72b5e13630d293f313eb2763b81d643ddc71c2885ae693bced4714",
+          "size": 135863,
+          "publishedAt": "2026-12-09T14:15:37Z",
+          "reviewedAt": "2026-12-09T14:14:33Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "天气",
+              "en": "Weather"
+            },
+            "description": {
+              "zh-CN": "在岛上看现在的天气和未来几天的预报，快下雨时提醒你带伞。",
+              "en": "Current weather and the next few days' forecast on the island, with a heads-up before it rains."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.open-meteo.com",
+              "geocoding-api.open-meteo.com",
+              "air-quality-api.open-meteo.com",
+              "photon.komoot.io",
+              "www.nmc.cn",
+              "api.met.no",
+              "wttr.in",
+              "ipwho.is",
+              "get.geojs.io"
+            ],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "http",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.weather/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新天气",
+                  "en": "Refresh weather now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "天气",
+              "天气预报",
+              "气温",
+              "温度",
+              "下雨",
+              "降水",
+              "空气质量",
+              "AQI",
+              "紫外线",
+              "极端天气",
+              "weather",
+              "forecast",
+              "temperature",
+              "rain",
+              "air quality",
+              "uv"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.icon.svg",
+            "sha256": "5cf7854cd8bba8737d6b5610d2dd12b18016d1cff01b79353bc8d4fc912ea391"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.screenshot-1.png",
+              "sha256": "4964b952a547c9740e2a1a44cd4344144da2d3f3b3a24eb246a01d43e9cb8990",
+              "caption": {
+                "zh-CN": "岛上页面：现在、逐小时和 7 天",
+                "en": "Island page: now, hourly and 7 days"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.screenshot-2.png",
+              "sha256": "46f383660837cc97ff90ae3d100d978a5ec2ad6f7fb5757afb4c0e7cf2411b20",
+              "caption": {
+                "zh-CN": "收起条：天气图标和现在的温度",
+                "en": "Collapsed bar: a weather icon and the current temperature"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "6ae0b82e3e848604ec549627d88249776d416df3a52eb023468d9b12ba7390a5",
+            "README.md": "85da5d2f3fe378cecb6d4dcafe90bc520cc731896a8336425084e7b2a7b42f3c"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.try-page.html",
+              "sha256": "5ce6fa7d8a4026934ce27c525a1ed4b1ad62646eff509ac783d0a61cafe19916",
+              "size": 410
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.try.js",
+              "sha256": "9e7438d6fa41cc158bd9d1b1d599d356db3950161c075c6824e1e49880908ca3",
+              "size": 238746
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.8.0/fuyu-weather-1.8.0.try.css",
+              "sha256": "7eabbc1c9985817c03c6a0a198ecb0c04cfa2ea792724c94f2c62868b12e8730",
+              "size": 23780
+            }
+          }
+        },
         {
           "version": "1.7.0",
           "repository": "https://github.com/TixXin/fuyu",
