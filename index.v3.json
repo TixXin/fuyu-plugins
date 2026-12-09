@@ -1,9 +1,304 @@
 {
   "format": 3,
-  "serial": 1796737165,
-  "generatedAt": "2026-12-08T13:39:25Z",
-  "expires": "2026-12-15T13:39:25Z",
+  "serial": 1796825418,
+  "generatedAt": "2026-12-09T14:10:18Z",
+  "expires": "2026-12-16T14:10:18Z",
   "plugins": [
+    {
+      "name": "@abramovathekla621/antigravity-usage",
+      "publisher": {
+        "github": "abramovathekla621",
+        "official": false
+      },
+      "authorKeys": [
+        {
+          "keyId": "76518d5ea6606a4f",
+          "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.4",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "85bfc52c7f135f1b91b37431d77fddc32cb4cee3",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.fuyu",
+          "sha256": "67c9c38b52b41aa77885b7ce1588eeb6aad79b0c9286e9938bbadb7f933a3f4e",
+          "size": 163497,
+          "publishedAt": "2026-12-09T14:10:18Z",
+          "reviewedAt": "2026-12-09T14:09:24Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "yoSpNfc+0jbqQuNgBa66E/EqnW7F6QSRju5g4saFf6i3SI1sBUZ92alkcIgXegeC3J4/MlFYWmmrscgPyah9AA=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 用量",
+              "en": "Antigravity Usage"
+            },
+            "description": {
+              "zh-CN": "后台增量扫描本机 Antigravity Token 用量与趋势，每日同步官方价格估算 API 费用。",
+              "en": "Local Antigravity token usage dashboard and API-equivalent cost estimator with automatic background incremental refresh."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "os",
+              "path",
+              "sqlite"
+            ],
+            "network": [
+              "aistudio.google.com",
+              "platform.claude.com",
+              "open.er-api.com"
+            ],
+            "inject": {
+              "required": [
+                "clients",
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "locale",
+                "mcp"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即扫描 Antigravity 用量",
+                  "en": "Scan Antigravity usage now"
+                }
+              },
+              {
+                "id": "refreshPricing",
+                "title": {
+                  "zh-CN": "同步官方模型价格与汇率",
+                  "en": "Sync official model pricing and FX"
+                }
+              }
+            ],
+            "categories": [
+              "productivity"
+            ],
+            "keywords": [
+              "antigravity",
+              "token",
+              "usage",
+              "cost",
+              "gemini",
+              "claude",
+              "用量",
+              "费用",
+              "统计"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.icon.svg",
+            "sha256": "f7329f80a2afbc83b66bcd9d1794daf6d00558abaaa61057cc4e286e36845ea0"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.screenshot-1.png",
+              "sha256": "a6143f03c0fc80f392d903f1c9910d57c73ab3b505409920ce119490335c3666",
+              "caption": {
+                "zh-CN": "岛上用量看板：等效费用、Token 构成、时间卡片与模型明细",
+                "en": "Island usage dashboard: estimated API cost, token split, time cards, and per-model breakdown"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.screenshot-2.png",
+              "sha256": "43664074424f968352a72fc24494307866158adb2560facc90893ae6bd159c86",
+              "caption": {
+                "zh-CN": "收起条：后台增量刷新实时展示今日费用与 Token",
+                "en": "Collapsed bar: real-time today cost and tokens updated automatically in the background"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "c65dc410a5d536339a16ef723ad6d011f2adbfcae6d1f1a9c27cfe9e884cb6d7"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.try-page.html",
+              "sha256": "a19fa436c0a50cae3c1630d76fcd390dba7837c65fe488709cfbcbb391905680",
+              "size": 433
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.try.js",
+              "sha256": "eb36c8572243fb825e916a06375d38467eb3ae394128d754844889cb8e18a201",
+              "size": 271114
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.try.css",
+              "sha256": "302f1e2663808233bff9f323f6f10b467b5e829645890e061f884a4c749b8ff0",
+              "size": 20316
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "@abramovathekla621/macos-mail",
+      "publisher": {
+        "github": "abramovathekla621",
+        "official": false
+      },
+      "authorKeys": [
+        {
+          "keyId": "76518d5ea6606a4f",
+          "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.0",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "85bfc52c7f135f1b91b37431d77fddc32cb4cee3",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.fuyu",
+          "sha256": "b4c5d2372e3a4f0382c007236fa79be1726643d4f54a5ee33434d0267d603c2b",
+          "size": 171088,
+          "publishedAt": "2026-12-09T14:10:18Z",
+          "reviewedAt": "2026-12-09T14:09:29Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "I7aNfCCYVr911WblERdAzHwklMr49XU+oK9jR/LCjWcCl/E4CRYYnnkFG4C9cInAhz7VFxBWR31ElaLuj7XgCA=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Mac 邮件",
+              "en": "Apple Mail"
+            },
+            "description": {
+              "zh-CN": "免配账号桥接 macOS 系统「邮件」全部邮箱，支持新邮件弹窗、未读收件箱与首页组件。",
+              "en": "Bridge all macOS Apple Mail accounts to Fuyu island alerts, unread inbox, and home widget."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path",
+              "sqlite"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "clients",
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "locale",
+                "mcp"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即检查 Mac 邮件未读",
+                  "en": "Check Apple Mail unread now"
+                }
+              },
+              {
+                "id": "openMail",
+                "title": {
+                  "zh-CN": "打开系统邮件 App",
+                  "en": "Open Apple Mail"
+                }
+              }
+            ],
+            "categories": [
+              "messages"
+            ],
+            "keywords": [
+              "mail",
+              "apple mail",
+              "email",
+              "inbox",
+              "macos",
+              "邮件",
+              "邮箱",
+              "未读邮件",
+              "提醒"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.icon.svg",
+            "sha256": "94498038a87e1b1d97b332627eadd5dcd07133bbb28e487565e60d93f48a51cd"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.screenshot-1.png",
+              "sha256": "575cdbfad0799e894090345d6c8d94c12f6b17490ca41b496a9bb178bf37a80e",
+              "caption": {
+                "zh-CN": "岛上收件箱：自动汇总系统邮件全部账号未读，一键打开或标为已读",
+                "en": "Island inbox: unread mail across all Apple Mail accounts with one-click open and mark read"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.screenshot-2.png",
+              "sha256": "febbe90542e0e3597a06b15c175a7ae1c95ab41bbe11c00b6ce37eeba884eee8",
+              "caption": {
+                "zh-CN": "收起条：实时显示未读邮件数",
+                "en": "Collapsed bar: live unread email count"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "c77becea2e3e7b448b190a22964b275ffb8f0efd31a59643b9dd92ba37bb849d"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.try-page.html",
+              "sha256": "e0389cbb2fa1a01cb6462152af593d4fc8e83eefd8f146ca7c865091d456c6e7",
+              "size": 426
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.try.js",
+              "sha256": "ac1b60d6909f8e8dc85b72b98d0f8b71617681f586c20a24fd6a52cb43de5740",
+              "size": 255940
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.macos-mail@0.2.0/abramovathekla621-macos-mail-0.2.0.try.css",
+              "sha256": "2f077f4930fd4769bb7daa4ab96ac9d33797ec169b58259bead89dd5a3083fc2",
+              "size": 15233
+            }
+          }
+        }
+      ]
+    },
     {
       "name": "@fuyu/alarm",
       "publisher": {
