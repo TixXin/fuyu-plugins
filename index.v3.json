@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796825418,
-  "generatedAt": "2026-12-09T14:10:18Z",
-  "expires": "2026-12-16T14:10:18Z",
+  "serial": 1796825520,
+  "generatedAt": "2026-12-09T14:12:00Z",
+  "expires": "2026-12-16T14:12:00Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -149,6 +149,158 @@
               "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.try.css",
               "sha256": "302f1e2663808233bff9f323f6f10b467b5e829645890e061f884a4c749b8ff0",
               "size": 20316
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "@abramovathekla621/crypto-ticker",
+      "publisher": {
+        "github": "abramovathekla621",
+        "official": false
+      },
+      "authorKeys": [
+        {
+          "keyId": "76518d5ea6606a4f",
+          "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.1",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "85bfc52c7f135f1b91b37431d77fddc32cb4cee3",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.fuyu",
+          "sha256": "837b55db792ee8c0eb302c485569ee386aa5b332a1c8d1ac10adcf37fa13be78",
+          "size": 215478,
+          "publishedAt": "2026-12-09T14:12:00Z",
+          "reviewedAt": "2026-12-09T14:09:35Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "tgU4QFMO34la5YxFDXbWJ4WzCHxp8EzExzEQmNZ/Sc13/KTtG/JkO0Ovt/BiMFELb3RjYr25l/Q5YuZeOFvSCw=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "加密行情",
+              "en": "Crypto"
+            },
+            "description": {
+              "zh-CN": "在岛上看加密币实时行情：支持 Gate 小币、Binance、OKX，WebSocket 秒级跳动、K 线与到价/异动提醒。",
+              "en": "Live crypto quotes on the island: Gate small-cap, Binance & OKX via WebSocket with charts and price alerts."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.gateio.ws",
+              "data-api.binance.vision",
+              "data-stream.binance.vision",
+              "www.okx.com",
+              "ws.okx.com",
+              "open.er-api.com"
+            ],
+            "inject": {
+              "required": [
+                "clients",
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "locale",
+                "messages/v1",
+                "mcp"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新加密行情",
+                  "en": "Refresh crypto quotes now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "crypto",
+              "bitcoin",
+              "btc",
+              "eth",
+              "gate",
+              "binance",
+              "okx",
+              "ticker",
+              "websocket",
+              "alert",
+              "加密币",
+              "加密货币",
+              "行情",
+              "币价",
+              "提醒",
+              "小币"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.icon.svg",
+            "sha256": "5c9b997e890f27e5a3aa759724253a14e226b833dfa1b3446da76c921f4d4aeb"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.screenshot-1.png",
+              "sha256": "c0e91a8308e8812dec0fda52afac4adec892a4407b61740f5ab2604192b7d5a1",
+              "caption": {
+                "zh-CN": "岛上行情页：左图右表展示实时价、K 线走势与多交易所自选列表",
+                "en": "Island page: live chart, 24h metrics, and multi-exchange watchlist"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.screenshot-2.png",
+              "sha256": "dfdf70d14e9534510b9086ed35d5c891fd322dfe147622c25820e9c70d4e1fa9",
+              "caption": {
+                "zh-CN": "收起条：自选加密币 WebSocket 秒级更新轮播显示",
+                "en": "Collapsed bar: live WebSocket crypto quotes rotating on the bar"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "67fad669959e238319b2c6784cdbd94a7a74297e4804693f504c6365d7dca3fe"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.try-page.html",
+              "sha256": "ee40121a2d9a0a08d6ec94c8f145c0a2ff333c7882a1ecc05ec43056e6013793",
+              "size": 429
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.try.js",
+              "sha256": "19f51551907950203b8547cc78732308a740926af6714bd27ed31e4581ad0bf8",
+              "size": 270692
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.1/abramovathekla621-crypto-ticker-0.1.1.try.css",
+              "sha256": "182837ff608fe02431022cb0eb3b1fe0574ab01ec881c86c1226cf9f960b0440",
+              "size": 21535
             }
           }
         }
