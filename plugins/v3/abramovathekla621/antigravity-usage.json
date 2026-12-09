@@ -1,0 +1,21 @@
+{
+  "name": "@abramovathekla621/antigravity-usage",
+  "path": "antigravity-usage",
+  "authorKeys": [
+    {
+      "keyId": "76518d5ea6606a4f",
+      "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+    }
+  ],
+  "versions": [
+    {
+      "version": "0.2.4",
+      "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+      "commit": "85bfc52c7f135f1b91b37431d77fddc32cb4cee3",
+      "authorSignature": {
+        "keyId": "76518d5ea6606a4f",
+        "signature": "yoSpNfc+0jbqQuNgBa66E/EqnW7F6QSRju5g4saFf6i3SI1sBUZ92alkcIgXegeC3J4/MlFYWmmrscgPyah9AA=="
+      }
+    }
+  ]
+}
