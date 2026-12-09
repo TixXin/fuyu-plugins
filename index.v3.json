@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796825737,
-  "generatedAt": "2026-12-09T14:15:37Z",
-  "expires": "2026-12-16T14:15:37Z",
+  "serial": 1796829959,
+  "generatedAt": "2026-12-09T15:25:59Z",
+  "expires": "2026-12-16T15:25:59Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
