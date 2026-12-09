@@ -1,0 +1,21 @@
+{
+  "name": "@abramovathekla621/macos-mail",
+  "path": "macos-mail",
+  "authorKeys": [
+    {
+      "keyId": "76518d5ea6606a4f",
+      "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+    }
+  ],
+  "versions": [
+    {
+      "version": "0.2.0",
+      "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+      "commit": "85bfc52c7f135f1b91b37431d77fddc32cb4cee3",
+      "authorSignature": {
+        "keyId": "76518d5ea6606a4f",
+        "signature": "I7aNfCCYVr911WblERdAzHwklMr49XU+oK9jR/LCjWcCl/E4CRYYnnkFG4C9cInAhz7VFxBWR31ElaLuj7XgCA=="
+      }
+    }
+  ]
+}
