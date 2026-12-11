@@ -1,0 +1,22 @@
+{
+  "plugins": {
+    "@pdone/fuyu-freecontrol": {
+      "tier": "verified",
+      "reviewedBy": "TixXin",
+      "reviewedAt": "2026-12-11T00:00:00Z",
+      "note": {
+        "zh-CN": "配合 FreeControl 在岛上查看和控制本机的 Android 设备，只连这台电脑。",
+        "en": "Works with FreeControl to view and control Android devices from the island; it talks to this computer only."
+      }
+    },
+    "@shenglin1001/battery": {
+      "tier": "recommended",
+      "reviewedBy": "TixXin",
+      "reviewedAt": "2026-12-11T00:00:00Z",
+      "note": {
+        "zh-CN": "在岛上看这台电脑和蓝牙设备的电量，不联网。",
+        "en": "Battery levels of this PC and its Bluetooth devices on the island, with no network access."
+      }
+    }
+  }
+}
