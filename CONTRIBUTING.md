@@ -89,6 +89,11 @@ npx fuyu-plugin publish
 
 套装（`bundles/<id>.json`，市场页和首次引导里「一次装上几个」的那一组）由维护者维护，目前只收官方插件，不接受第三方提交；想推荐一组搭配，开 issue 说明。
 
+## 精选和安装量
+
+- **精选**（`market/v3/curation.json`）由维护者维护：`recommended`（维护者推荐）排在官方插件后面，带「维护者推荐」标识和一句说明；`verified`（已核查）表示维护者读过它的代码。作者不能在提交里自己填，想推荐某个插件就开 issue。
+- **安装量**不用提交：每天重建 `index.v3.json` 时，按本仓库 Releases 里这个插件已上架各版本 `.fuyu` 的下载次数相加（走镜像的下载也算），每个版本扣掉刚发布时自动化下的那几次。岛屿不为统计发任何请求。
+
 ## 提交主题
 
 主题只描述岛屿长什么样，不含尺寸和布局，也不运行代码，所以不需要构建，也不需要签名。开一个 PR，只新增 `themes/<id>.json`：
@@ -138,6 +143,8 @@ Full author docs: [fuyu.tix.xin/docs](https://fuyu.tix.xin/docs/).
 **Actions** (`actions/<login>/<name>.fuyu-action.json`, id `@<login>/<name>`): export the action from the island, keep its content (two-space JSON, one trailing newline), bump `version` for each new one. The check rates it green, yellow or red against the newest listed version; red (bad format, a domain that is not written out, a `run` step, an id that does not match its place, a version that is not newer) is never listed.
 
 **Bundles** (`bundles/<id>.json`) are kept by the maintainers and hold only official plugins; open an issue to suggest one.
+
+**Curation and install counts**: `market/v3/curation.json` is kept by the maintainers. `recommended` puts a plugin right after the official ones with a "recommended by the maintainers" mark and a short note; `verified` means a maintainer has read its code. Authors cannot ask for it in a submission; open an issue to suggest a plugin. Install counts are not submitted: every daily rebuild of `index.v3.json` adds up the downloads of the `.fuyu` files of a plugin's listed versions from this repository's releases (mirrors included), less the few automated downloads of each new version. The island sends nothing to count them.
 
 **Themes**: add `themes/<id>.json` (format above); `author` must be your GitHub login.
 
