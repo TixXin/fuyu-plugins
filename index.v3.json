@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796978751,
-  "generatedAt": "2026-12-11T08:45:51Z",
-  "expires": "2026-12-18T08:45:51Z",
+  "serial": 1796988037,
+  "generatedAt": "2026-12-11T11:20:37Z",
+  "expires": "2026-12-18T11:20:37Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -5455,6 +5455,126 @@
       "authorKeys": [],
       "versions": [
         {
+          "version": "0.2.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "8441f4259506d28bfd72df1481775da45bbd599a",
+          "engines": {
+            "fuyu": ">=0.3.16-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.fuyu",
+          "sha256": "ae36e5b1dc9c1d8b22ac926ab6e9d9c95be69a5156b5d0dbcd85e5221d0ab348",
+          "size": 158604,
+          "publishedAt": "2026-12-11T11:20:37Z",
+          "reviewedAt": "2026-12-11T11:19:34Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "下班倒计时",
+              "en": "Off-Work Countdown"
+            },
+            "description": {
+              "zh-CN": "实时倒数午休、下班、周末节假日与发薪日，支持大小周、调休和今日已赚。",
+              "en": "Counts down to lunch, clock-out, payday and holidays with big/small week schedules and optional daily earnings."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "cdn.jsdelivr.net",
+              "fastly.jsdelivr.net",
+              "raw.githubusercontent.com"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "http",
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.overlay/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "下班倒计时",
+              "下班",
+              "倒计时",
+              "午休",
+              "发薪日",
+              "工资",
+              "大小周",
+              "节假日",
+              "调休",
+              "摸鱼",
+              "今日已赚",
+              "off work",
+              "countdown",
+              "workday",
+              "lunch break",
+              "payday",
+              "holiday",
+              "earnings"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.icon.svg",
+            "sha256": "383f5d5f66e607f0ab7472672024c187889c6fa14e87f95fe9665648de09f2c8"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.screenshot-1.png",
+              "sha256": "d8523c3a82f1db14ba083fc95a1945df4f9fdeb0a84d326c35a6c9c5e09df5f1",
+              "caption": {
+                "zh-CN": "岛上页面：实时下班倒计时、工作进度、发薪日与今日已赚",
+                "en": "Island page: live clock-out countdown, work progress, payday and daily earnings"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.screenshot-2.png",
+              "sha256": "1423d025923efd84f111ba03cc3eee390922128ef9ad22bfa980f70bd6996947",
+              "caption": {
+                "zh-CN": "收起条：一眼看到距离午休或下班还有多久",
+                "en": "Collapsed bar: time left until lunch or clock-out at a glance"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "7628a408b5ad66352abec63da3967044313abedf92d04bd527780d78840dc2f6",
+            "README.md": "de76f272a28cbacc12593232dac097b732db8757396d27964492234e760f15ea"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.try-page.html",
+              "sha256": "fe4e18ca578fc2e5447f80b82184b67b99fab20ef47c9cc37fa5948e6741e6a6",
+              "size": 421
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.try.js",
+              "sha256": "777d61887b9016e22b9adc58bb6e5828ae7a2c232878157d99c1e72fe44428e8",
+              "size": 222591
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.0/fuyu-off-work-countdown-0.2.0.try.css",
+              "sha256": "ae6ddaa107b1170402a3ccbab450fb49e3bcc35eb879983e1b222edb336171c3",
+              "size": 10406
+            }
+          }
+        },
+        {
           "version": "0.1.1",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "fea234f0b40f8d109d8fdf29ccc2632c8a204176",
@@ -5702,6 +5822,143 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "1.5.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "8441f4259506d28bfd72df1481775da45bbd599a",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.fuyu",
+          "sha256": "78a9e5f80a6dce41a2f50fe6bc60d55d6fda0dab43d530e9941a33e07674d063",
+          "size": 65847,
+          "publishedAt": "2026-12-11T11:20:37Z",
+          "reviewedAt": "2026-12-11T11:19:34Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "番茄钟",
+              "en": "Pomodoro"
+            },
+            "description": {
+              "zh-CN": "挑一条待办开始专注，岛上倒计时，到点提醒你休息，记下今天完成了几轮。",
+              "en": "Pick a to-do and focus; the island counts down, tells you when to take a break, and counts today's rounds."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "timers/v1",
+                "todos/v1",
+                "messages/v1"
+              ],
+              "optional": [
+                "system-context/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.pomodoro/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "side-dock.action/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "start",
+                "title": {
+                  "zh-CN": "开始番茄钟",
+                  "en": "Start pomodoro"
+                },
+                "keybinding": "Ctrl+Alt+P"
+              },
+              {
+                "id": "stop",
+                "title": {
+                  "zh-CN": "停止番茄钟",
+                  "en": "Stop pomodoro"
+                }
+              },
+              {
+                "id": "pause",
+                "title": {
+                  "zh-CN": "暂停 / 继续番茄钟",
+                  "en": "Pause or resume pomodoro"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "todos"
+            ],
+            "keywords": [
+              "番茄钟",
+              "番茄工作法",
+              "专注",
+              "计时",
+              "休息",
+              "pomodoro",
+              "focus",
+              "timer",
+              "break",
+              "tomato"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.icon.svg",
+            "sha256": "db275630b469c32c4b3d340c630120c7d22371b1a6637bb2b5d860c20d48730c"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.screenshot-1.png",
+              "sha256": "1918fd2b7754b5f095c6d0bbfff76b51b8881d6aab02f2f822c0bd5d0a0e9cf5",
+              "caption": {
+                "zh-CN": "岛上页面：倒计时和今天的轮数",
+                "en": "Island page: countdown and today's rounds"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.screenshot-2.png",
+              "sha256": "707ed391486037e3dba75abf45c266bb9a01bc69f946f21d6e2b373380297842",
+              "caption": {
+                "zh-CN": "收起条：剩余时间",
+                "en": "Collapsed bar: time left"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "7b08abc393a6063d3666d548dc61482f675ba6ed6f666b96001d78a2c6aefc3c",
+            "README.md": "560b31a1edcca978efdc38390dcb27d0337379c7df2dc14e2fdf8b947bf4456f"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.try-page.html",
+              "sha256": "f5138944aca3cc8ccd2381e7466ae01b8adccdeb9bd172aefe85610b3e685fe6",
+              "size": 411
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.try.js",
+              "sha256": "e8b23d447a1ff8fe80f7d5076f9904a4de15b383ec6abad062eedb6102d681b9",
+              "size": 217547
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.pomodoro@1.5.0/fuyu-pomodoro-1.5.0.try.css",
+              "sha256": "a90693fc4834212f36f0b92f7a2093ccbc5e96325b6f419eaeee334748cac902",
+              "size": 9102
+            }
+          }
+        },
         {
           "version": "1.4.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -7769,6 +8026,152 @@
       "authorKeys": [],
       "versions": [
         {
+          "version": "1.1.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "8441f4259506d28bfd72df1481775da45bbd599a",
+          "engines": {
+            "fuyu": ">=0.3.16-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.fuyu",
+          "sha256": "279b35beaf38b2ea5203ccca994903f79bab8cfd10b4b94cd939cf37a8c28fbc",
+          "size": 149461,
+          "publishedAt": "2026-12-11T11:20:37Z",
+          "reviewedAt": "2026-12-11T11:19:34Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "提词器",
+              "en": "Teleprompter"
+            },
+            "description": {
+              "zh-CN": "在刘海下方平稳滚动讲稿，开会、演示或录屏时对着镜头顺畅念词。",
+              "en": "Scrolls your speaking script smoothly right below the notch so you can keep eye contact while presenting or recording."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "settings",
+                "locale",
+                "windows"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "plugin-window.view/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开提词器",
+                  "en": "Open Teleprompter"
+                }
+              },
+              {
+                "id": "pop-out",
+                "title": {
+                  "zh-CN": "提词器：在独立窗口打开",
+                  "en": "Teleprompter: Open in its own window"
+                }
+              },
+              {
+                "id": "toggle",
+                "title": {
+                  "zh-CN": "提词器：开始或暂停滚动",
+                  "en": "Teleprompter: Play or pause scrolling"
+                }
+              },
+              {
+                "id": "reset",
+                "title": {
+                  "zh-CN": "提词器：回到讲稿开头",
+                  "en": "Teleprompter: Back to start"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "提词器",
+              "讲稿",
+              "演讲",
+              "提词",
+              "字幕",
+              "滚动",
+              "录屏",
+              "开会",
+              "直播",
+              "teleprompter",
+              "prompter",
+              "script",
+              "speech",
+              "cue",
+              "presentation",
+              "recording"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.icon.svg",
+            "sha256": "87efb97c366117fd203814f1716cf88bf38d21bc8342fb8484286a3b5a39b683"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.screenshot-1.png",
+              "sha256": "14254a760462222421ea44a0da5fd3e7ae61e4b0f04a95b4163f475fe25bec6f",
+              "caption": {
+                "zh-CN": "岛上页面：在刘海下方平稳滚动讲稿，随时暂停、调速和调字号",
+                "en": "Island page: smooth script scrolling below the notch with quick play, speed and font size controls"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.screenshot-2.png",
+              "sha256": "743067a68e87ba7c4cab86425a205cd6033558795c45c47e85b517b958636a00",
+              "caption": {
+                "zh-CN": "收起条：可选显示当前讲稿进度，点一下直接打开提词器",
+                "en": "Collapsed bar: optional script progress chip that opens the Teleprompter page on click"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "f8b12e606c80aed52c50d3b7931ae3725ff0ab0014b7a5510d92fb0e949a1122",
+            "README.md": "57201a0535cbd260d4ba6b7c9cba67287baf6d58ee2d8431aed8d4fe150ecf2e"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.try-page.html",
+              "sha256": "c44893b1203484fe5b736fa1a20bc4efd3f0a2db1455ddb8af30373599662e5f",
+              "size": 415
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.try.js",
+              "sha256": "e3b4ce4ae124017b3debfda7793a9cc4e6155fb4b41cbcbfb6c9db27f0835836",
+              "size": 228391
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.0/fuyu-teleprompter-1.1.0.try.css",
+              "sha256": "5496c3fced4355d180ad35580bd22f49e473da7952cafd345a294bf1d5e5b153",
+              "size": 13799
+            }
+          }
+        },
+        {
           "version": "1.0.1",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "fea234f0b40f8d109d8fdf29ccc2632c8a204176",
@@ -9818,6 +10221,114 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "1.3.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "8441f4259506d28bfd72df1481775da45bbd599a",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.fuyu",
+          "sha256": "9ded1ab45761b3a02d440edf75e3e16b7a203480ff4b76be9bc112cf36b8049e",
+          "size": 89634,
+          "publishedAt": "2026-12-11T11:20:37Z",
+          "reviewedAt": "2026-12-11T11:19:34Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "世界时钟",
+              "en": "World clock"
+            },
+            "description": {
+              "zh-CN": "同时看几个城市的时间和时差，跨时区约会议不用再算。",
+              "en": "See the time and offset in several cities at once, so scheduling across time zones takes no maths."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": []
+            },
+            "provides": [
+              "fuyu.world-clock/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "desktop.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "information"
+            ],
+            "keywords": [
+              "世界时钟",
+              "时区",
+              "时差",
+              "时间",
+              "城市时间",
+              "world clock",
+              "time zone",
+              "timezone",
+              "time difference",
+              "UTC"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.icon.svg",
+            "sha256": "665ada2421507516c3e403fdf4e2efd898bc60fcb56c8227a525d9b231bc897a"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.screenshot-1.png",
+              "sha256": "59bc40bf94efff3772f684ee60e4d6a837f24ad17c75bb526eb03c22c6241f6d",
+              "caption": {
+                "zh-CN": "岛上页面：几个城市的时间和时差",
+                "en": "Island page: times and offsets in several cities"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.screenshot-2.png",
+              "sha256": "3d581e56ac774b6459d8d0ebbe65b187fa71d272d5cdb0fd881f12d8978f6135",
+              "caption": {
+                "zh-CN": "收起条：关注城市的时间",
+                "en": "Collapsed bar: the time in your starred city"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "197ed4379504f44b8e00d25a711b9fbdde8c4ae08eec2a88b14bfa08c9e8353f",
+            "README.md": "f86e8d1befc3e4d15ec2ac3362ee94a8dca65c7bc52527abc227dea21e5f7d45"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.try-page.html",
+              "sha256": "4891ece54b2f193bc23a6eb6bfc698f897bf0741ea38b830366380f290c9ffc3",
+              "size": 414
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.try.js",
+              "sha256": "7fe9f32933dd93b083a7043cde8555e2dc9536c1e5fa256f74cb44719c874087",
+              "size": 224924
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.world-clock@1.3.0/fuyu-world-clock-1.3.0.try.css",
+              "sha256": "bb0244a6fc49afa907579edb08a094b7c1ea8425f61c313112e59fa62a56a6a8",
+              "size": 10905
+            }
+          }
+        },
         {
           "version": "1.2.1",
           "repository": "https://github.com/TixXin/fuyu",
