@@ -1,0 +1,11 @@
+{
+  "name": "@fuyu/bookmarks",
+  "path": "plugins/v3/official/bookmarks",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "c4e9909ca5fcbccaa8052f3eb32210960b219526"
+    }
+  ]
+}
