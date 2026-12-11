@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796971564,
-  "generatedAt": "2026-12-11T06:46:04Z",
-  "expires": "2026-12-18T06:46:04Z",
+  "serial": 1796978751,
+  "generatedAt": "2026-12-11T08:45:51Z",
+  "expires": "2026-12-18T08:45:51Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1123,6 +1123,87 @@
       "authorKeys": [],
       "versions": [
         {
+          "version": "0.2.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "64aed6687c9a4efd7056f862dbe6aa462d0211c8",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.2.0/fuyu-antigravity-approval-0.2.0.fuyu",
+          "sha256": "8c427c715659f1a9ef184ac9504f1188e683b17724a8f1bec525a8b1fb5624c4",
+          "size": 330265,
+          "publishedAt": "2026-12-11T08:45:51Z",
+          "reviewedAt": "2026-12-11T08:44:57Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 岛上审批",
+              "en": "Antigravity island approval"
+            },
+            "description": {
+              "zh-CN": "实验：Antigravity 跑命令前先在岛上弹审批，只读命令不打扰，浮屿没开时照常放行。",
+              "en": "Experimental: approve Antigravity's commands on the island; read-only ones pass, and nothing waits when Fuyu is off."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "approvals/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "developer",
+              "productivity"
+            ],
+            "keywords": [
+              "Antigravity",
+              "agy",
+              "审批",
+              "岛上审批",
+              "命令确认",
+              "Gemini",
+              "approvals",
+              "command approval",
+              "experimental"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.2.0/fuyu-antigravity-approval-0.2.0.icon.svg",
+            "sha256": "ab096bc818702ca7daf72de885524cda11d875c3d97b31378f211453b328d35e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.2.0/fuyu-antigravity-approval-0.2.0.screenshot-1.png",
+              "sha256": "93773e5bdf9f4e8a797269868222eef780a01eaf11e797c4bacb1037ea29fce2",
+              "caption": {
+                "zh-CN": "设置页：审批方式、只读放行、自己放行的命令开头和最近的命令",
+                "en": "Settings: approval mode, read-only pass, own allowed command starts and recent commands"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "2bfb255d7721239dad44d65a261463989067a8d2eb17a8dc79c2319e697a7c5d",
+            "README.md": "fc68b181c236e7941617e84a4ea521604bc43aa3a03e414e2c0c15dfa2992627"
+          }
+        },
+        {
           "version": "0.1.0",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "3d97e62c1ebc2a075757a83451f7f20cc4f3d227",
@@ -1201,6 +1282,109 @@
           "docs": {
             "CHANGELOG.md": "276502eba1dbd605155fb63357096d34569490705b67b74913ce8e25066aff2d",
             "README.md": "6dcd29b80d6e6af8d8096cf1d3cb2175ae9418e1b94e61a0b6d83bf68f89d844"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@fuyu/bookmarks",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "authorKeys": [],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "c4e9909ca5fcbccaa8052f3eb32210960b219526",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.5"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.0/fuyu-bookmarks-0.1.0.fuyu",
+          "sha256": "73d6257c0587ff433142d0d09718a79050d0416c3dcaa5fd8999859af44f565e",
+          "size": 164850,
+          "publishedAt": "2026-12-11T08:45:51Z",
+          "reviewedAt": "2026-12-11T08:44:57Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "书签搜索",
+              "en": "Bookmark search"
+            },
+            "description": {
+              "zh-CN": "在统一搜索里搜 Chrome、Edge 和 Brave 的书签，回车打开，Ctrl/⌘+K 复制链接或看详情。",
+              "en": "Search your Chrome, Edge and Brave bookmarks from the quick panel; Enter opens one, Ctrl/⌘+K copies the link or shows details."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [],
+            "commands": [
+              {
+                "id": "search",
+                "title": {
+                  "zh-CN": "搜索书签",
+                  "en": "Search bookmarks"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "书签",
+              "收藏",
+              "浏览器",
+              "bookmark",
+              "bookmarks",
+              "browser",
+              "chrome",
+              "edge"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.0/fuyu-bookmarks-0.1.0.icon.svg",
+            "sha256": "6579bd571feb195107fe69ecbb57b099ca610fd3763fda04d96331d0632b6b93"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.0/fuyu-bookmarks-0.1.0.screenshot-1.png",
+              "sha256": "868da65d8d989b4fc8cf2726023b41741b635e80f1eb97b191ddaa2d53284b36",
+              "caption": {
+                "zh-CN": "在统一搜索里打开「搜索书签」，按浏览器分组列出书签",
+                "en": "Open Search bookmarks in unified search: bookmarks grouped by browser"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.0/fuyu-bookmarks-0.1.0.screenshot-2.png",
+              "sha256": "8ae0eb8ce850bd70bef81d478eee93744a38fc23d24d9c8b9574d4c00a903b4c",
+              "caption": {
+                "zh-CN": "按 ⌘K / Ctrl+K 打开动作面板：打开、看详情、复制链接",
+                "en": "Press ⌘K / Ctrl+K for actions: open, show details, copy the link"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "6b7471306529987e5c2da4dda3498de9a3469a386a4be343688a5ebaa5f6af5a",
+            "README.md": "c7c8ebaab64ed756c368e54b5f298e87fb4b06d6339dddd00912c56658413b08"
           }
         }
       ]
@@ -4579,6 +4763,113 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "0.6.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "41fcc7ba861bf7a5d929de836e5fd3bbef562892",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.6.0/fuyu-mobile-bridge-0.6.0.fuyu",
+          "sha256": "7ab5cc610d1079d8f12484c8dfaab884e13432dc3c88c3a3dca97c1243ae4dcc",
+          "size": 323074,
+          "publishedAt": "2026-12-11T08:45:51Z",
+          "reviewedAt": "2026-12-11T08:44:57Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.6.0/fuyu-mobile-bridge-0.6.0.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.6.0/fuyu-mobile-bridge-0.6.0.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "b373e8f570775373911321c740d16531b9afd2cc750ab2b15f520cd8807b9e8b",
+            "README.md": "3fda2e11e73803adb556914aac4827a2526301674b5a4cca8785fd5a9dcf0f0f"
+          }
+        },
         {
           "version": "0.2.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -8462,6 +8753,143 @@
       },
       "authorKeys": [],
       "versions": [
+        {
+          "version": "1.9.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "41fcc7ba861bf7a5d929de836e5fd3bbef562892",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.fuyu",
+          "sha256": "93e3b72b1eb1262f797c63259723323efe21ddef20f887925a06edfe23317e63",
+          "size": 140157,
+          "publishedAt": "2026-12-11T08:45:51Z",
+          "reviewedAt": "2026-12-11T08:44:57Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "天气",
+              "en": "Weather"
+            },
+            "description": {
+              "zh-CN": "在岛上看现在的天气和未来几天的预报，快下雨时提醒你带伞。",
+              "en": "Current weather and the next few days' forecast on the island, with a heads-up before it rains."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.open-meteo.com",
+              "geocoding-api.open-meteo.com",
+              "air-quality-api.open-meteo.com",
+              "photon.komoot.io",
+              "www.nmc.cn",
+              "api.met.no",
+              "wttr.in",
+              "ipwho.is",
+              "get.geojs.io"
+            ],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "fuyu.mobile/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.weather/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新天气",
+                  "en": "Refresh weather now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "天气",
+              "天气预报",
+              "气温",
+              "温度",
+              "下雨",
+              "降水",
+              "空气质量",
+              "AQI",
+              "紫外线",
+              "极端天气",
+              "weather",
+              "forecast",
+              "temperature",
+              "rain",
+              "air quality",
+              "uv"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.icon.svg",
+            "sha256": "5cf7854cd8bba8737d6b5610d2dd12b18016d1cff01b79353bc8d4fc912ea391"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.screenshot-1.png",
+              "sha256": "4964b952a547c9740e2a1a44cd4344144da2d3f3b3a24eb246a01d43e9cb8990",
+              "caption": {
+                "zh-CN": "岛上页面：现在、逐小时和 7 天",
+                "en": "Island page: now, hourly and 7 days"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.screenshot-2.png",
+              "sha256": "46f383660837cc97ff90ae3d100d978a5ec2ad6f7fb5757afb4c0e7cf2411b20",
+              "caption": {
+                "zh-CN": "收起条：天气图标和现在的温度",
+                "en": "Collapsed bar: a weather icon and the current temperature"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "4332401c3e0ce2f9e23e956a8f620617d7f54a169ac1310573b9a7344749da26",
+            "README.md": "92c34e8e843e77933fade0fbfafd4755688ce1a0a1262e32afd30a20a5ad9928"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.try-page.html",
+              "sha256": "5ce6fa7d8a4026934ce27c525a1ed4b1ad62646eff509ac783d0a61cafe19916",
+              "size": 410
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.try.js",
+              "sha256": "abd5e913347cbc3cae564f349426c51ba21f167e6b572b4d863b03f96a6c08ae",
+              "size": 240763
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.9.0/fuyu-weather-1.9.0.try.css",
+              "sha256": "eb4db72f3ba9207d0b33fdc058f0de23f1dfb720f09dd1c5dca55c57c089d251",
+              "size": 34635
+            }
+          }
+        },
         {
           "version": "1.8.1",
           "repository": "https://github.com/TixXin/fuyu",
