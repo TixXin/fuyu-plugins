@@ -1,18 +1,17 @@
-<!-- 提交插件请先阅读 CONTRIBUTING.md / Read CONTRIBUTING.md first -->
+<!-- 先读 CONTRIBUTING.md 和 https://fuyu.tix.xin/docs/publish/ / Read CONTRIBUTING.md and https://fuyu.tix.xin/docs/publish/ first -->
 
-## 插件 / Plugin
+## 提交什么 / What this adds
 
-- id:
-- 仓库 / Repository:
-- 版本 / Release:
+- 插件、动作或主题的名字 / Plugin, action or theme name:
+- 版本 / Version:
+- 源码仓库（插件） / Source repository (plugins):
 
 ## 确认 / Checklist
 
-- [ ] 这个 PR 只新增或修改了 `plugins/<id>.json` / This PR only adds or changes `plugins/<id>.json`
-- [ ] 我是插件仓库的所有者或其组织的公开成员 / I own the repository (or am a public member of its organization)
-- [ ] Release 的附件是 `fuyu-plugin pack` 生成的 `<id>-<version>.zip` / The release asset was built with `fuyu-plugin pack`
-- [ ] 插件只申请它用到的权限 / The plugin only asks for permissions it uses
+- [ ] 这个 PR 只改了一个提交文件：`plugins/v3/<作用域>/<名字>.json`、`actions/<用户名>/<名字>.fuyu-action.json` 或 `themes/<id>.json` / This PR changes one submission file only
+- [ ] 我是源码仓库的所有者，或拥有它的组织的公开成员 / I own the source repository (or am a public member of its organization)
+- [ ] 插件：本地跑过 `npx fuyu-plugin check --market`，新加的一行来自 `fuyu-plugin sign` 或 `fuyu-plugin publish` / Plugins: `npx fuyu-plugin check --market` passes and the new line comes from `fuyu-plugin sign` or `fuyu-plugin publish`
 
-## 插件做什么 / What it does
+## 它做什么 / What it does
 
-<!-- 一两句话，并说明为什么需要所申请的权限 / A sentence or two, and why it needs each permission -->
+<!-- 一两句话；这一版新连的地址、新运行的程序、新读写的文件，说明为什么需要 / A sentence or two, and why this version needs any new address, program or file it touches -->

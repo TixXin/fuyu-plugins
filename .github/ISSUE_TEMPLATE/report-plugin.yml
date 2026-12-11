@@ -5,8 +5,8 @@ body:
   - type: input
     id: plugin
     attributes:
-      label: 插件 id 和版本 / Plugin id and version
-      placeholder: com.example.clock 1.2.0
+      label: 插件名和版本 / Plugin name and version
+      placeholder: "@someone/weather 1.2.0"
     validations:
       required: true
   - type: dropdown
