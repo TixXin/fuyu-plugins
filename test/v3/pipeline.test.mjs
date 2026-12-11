@@ -74,6 +74,7 @@ test("a clean first release and a poisoned update go through build, review, rele
     root,
     now: Date.parse("2026-11-16T00:00:00Z"),
     ensure: async (release) => ensured.push(release),
+    countDownloads: () => new Map(),
   });
   assert.deepEqual(ensured.map((release) => release.tag), [releaseTag(DEMO, "1.0.0"), releaseTag(DEMO, "1.1.0")].slice(0, update.ok ? 2 : 1));
   assert.equal(result.doc.plugins[0].versions.at(-1).reviewedAt, "2026-11-15T00:00:00Z");

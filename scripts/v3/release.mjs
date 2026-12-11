@@ -19,7 +19,9 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { actionFiles } from "./lib/actions.mjs";
 import { bundleFiles } from "./lib/bundles.mjs";
+import { curationText } from "./lib/curation.mjs";
 import { INDEX_FILE, currentRevoked, readTrust } from "./lib/documents.mjs";
+import { releaseDownloads } from "./lib/install-stats.mjs";
 import { sha256File } from "./lib/listing.mjs";
 import { assembleIndex, downloadUrl, indexText, isoSeconds, releaseTag, versionEntry } from "./lib/market-index.mjs";
 import { validSubmissions } from "./lib/submission.mjs";
@@ -84,7 +86,7 @@ export async function ensureRelease({ repo, tag, target, title, notes, files, pr
   }
 }
 
-export async function releaseAll({ plan, buildsDir, repo, target, runId, rehearsal = false, now = Date.now(), root = ROOT, ensure = ensureRelease }) {
+export async function releaseAll({ plan, buildsDir, repo, target, runId, rehearsal = false, now = Date.now(), root = ROOT, ensure = ensureRelease, countDownloads = (name) => releaseDownloads(name, gh) }) {
   const released = new Map();
   const failed = [];
   const publishedAt = isoSeconds(now);
@@ -116,9 +118,26 @@ export async function releaseAll({ plan, buildsDir, repo, target, runId, rehears
   const revoked = currentRevoked(root, trust);
   const previous = readJson(path.join(root, INDEX_FILE));
   const actions = { files: actionFiles(root).files, released: plan.actions ?? [] };
-  const { doc, pending, bundleProblems } = assembleIndex({ submissions: validSubmissions(root), previous, released, now, revokedSerial: revoked?.serial ?? null, bundles: bundleFiles(root), actions });
-  failed.push(...bundleProblems);
-  return { doc, released: [...released.keys(), ...actions.released.map((action) => `${action.id}@${action.version}`)], failed, pending };
+  const warnings = [];
+  let downloads = null;
+  try {
+    downloads = countDownloads(repo);
+  } catch (error) {
+    warnings.push(`Install counts not refreshed, the previous ones are kept: ${error.message}`);
+  }
+  const { doc, pending, bundleProblems, curationProblems } = assembleIndex({
+    submissions: validSubmissions(root),
+    previous,
+    released,
+    now,
+    revokedSerial: revoked?.serial ?? null,
+    bundles: bundleFiles(root),
+    actions,
+    curation: curationText(root),
+    downloads,
+  });
+  failed.push(...bundleProblems, ...curationProblems);
+  return { doc, released: [...released.keys(), ...actions.released.map((action) => `${action.id}@${action.version}`)], failed, pending, warnings };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -145,6 +164,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     `### index.v3.json: serial ${result.doc.serial}, expires ${result.doc.expires}`,
     ...(result.doc.bundles ?? []).map((bundle) => `- Bundle ${bundle.id}: ${bundle.plugins.join(", ")}`),
     `- Actions: ${(result.doc.actions ?? []).length}`,
+    `- Curated: ${result.doc.plugins.filter((plugin) => plugin.curation).map((plugin) => `${plugin.name} (${plugin.curation.tier})`).join(", ") || "none"}`,
+    `- Install counts: ${result.doc.plugins.filter((plugin) => plugin.stats).length} of ${result.doc.plugins.length} plugins`,
+    ...result.warnings.map((line) => `- ⚠️ ${line}`),
     ...result.released.map((key) => `- Released ${key}`),
     ...result.failed.map((line) => `- ❌ ${line}`),
     ...plan.errors.map((line) => `- ❌ ${line}`),
