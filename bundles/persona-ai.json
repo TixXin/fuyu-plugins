@@ -1,0 +1,10 @@
+{
+  "id": "persona-ai",
+  "displayName": { "zh-CN": "AI 重度用户", "en": "AI power user" },
+  "description": {
+    "zh-CN": "离开电脑也能在手机上回 AI 的会话和审批，看着本机算力，几个字母打开工具，长时间等待时提醒你休息",
+    "en": "Answer AI sessions and approvals from your phone, watch this computer's load, open tools by typing, and take breaks during long waits"
+  },
+  "plugins": ["@fuyu/mobile-bridge", "@fuyu/system-monitor", "@fuyu/launcher", "@fuyu/health-reminders"],
+  "onboarding": true
+}

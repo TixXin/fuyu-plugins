@@ -1,0 +1,10 @@
+{
+  "id": "persona-designer",
+  "displayName": { "zh-CN": "设计", "en": "Designer" },
+  "description": {
+    "zh-CN": "素材盘插上就能管，按名字秒找文件，截图传图床好分享，边听歌边提醒你起来动动",
+    "en": "Manage asset drives as you plug them in, find files by name, share screenshots from your own storage, and take breaks while the music plays"
+  },
+  "plugins": ["@fuyu/external-storage", "@fuyu/file-search", "@fuyu/image-host", "@fuyu/now-playing", "@fuyu/health-reminders"],
+  "onboarding": true
+}
