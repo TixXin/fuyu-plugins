@@ -1,0 +1,10 @@
+{
+  "id": "persona-office",
+  "displayName": { "zh-CN": "办公", "en": "Office" },
+  "description": {
+    "zh-CN": "下班倒计时，各地时间一眼看清，算账换汇，待办记进日报，天气和久坐提醒",
+    "en": "Clock-out countdown, cities' times at a glance, sums and exchange rates, to-dos into your daily note, weather and stand-up reminders"
+  },
+  "plugins": ["@fuyu/off-work-countdown", "@fuyu/world-clock", "@fuyu/calculator", "@fuyu/todo-digest", "@fuyu/weather", "@fuyu/health-reminders"],
+  "onboarding": true
+}

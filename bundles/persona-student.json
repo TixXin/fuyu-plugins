@@ -1,0 +1,10 @@
+{
+  "id": "persona-student",
+  "displayName": { "zh-CN": "学生", "en": "Student" },
+  "description": {
+    "zh-CN": "番茄钟专心学，离线查单词，考试倒数日，作业进度环，计算器和闹钟随手用",
+    "en": "Pomodoro study sessions, an offline dictionary, exam countdowns, a to-do ring, plus a calculator and alarms"
+  },
+  "plugins": ["@fuyu/pomodoro", "@fuyu/ecdict", "@fuyu/countdown", "@fuyu/todo-ring", "@fuyu/calculator", "@fuyu/alarm"],
+  "onboarding": true
+}

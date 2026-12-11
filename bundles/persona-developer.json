@@ -1,0 +1,10 @@
+{
+  "id": "persona-developer",
+  "displayName": { "zh-CN": "开发者", "en": "Developer" },
+  "description": {
+    "zh-CN": "关注仓库的 issue、盯着 CPU 和内存、几个字母打开应用和文件，截图直接传到自己的图床",
+    "en": "Repo issues, CPU and memory at a glance, apps and files a few keystrokes away, and screenshots uploaded to your own storage"
+  },
+  "plugins": ["@fuyu/github-issues", "@fuyu/system-monitor", "@fuyu/launcher", "@fuyu/file-search", "@fuyu/image-host"],
+  "onboarding": true
+}
