@@ -189,7 +189,7 @@ test("publishing lists the new version at the commit that brought it to main, an
   assert.equal(planned.entry.keywords, undefined);
   assert.equal(planned.entry.risk, "low");
 
-  const result = await releaseAll({ plan: { builds: [], actions: plan.actions }, buildsDir: tempDir(), repo: REPO, target: second, runId: "1", root, now: Date.parse("2026-11-13T00:00:00Z") });
+  const result = await releaseAll({ plan: { builds: [], actions: plan.actions }, buildsDir: tempDir(), repo: REPO, target: second, runId: "1", root, now: Date.parse("2026-11-13T00:00:00Z"), countDownloads: () => new Map() });
   assert.deepEqual(result.failed, []);
   assert.deepEqual(market.validateIndex(result.doc), []);
   const [listed] = result.doc.actions;

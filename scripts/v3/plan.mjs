@@ -15,6 +15,7 @@ import { parseArgs } from "node:util";
 import { api } from "../lib/github.mjs";
 import { pendingActions, planActionChanges } from "./lib/actions.mjs";
 import { BUNDLES_DIR, BUNDLE_FILE_PATTERN, listedBundles } from "./lib/bundles.mjs";
+import { CURATION_FILE, listedCuration } from "./lib/curation.mjs";
 import { INDEX_FILE, REVOKED_FILE, TRUST_FILE, parseTrust, revokedChangeProblems, signatureFile, trustProblems } from "./lib/documents.mjs";
 import { changedFiles, fileAt, firstAddedAt } from "./lib/git.mjs";
 import { onProtectedMain } from "./lib/official.mjs";
@@ -119,6 +120,19 @@ export async function planPullRequest(root, { base, author, association, request
           });
         }
       }
+    }
+  }
+
+  const curationChange = changes.find(({ file }) => file === CURATION_FILE);
+  if (curationChange) {
+    if (!maintainer) errors.push(`${CURATION_FILE}: only maintainers may change the curation.`);
+    else if (curationChange.status === "D") notes.push({ name: CURATION_FILE, lines: ["Removed: no plugin is curated any more."] });
+    else {
+      const listed = new Set((parse(fileAt(base, INDEX_FILE, root), INDEX_FILE, errors)?.plugins ?? []).map((plugin) => plugin.name));
+      const checked = listedCuration(readFileSync(path.join(root, CURATION_FILE), "utf8"), listed);
+      errors.push(...checked.problems);
+      const lines = [...checked.curation].map(([name, entry]) => `${name}: ${entry.tier}${entry.note ? ` (${entry.note.en})` : ""}.`);
+      notes.push({ name: CURATION_FILE, lines: lines.length > 0 ? lines : ["No plugin is curated."] });
     }
   }
 
