@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797014269,
-  "generatedAt": "2026-12-11T18:37:49Z",
-  "expires": "2026-12-18T18:37:49Z",
+  "serial": 1797023495,
+  "generatedAt": "2026-12-11T21:11:35Z",
+  "expires": "2026-12-18T21:11:35Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1499,9 +1499,121 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 108
+        "installs": 109
       },
       "versions": [
+        {
+          "version": "1.3.2",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "7e4c58debcbaf50c140b1aa5b6e071414d539b39",
+          "engines": {
+            "fuyu": ">=0.3.10"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.fuyu",
+          "sha256": "43ed5780778886b038a0a9c9535deaccbbb0166a7c9054d7fd94ad1d6b226049",
+          "size": 191141,
+          "publishedAt": "2026-12-11T21:11:35Z",
+          "reviewedAt": "2026-12-11T21:10:06Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "全能计算器",
+              "en": "Calculator"
+            },
+            "description": {
+              "zh-CN": "岛上的全能计算器：算式、汇率、长度面积体积重量等单位换算、日期、进制、大写数字、个税、房贷、亲戚称呼和 BMI。",
+              "en": "Expressions, exchange rates, units, dates, number bases, income tax, mortgages, kinship terms and BMI."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "open.er-api.com",
+              "cdn.jsdelivr.net"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开计算器",
+                  "en": "Open Calculator"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "计算器",
+              "汇率",
+              "单位换算",
+              "个税",
+              "房贷",
+              "亲戚称呼",
+              "大写数字",
+              "进制转换",
+              "calculator",
+              "currency",
+              "unit converter",
+              "mortgage",
+              "BMI"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.icon.svg",
+            "sha256": "d69f4e55667d27f465db61cb06d4eb9ed7828a90df04f64a623aef2f4b300992"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.screenshot-1.png",
+              "sha256": "6f806e08ba0f9515fbe49cf2dc49a4e84d4e131e27cd21ea0d8bb155650f3dd5",
+              "caption": {
+                "zh-CN": "岛上页面：左边选分类，右边算",
+                "en": "Island page: pick a category on the left, work it out on the right"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "703eafb0d5ae7fd61eb70602a3a79b3b07f7724cebd9eebd4e49e63ad8f22e4e",
+            "README.md": "9ba7f626afb4f8d119bfc16bce98e97fcaa4951c866f20eae5adb1cfb53e6736"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.try-page.html",
+              "sha256": "b0ef3fd01125366fa0e527deea3879fbef0b38515f3f1fe801ab09753510862a",
+              "size": 413
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.try.js",
+              "sha256": "92d44aa53492129e67cb1cff6a2ca813102c31a5380af9f1c4a87ad56c6acf71",
+              "size": 276751
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.2/fuyu-calculator-1.3.2.try.css",
+              "sha256": "fc70571bd088f5495555e6351fb1d75360bfe28082e20f2f4c83a85fafe31bf2",
+              "size": 18515
+            }
+          }
+        },
         {
           "version": "1.3.1",
           "repository": "https://github.com/TixXin/fuyu",
@@ -4895,6 +5007,116 @@
         "installs": 3
       },
       "versions": [
+        {
+          "version": "0.11.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "e6e9ae359732f1cc8f657120f9a63a93376c663e",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.11.0/fuyu-mobile-bridge-0.11.0.fuyu",
+          "sha256": "f7a119f178ddb375ca44cf1096542774b6fa54854db091062bd2042140c9ad38",
+          "size": 338154,
+          "publishedAt": "2026-12-11T21:11:35Z",
+          "reviewedAt": "2026-12-11T21:10:06Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.11.0/fuyu-mobile-bridge-0.11.0.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.11.0/fuyu-mobile-bridge-0.11.0.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "1a174e1e4e37669b756e5a63105dc7a534ef92f319cc8df9e4e344fe80937704",
+            "README.md": "d150bb1a96712c790c72cfaf081b71a202b6ff54302ba7b693180d2f629adca4"
+          }
+        },
         {
           "version": "0.10.0",
           "repository": "https://github.com/TixXin/fuyu",
