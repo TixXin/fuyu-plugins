@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1796991646,
-  "generatedAt": "2026-12-11T12:20:46Z",
-  "expires": "2026-12-18T12:20:46Z",
+  "serial": 1797001809,
+  "generatedAt": "2026-12-11T15:10:09Z",
+  "expires": "2026-12-18T15:10:09Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1138,6 +1138,90 @@
       },
       "versions": [
         {
+          "version": "0.3.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "79d167c992c863f31f5caff2568071b942209867",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.3.0/fuyu-antigravity-approval-0.3.0.fuyu",
+          "sha256": "1ab3d1fa30d4d66938451045e6f5e79d5de567053eebbf84fcb74506a44da919",
+          "size": 475622,
+          "publishedAt": "2026-12-11T15:10:09Z",
+          "reviewedAt": "2026-12-11T15:09:15Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 岛上审批",
+              "en": "Antigravity island approval"
+            },
+            "description": {
+              "zh-CN": "实验：Antigravity 跑命令前在岛上审批，可让 AI 先分诊；只读命令不打扰，浮屿没开时照常放行。",
+              "en": "Experimental: approve Antigravity's commands on the island, with optional AI triage."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "approvals/v1",
+                "ai/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "developer",
+              "productivity"
+            ],
+            "keywords": [
+              "Antigravity",
+              "agy",
+              "审批",
+              "岛上审批",
+              "命令确认",
+              "Gemini",
+              "approvals",
+              "command approval",
+              "AI 分诊",
+              "AI triage",
+              "experimental"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.3.0/fuyu-antigravity-approval-0.3.0.icon.svg",
+            "sha256": "ab096bc818702ca7daf72de885524cda11d875c3d97b31378f211453b328d35e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.3.0/fuyu-antigravity-approval-0.3.0.screenshot-1.png",
+              "sha256": "bf32961bb5423df793b671f099b54e0c770b159bb1f1ebb37cd233709b9bdaf4",
+              "caption": {
+                "zh-CN": "设置页：不拦、AI 分诊、严格三档审批方式，放行规则和最近的命令",
+                "en": "Settings: don't stop, AI triage or strict mode, pass rules and recent commands"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "ae434896109ab3f95502d3f9c276e46cee712b412ba50e41b703a21e64f787d0",
+            "README.md": "a23ea82d929061d6ed9e48bd32a3759410755562852dcdf32a08c0f364a490f7"
+          }
+        },
+        {
           "version": "0.2.0",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "64aed6687c9a4efd7056f862dbe6aa462d0211c8",
@@ -1415,7 +1499,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 106
+        "installs": 107
       },
       "versions": [
         {
@@ -3904,7 +3988,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 10
+        "installs": 11
       },
       "versions": [
         {
@@ -4812,6 +4896,115 @@
       },
       "versions": [
         {
+          "version": "0.8.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "39bdbf8195898d9944a71f194eb7283ed7e3139f",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.8.0/fuyu-mobile-bridge-0.8.0.fuyu",
+          "sha256": "25cab9c7beeb82c1a1a7fee72e7d38b10cc8ee3b529e2093381b7bfdd67275a9",
+          "size": 332296,
+          "publishedAt": "2026-12-11T15:10:09Z",
+          "reviewedAt": "2026-12-11T15:09:15Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.8.0/fuyu-mobile-bridge-0.8.0.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.8.0/fuyu-mobile-bridge-0.8.0.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "f79dfb29e1b1558e83ce56915828d393ca23b0ed00a79ef90b3352923cd49ed3",
+            "README.md": "d150bb1a96712c790c72cfaf081b71a202b6ff54302ba7b693180d2f629adca4"
+          }
+        },
+        {
           "version": "0.6.0",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "41fcc7ba861bf7a5d929de836e5fd3bbef562892",
@@ -5119,7 +5312,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 123
+        "installs": 124
       },
       "versions": [
         {
@@ -7565,7 +7758,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 251
+        "installs": 255
       },
       "versions": [
         {
@@ -9228,7 +9421,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 243
+        "installs": 244
       },
       "versions": [
         {
@@ -10296,7 +10489,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 32
+        "installs": 33
       },
       "versions": [
         {
