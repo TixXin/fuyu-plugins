@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797023495,
-  "generatedAt": "2026-12-11T21:11:35Z",
-  "expires": "2026-12-18T21:11:35Z",
+  "serial": 1797071121,
+  "generatedAt": "2026-12-12T10:25:21Z",
+  "expires": "2026-12-19T10:25:21Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -468,7 +468,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 65
+        "installs": 66
       },
       "versions": [
         {
@@ -1134,7 +1134,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 3
+        "installs": 4
       },
       "versions": [
         {
@@ -1397,6 +1397,99 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "bfe0ae189fde35c2fa2c1cc94279d28e685602a4",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.5"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.1/fuyu-bookmarks-0.1.1.fuyu",
+          "sha256": "6d2930200b6f057a4e71c537586ec487c76e845fef2de1cf61a19b1bad1b020e",
+          "size": 165614,
+          "publishedAt": "2026-12-12T10:25:21Z",
+          "reviewedAt": "2026-12-12T10:23:54Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "书签搜索",
+              "en": "Bookmark search"
+            },
+            "description": {
+              "zh-CN": "在统一搜索里搜 Chrome、Edge 和 Brave 的书签，回车打开，Ctrl/⌘+K 复制链接或看详情。",
+              "en": "Search your Chrome, Edge and Brave bookmarks from the quick panel; Enter opens one, Ctrl/⌘+K copies the link or shows details."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [],
+            "commands": [
+              {
+                "id": "search",
+                "title": {
+                  "zh-CN": "搜索书签",
+                  "en": "Search bookmarks"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "书签",
+              "收藏",
+              "浏览器",
+              "bookmark",
+              "bookmarks",
+              "browser",
+              "chrome",
+              "edge"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.1/fuyu-bookmarks-0.1.1.icon.svg",
+            "sha256": "6579bd571feb195107fe69ecbb57b099ca610fd3763fda04d96331d0632b6b93"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.1/fuyu-bookmarks-0.1.1.screenshot-1.png",
+              "sha256": "868da65d8d989b4fc8cf2726023b41741b635e80f1eb97b191ddaa2d53284b36",
+              "caption": {
+                "zh-CN": "在统一搜索里打开「搜索书签」，按浏览器分组列出书签",
+                "en": "Open Search bookmarks in unified search: bookmarks grouped by browser"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.1/fuyu-bookmarks-0.1.1.screenshot-2.png",
+              "sha256": "8ae0eb8ce850bd70bef81d478eee93744a38fc23d24d9c8b9574d4c00a903b4c",
+              "caption": {
+                "zh-CN": "按 ⌘K / Ctrl+K 打开动作面板：打开、看详情、复制链接",
+                "en": "Press ⌘K / Ctrl+K for actions: open, show details, copy the link"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "220c4dfdca4a601bf1ce7f9b786213d04672c966cd5e9de00c3339b488cc86ad",
+            "README.md": "c7c8ebaab64ed756c368e54b5f298e87fb4b06d6339dddd00912c56658413b08"
+          }
+        },
+        {
           "version": "0.1.0",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "c4e9909ca5fcbccaa8052f3eb32210960b219526",
@@ -1499,7 +1592,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 109
+        "installs": 115
       },
       "versions": [
         {
@@ -2016,7 +2109,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 80
+        "installs": 82
       },
       "versions": [
         {
@@ -2745,7 +2838,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 55
+        "installs": 60
       },
       "versions": [
         {
@@ -3002,7 +3095,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 9
+        "installs": 11
       },
       "versions": [
         {
@@ -3263,7 +3356,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 51
+        "installs": 52
       },
       "versions": [
         {
@@ -4100,7 +4193,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 11
+        "installs": 12
       },
       "versions": [
         {
@@ -4616,7 +4709,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 83
+        "installs": 85
       },
       "versions": [
         {
@@ -5004,7 +5097,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 3
+        "installs": 6
       },
       "versions": [
         {
@@ -5643,7 +5736,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 124
+        "installs": 127
       },
       "versions": [
         {
@@ -6029,7 +6122,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 7
+        "installs": 8
       },
       "versions": [
         {
@@ -6400,7 +6493,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 100
+        "installs": 105
       },
       "versions": [
         {
@@ -7470,7 +7563,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 53
+        "installs": 57
       },
       "versions": [
         {
@@ -8089,9 +8182,122 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 258
+        "installs": 267
       },
       "versions": [
+        {
+          "version": "1.3.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "8366227e6a83468c796ccc94e01f4222804a9845",
+          "engines": {
+            "fuyu": ">=0.3.10"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.fuyu",
+          "sha256": "f241ae9a642df7d9248033a4dff9591bda6118180dd7355b4cad9fdedb4ff548",
+          "size": 184948,
+          "publishedAt": "2026-12-12T10:25:21Z",
+          "reviewedAt": "2026-12-12T10:23:54Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "系统监控",
+              "en": "System monitor"
+            },
+            "description": {
+              "zh-CN": "在岛上看 CPU、GPU、内存、网速、电池和最占资源的程序，读数偏高时收起条会变色提醒。",
+              "en": "CPU, GPU, memory, network, battery and the busiest programs on the island; the bar changes color when readings run high."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "information"
+            ],
+            "keywords": [
+              "系统监控",
+              "性能",
+              "任务管理器",
+              "活动监视器",
+              "CPU",
+              "GPU",
+              "内存",
+              "网速",
+              "电池",
+              "温度",
+              "system monitor",
+              "performance",
+              "memory",
+              "RAM",
+              "network speed",
+              "battery",
+              "task manager"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.icon.svg",
+            "sha256": "e8a219d5721a4fb6b7889986b10ec4c640d06f64e17615b1ba90d42cd6f7f07f"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.screenshot-1.png",
+              "sha256": "f8d44b7357471b215ddb692fb07ecc155386d27a488da113a9d941d20b060359",
+              "caption": {
+                "zh-CN": "岛上页面：CPU、GPU、内存、网速和最占资源的程序",
+                "en": "Island page: CPU, GPU, memory, network and the busiest programs"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.screenshot-2.png",
+              "sha256": "3de73b173ba6d856cca2f7316d2a74f1def044b5d470578ca8508b95c7486cde",
+              "caption": {
+                "zh-CN": "收起条：CPU、内存占用和网速",
+                "en": "Collapsed bar: CPU and memory use, network speed"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "513f749ba4c6c0dbc3fdd8b0fa6c557dff3f28e86db738eaab35f0789f78edeb",
+            "README.md": "04e153121e237ff649b2e3e9aac6a451083fae4b1e6c57e014be8adcabcaea97"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.try-page.html",
+              "sha256": "197e47c8a96a5ed0491eaa6adf248167f2097ea9ebe338f6059ca66119ad3540",
+              "size": 417
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.try.js",
+              "sha256": "c8e9651034dc5dd70194b22ad67a5202dd3cfd10926183aa15f8efa9d15bfa1c",
+              "size": 231485
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.3.0/fuyu-system-monitor-1.3.0.try.css",
+              "sha256": "586e034d4faf3bf62d9b757ef391fdd0e383c3cc7b24e80a07f830f9cdaf8499",
+              "size": 18596
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -9045,7 +9251,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 85
+        "installs": 86
       },
       "versions": [
         {
@@ -9331,7 +9537,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 89
+        "installs": 90
       },
       "versions": [
         {
@@ -9752,7 +9958,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 244
+        "installs": 252
       },
       "versions": [
         {
@@ -10820,7 +11026,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 33
+        "installs": 37
       },
       "versions": [
         {
@@ -11579,7 +11785,7 @@
         }
       },
       "stats": {
-        "installs": 41
+        "installs": 45
       },
       "versions": [
         {
@@ -11857,7 +12063,7 @@
         }
       ],
       "stats": {
-        "installs": 4
+        "installs": 5
       },
       "versions": [
         {
