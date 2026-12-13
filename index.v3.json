@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797095823,
-  "generatedAt": "2026-12-12T17:17:03Z",
-  "expires": "2026-12-19T17:17:03Z",
+  "serial": 1797179778,
+  "generatedAt": "2026-12-13T16:36:18Z",
+  "expires": "2026-12-20T16:36:18Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -17,7 +17,7 @@
         }
       ],
       "stats": {
-        "installs": 3
+        "installs": 4
       },
       "versions": [
         {
@@ -468,7 +468,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 66
+        "installs": 69
       },
       "versions": [
         {
@@ -1134,7 +1134,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 4
+        "installs": 5
       },
       "versions": [
         {
@@ -1393,7 +1393,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 2
+        "installs": 3
       },
       "versions": [
         {
@@ -1592,7 +1592,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 115
+        "installs": 116
       },
       "versions": [
         {
@@ -2109,7 +2109,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 82
+        "installs": 88
       },
       "versions": [
         {
@@ -3095,7 +3095,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 11
+        "installs": 15
       },
       "versions": [
         {
@@ -3356,7 +3356,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 52
+        "installs": 63
       },
       "versions": [
         {
@@ -3664,7 +3664,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 33
+        "installs": 36
       },
       "versions": [
         {
@@ -4193,7 +4193,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 12
+        "installs": 16
       },
       "versions": [
         {
@@ -4510,7 +4510,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 6
+        "installs": 8
       },
       "versions": [
         {
@@ -4709,7 +4709,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 85
+        "installs": 99
       },
       "versions": [
         {
@@ -5097,7 +5097,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 6
+        "installs": 7
       },
       "versions": [
         {
@@ -5736,7 +5736,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 127
+        "installs": 128
       },
       "versions": [
         {
@@ -6493,7 +6493,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 106
+        "installs": 118
       },
       "versions": [
         {
@@ -7563,7 +7563,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 57
+        "installs": 66
       },
       "versions": [
         {
@@ -8182,7 +8182,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 269
+        "installs": 278
       },
       "versions": [
         {
@@ -8818,7 +8818,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 1
+        "installs": 2
       },
       "versions": [
         {
@@ -9537,7 +9537,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 90
+        "installs": 104
       },
       "versions": [
         {
@@ -9958,7 +9958,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 255
+        "installs": 271
       },
       "versions": [
         {
@@ -11026,7 +11026,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 38
+        "installs": 42
       },
       "versions": [
         {
