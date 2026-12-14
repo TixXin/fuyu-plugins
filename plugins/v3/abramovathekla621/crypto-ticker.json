@@ -16,6 +16,15 @@
         "keyId": "76518d5ea6606a4f",
         "signature": "tgU4QFMO34la5YxFDXbWJ4WzCHxp8EzExzEQmNZ/Sc13/KTtG/JkO0Ovt/BiMFELb3RjYr25l/Q5YuZeOFvSCw=="
       }
+    },
+    {
+      "version": "0.1.2",
+      "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+      "commit": "fb6bd3a3b8802346ad91d93002cda90fb9ad54a0",
+      "authorSignature": {
+        "keyId": "76518d5ea6606a4f",
+        "signature": "/jjjVf5KypWEqjNn/OdXxd5IruA5OYOO9YUxKBtdcgK50jLuohlJF64zgtG67plKfxED2bPQMzbHS37bSMMSDw=="
+      }
     }
   ]
 }
