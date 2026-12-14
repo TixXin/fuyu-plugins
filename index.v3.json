@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797223461,
-  "generatedAt": "2026-12-14T04:44:21Z",
-  "expires": "2026-12-21T04:44:21Z",
+  "serial": 1797230076,
+  "generatedAt": "2026-12-14T06:34:36Z",
+  "expires": "2026-12-21T06:34:36Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -173,6 +173,143 @@
         "installs": 4
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "fb6bd3a3b8802346ad91d93002cda90fb9ad54a0",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.fuyu",
+          "sha256": "29ee550a6da879f2253d4373f191ad649e91588b71989764f6338c8e3e9eec64",
+          "size": 219573,
+          "publishedAt": "2026-12-14T06:34:36Z",
+          "reviewedAt": "2026-12-14T06:33:37Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "/jjjVf5KypWEqjNn/OdXxd5IruA5OYOO9YUxKBtdcgK50jLuohlJF64zgtG67plKfxED2bPQMzbHS37bSMMSDw=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "加密行情",
+              "en": "Crypto"
+            },
+            "description": {
+              "zh-CN": "在岛上看加密币实时行情：支持 Gate 小币、Binance、OKX，WebSocket 秒级跳动、K 线与到价/异动提醒。",
+              "en": "Live crypto quotes on the island: Gate small-cap, Binance & OKX via WebSocket with charts and price alerts."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.gateio.ws",
+              "data-api.binance.vision",
+              "data-stream.binance.vision",
+              "www.okx.com",
+              "ws.okx.com",
+              "open.er-api.com"
+            ],
+            "inject": {
+              "required": [
+                "clients",
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "locale",
+                "messages/v1",
+                "mcp"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新加密行情",
+                  "en": "Refresh crypto quotes now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "crypto",
+              "bitcoin",
+              "btc",
+              "eth",
+              "gate",
+              "binance",
+              "okx",
+              "ticker",
+              "websocket",
+              "alert",
+              "加密币",
+              "加密货币",
+              "行情",
+              "币价",
+              "提醒",
+              "小币"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.icon.svg",
+            "sha256": "5c9b997e890f27e5a3aa759724253a14e226b833dfa1b3446da76c921f4d4aeb"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.screenshot-1.png",
+              "sha256": "c0e91a8308e8812dec0fda52afac4adec892a4407b61740f5ab2604192b7d5a1",
+              "caption": {
+                "zh-CN": "岛上行情页：左图右表展示实时价、K 线走势与多交易所自选列表",
+                "en": "Island page: live chart, 24h metrics, and multi-exchange watchlist"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.screenshot-2.png",
+              "sha256": "dfdf70d14e9534510b9086ed35d5c891fd322dfe147622c25820e9c70d4e1fa9",
+              "caption": {
+                "zh-CN": "收起条：自选加密币 WebSocket 秒级更新轮播显示",
+                "en": "Collapsed bar: live WebSocket crypto quotes rotating on the bar"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "33018a0ea0f21ca3e19c7309001c76d95340df68224e6ba8f7376a68e647fcad",
+            "README.md": "fd13e91ac694e475bea82f59060a380911b579f6d85e5b2b7304587179c50969"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.try-page.html",
+              "sha256": "ee40121a2d9a0a08d6ec94c8f145c0a2ff333c7882a1ecc05ec43056e6013793",
+              "size": 429
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.try.js",
+              "sha256": "8ae165df274e08e5777613c70ac278d4c7eca53f86d570d88315a005838cbca9",
+              "size": 272441
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.crypto-ticker@0.1.2/abramovathekla621-crypto-ticker-0.1.2.try.css",
+              "sha256": "e1400cb97c481368ed06fdb645f3461442e16c2bca690381a2205f98536e4d5e",
+              "size": 24894
+            }
+          }
+        },
         {
           "version": "0.1.1",
           "repository": "https://github.com/abramovathekla621/fuyu-plugins",
@@ -1134,7 +1271,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 7
+        "installs": 8
       },
       "versions": [
         {
@@ -1769,7 +1906,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 122
+        "installs": 123
       },
       "versions": [
         {
@@ -3127,7 +3264,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 62
+        "installs": 63
       },
       "versions": [
         {
@@ -3480,7 +3617,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 17
+        "installs": 18
       },
       "versions": [
         {
@@ -3867,7 +4004,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 67
+        "installs": 69
       },
       "versions": [
         {
@@ -4814,7 +4951,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 17
+        "installs": 18
       },
       "versions": [
         {
@@ -5131,7 +5268,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 11
+        "installs": 12
       },
       "versions": [
         {
@@ -5423,7 +5560,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 104
+        "installs": 106
       },
       "versions": [
         {
@@ -5927,7 +6064,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 10
+        "installs": 14
       },
       "versions": [
         {
@@ -7172,7 +7309,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 11
+        "installs": 13
       },
       "versions": [
         {
@@ -7543,7 +7680,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 137
+        "installs": 139
       },
       "versions": [
         {
@@ -9370,7 +9507,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 291
+        "installs": 296
       },
       "versions": [
         {
@@ -10121,7 +10258,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 2
+        "installs": 3
       },
       "versions": [
         {
@@ -10840,7 +10977,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 111
+        "installs": 112
       },
       "versions": [
         {
@@ -11261,7 +11398,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 279
+        "installs": 283
       },
       "versions": [
         {
@@ -12466,7 +12603,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 54
+        "installs": 58
       },
       "versions": [
         {
