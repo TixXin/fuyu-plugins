@@ -1,0 +1,21 @@
+{
+  "name": "@abramovathekla621/authenticator",
+  "path": "authenticator",
+  "authorKeys": [
+    {
+      "keyId": "76518d5ea6606a4f",
+      "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+    }
+  ],
+  "versions": [
+    {
+      "version": "0.1.3",
+      "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+      "commit": "8f7e91c4b34f2cbc2eecf07f4dd7bb080ab08054",
+      "authorSignature": {
+        "keyId": "76518d5ea6606a4f",
+        "signature": "jGL/EuzfLc+OYXbzX7pB0tOYnJ05ZcxzuC2zeUe9I1kznKYk//h0UodeKaV0GhmDi1Zsp25M0tNtDoTup35OCQ=="
+      }
+    }
+  ]
+}
