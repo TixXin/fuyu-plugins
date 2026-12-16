@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797397799,
-  "generatedAt": "2026-12-16T05:09:59Z",
-  "expires": "2026-12-23T05:09:59Z",
+  "serial": 1797428571,
+  "generatedAt": "2026-12-16T13:42:51Z",
+  "expires": "2026-12-23T13:42:51Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -605,7 +605,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 84
+        "installs": 85
       },
       "versions": [
         {
@@ -1405,7 +1405,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 9
+        "installs": 10
       },
       "versions": [
         {
@@ -2865,7 +2865,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 110
+        "installs": 111
       },
       "versions": [
         {
@@ -4058,7 +4058,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 25
+        "installs": 26
       },
       "versions": [
         {
@@ -5628,7 +5628,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 24
+        "installs": 25
       },
       "versions": [
         {
@@ -7102,7 +7102,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 22
+        "installs": 27
       },
       "versions": [
         {
@@ -8570,7 +8570,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 18
+        "installs": 19
       },
       "versions": [
         {
@@ -9061,7 +9061,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 155
+        "installs": 156
       },
       "versions": [
         {
@@ -10407,7 +10407,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 80
+        "installs": 81
       },
       "versions": [
         {
@@ -11156,7 +11156,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 353
+        "installs": 354
       },
       "versions": [
         {
@@ -11907,7 +11907,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 5
+        "installs": 6
       },
       "versions": [
         {
@@ -12486,7 +12486,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 93
+        "installs": 94
       },
       "versions": [
         {
@@ -12879,7 +12879,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 117
+        "installs": 118
       },
       "versions": [
         {
@@ -14611,7 +14611,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 68
+        "installs": 69
       },
       "versions": [
         {
