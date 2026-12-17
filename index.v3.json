@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797428571,
-  "generatedAt": "2026-12-16T13:42:51Z",
-  "expires": "2026-12-23T13:42:51Z",
+  "serial": 1797497217,
+  "generatedAt": "2026-12-17T08:46:57Z",
+  "expires": "2026-12-24T08:46:57Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -605,7 +605,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 85
+        "installs": 87
       },
       "versions": [
         {
@@ -1405,7 +1405,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 10
+        "installs": 12
       },
       "versions": [
         {
@@ -1832,7 +1832,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 7
+        "installs": 8
       },
       "versions": [
         {
@@ -2124,7 +2124,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 138
+        "installs": 143
       },
       "versions": [
         {
@@ -2865,7 +2865,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 111
+        "installs": 113
       },
       "versions": [
         {
@@ -3705,7 +3705,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 67
+        "installs": 70
       },
       "versions": [
         {
@@ -4058,7 +4058,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 26
+        "installs": 34
       },
       "versions": [
         {
@@ -4571,7 +4571,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 81
+        "installs": 86
       },
       "versions": [
         {
@@ -5099,7 +5099,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 39
+        "installs": 40
       },
       "versions": [
         {
@@ -5628,7 +5628,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 25
+        "installs": 28
       },
       "versions": [
         {
@@ -6097,7 +6097,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 17
+        "installs": 20
       },
       "versions": [
         {
@@ -6482,9 +6482,125 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 118
+        "installs": 126
       },
       "versions": [
+        {
+          "version": "1.2.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "4ffa9c0ad1596d3e28c72c94518c9fa343574da6",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.fuyu",
+          "sha256": "3386b36cbc1b3ea559cdc187c2fc049ed30105bc51285818e0fe6d4f346bc9e9",
+          "size": 74244,
+          "publishedAt": "2026-12-17T08:46:57Z",
+          "reviewedAt": "2026-12-17T08:45:55Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "应用启动台",
+              "en": "App launcher"
+            },
+            "description": {
+              "zh-CN": "在岛上输入几个字母就能打开电脑上的应用，常用的排在前面。",
+              "en": "Type a few letters on the island to open any app on your computer; the ones you use most come first."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开应用启动台",
+                  "en": "Open App launcher"
+                }
+              },
+              {
+                "id": "rescan",
+                "title": {
+                  "zh-CN": "重新扫描应用",
+                  "en": "Rescan apps"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "启动台",
+              "启动器",
+              "应用",
+              "打开应用",
+              "搜索应用",
+              "快速启动",
+              "launcher",
+              "launchpad",
+              "app",
+              "apps",
+              "open app"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.icon.svg",
+            "sha256": "d9559e5a6024379559db9624e4f00a65c064bf562b83da5d1d6706e5f9731756"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.screenshot-1.png",
+              "sha256": "45c58f3d1603a8c23a94fc2c2b16b2557d2720dc86f97a7c0499469ecf040bd2",
+              "caption": {
+                "zh-CN": "最近用过的应用排在最前，回车就能打开",
+                "en": "Recently used apps come first; press Enter to open"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "ec6fa1fe0de5adb0030ca4c074901ade3a2378d822ccf744eaf6a1172a0be8b0",
+            "README.md": "0e22d48dbf794b656a953417774c138768fca2809d69914b2c4bae7efef13055"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.try-page.html",
+              "sha256": "bb48b8fda4c35ad2d465e4dd521a45a0813adfb2e59fbfecad5fed95ad80c8fd",
+              "size": 411
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.try.js",
+              "sha256": "13d9c372489937d88d1a325b3e9ecb198931b658a5bb10729c3baae86ede8d5c",
+              "size": 217847
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.5/fuyu-launcher-1.2.5.try.css",
+              "sha256": "431f1d2d175da8128f085bdb70a227ae4596ad9d544a5052e1a7b77a51131f13",
+              "size": 11621
+            }
+          }
+        },
         {
           "version": "1.2.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -7102,9 +7218,122 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 27
+        "installs": 38
       },
       "versions": [
+        {
+          "version": "0.32.7",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "0edca8b619a908a37a25b3f07e736c6b1819c8f0",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.32.7/fuyu-mobile-bridge-0.32.7.fuyu",
+          "sha256": "88b4080873d33eda123a8af7501e9d826f32525db78535ea977677587a2995bc",
+          "size": 422721,
+          "publishedAt": "2026-12-17T08:46:57Z",
+          "reviewedAt": "2026-12-17T08:45:55Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-context/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.32.7/fuyu-mobile-bridge-0.32.7.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.32.7/fuyu-mobile-bridge-0.32.7.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "054a49e467648d2b1dfd717b4d653f8492c6b08e764ea727f5be0287df599ae4",
+            "README.md": "d3974dfe0a690a7d12cd184d151012bd2e12b6525e901c28fb5450ac3d1fd37b"
+          }
+        },
         {
           "version": "0.31.1",
           "repository": "https://github.com/TixXin/fuyu",
@@ -8184,7 +8413,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 132
+        "installs": 134
       },
       "versions": [
         {
@@ -8570,7 +8799,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 19
+        "installs": 20
       },
       "versions": [
         {
@@ -9061,7 +9290,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 156
+        "installs": 167
       },
       "versions": [
         {
@@ -10407,7 +10636,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 81
+        "installs": 86
       },
       "versions": [
         {
@@ -11156,7 +11385,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 354
+        "installs": 384
       },
       "versions": [
         {
@@ -12486,7 +12715,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 94
+        "installs": 96
       },
       "versions": [
         {
@@ -12879,7 +13108,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 118
+        "installs": 121
       },
       "versions": [
         {
@@ -13406,7 +13635,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 317
+        "installs": 333
       },
       "versions": [
         {
