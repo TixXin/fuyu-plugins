@@ -1,0 +1,11 @@
+{
+  "name": "@fuyu/agent-history",
+  "path": "plugins/v3/official/agent-history",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "d883c5b545aaf21e7fd56ac40f74b48965c886f2"
+    }
+  ]
+}
