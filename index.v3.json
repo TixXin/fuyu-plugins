@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797521189,
-  "generatedAt": "2026-12-17T15:26:29Z",
-  "expires": "2026-12-24T15:26:29Z",
+  "serial": 1797570478,
+  "generatedAt": "2026-12-18T05:07:58Z",
+  "expires": "2026-12-25T05:07:58Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -604,7 +604,107 @@
         "official": true
       },
       "authorKeys": [],
+      "stats": {
+        "installs": 2
+      },
       "versions": [
+        {
+          "version": "0.3.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9572cdeebbdb27c9b506cb302f5c00cfbb96f72f",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.fuyu",
+          "sha256": "7f07f58aa0f672a21f3dc3643e157f1a107edd05711dc14374a549597a03d79b",
+          "size": 109376,
+          "publishedAt": "2026-12-18T05:07:58Z",
+          "reviewedAt": "2026-12-18T05:06:33Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "会话历史",
+              "en": "Session history"
+            },
+            "description": {
+              "zh-CN": "记下岛上看到过的 AI 代理会话，按天回看几天前的会话，可搜索、可跳转。",
+              "en": "Browse the AI agent sessions of past days, recorded from the session list the island already has."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "agents/v1"
+              ],
+              "optional": [
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "会话历史",
+              "AI 代理",
+              "历史记录",
+              "Claude Code",
+              "Codex",
+              "session history",
+              "agent",
+              "history"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.icon.svg",
+            "sha256": "e8b547eb080aa06cf6a09471cf50ee69b5c5ba3ff906cd587441b14f9896761e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.screenshot-1.png",
+              "sha256": "aa344dc803008c4d06cc6355fa081e45c6c133f447aefd6b9777f3618f524f53",
+              "caption": {
+                "zh-CN": "岛上页面：按天分组的会话历史，可搜索、可筛代理",
+                "en": "Island page: session history grouped by day, with search and an agent filter"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "2438db4a23b38e9eebbfba5bd6c26dabe88126e474734dfda2570e10f0e44f18",
+            "README.md": "03196fd6c0e3a7db3508056bea6ef2b8c25b7a0fa405efaebd54b7fb23e926bf"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.try-page.html",
+              "sha256": "3f17299bfc9b00e62858976800cecfc688b16feedcd072349ea120307831ff1f",
+              "size": 416
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.try.js",
+              "sha256": "a6be8af77080b0fe38d5955ad0749dc7156464a76e3191208e22c6dd13b1f065",
+              "size": 215727
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.3.0/fuyu-agent-history-0.3.0.try.css",
+              "sha256": "cf1e7023925189c8020103e332a288d77a8a135cd7cd5bb46c286aeaf3e950d4",
+              "size": 10721
+            }
+          }
+        },
         {
           "version": "0.1.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -2231,7 +2331,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 144
+        "installs": 149
       },
       "versions": [
         {
@@ -3812,7 +3912,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 70
+        "installs": 74
       },
       "versions": [
         {
@@ -4678,7 +4778,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 88
+        "installs": 97
       },
       "versions": [
         {
@@ -6204,7 +6304,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 21
+        "installs": 24
       },
       "versions": [
         {
@@ -6589,7 +6689,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 131
+        "installs": 142
       },
       "versions": [
         {
@@ -7325,9 +7425,121 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 41
+        "installs": 46
       },
       "versions": [
+        {
+          "version": "0.36.2",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "07010f19982fc1947beb04fe990fa32e938101e4",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.36.2/fuyu-mobile-bridge-0.36.2.fuyu",
+          "sha256": "39e30cd4faa5a8d5737dc907f83ffe03162ec96fe7dfa6313db97934e83203c1",
+          "size": 420907,
+          "publishedAt": "2026-12-18T05:07:58Z",
+          "reviewedAt": "2026-12-18T05:06:33Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-context/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.36.2/fuyu-mobile-bridge-0.36.2.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.36.2/fuyu-mobile-bridge-0.36.2.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "35395f53342ca6dae2a98c12e3993f4ecba5e8d40b0d91dc94c5de22e200839b",
+            "README.md": "52649429a7204f7e589cdd71f0098a7ecfa1ffcff329dad86305ccfe8b8261de"
+          }
+        },
         {
           "version": "0.35.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -10855,7 +11067,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 86
+        "installs": 92
       },
       "versions": [
         {
@@ -11734,7 +11946,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 396
+        "installs": 400
       },
       "versions": [
         {
@@ -13984,7 +14196,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 335
+        "installs": 336
       },
       "versions": [
         {
@@ -15189,7 +15401,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 69
+        "installs": 73
       },
       "versions": [
         {
@@ -16164,7 +16376,7 @@
         }
       },
       "stats": {
-        "installs": 49
+        "installs": 50
       },
       "versions": [
         {
