@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797756140,
-  "generatedAt": "2026-12-20T08:42:20Z",
-  "expires": "2026-12-27T08:42:20Z",
+  "serial": 1797760661,
+  "generatedAt": "2026-12-20T09:57:41Z",
+  "expires": "2026-12-27T09:57:41Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -152,6 +152,152 @@
               "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.4/abramovathekla621-antigravity-usage-0.2.4.try.css",
               "sha256": "302f1e2663808233bff9f323f6f10b467b5e829645890e061f884a4c749b8ff0",
               "size": 20316
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "@abramovathekla621/authenticator",
+      "publisher": {
+        "github": "abramovathekla621",
+        "official": false
+      },
+      "authorKeys": [
+        {
+          "keyId": "76518d5ea6606a4f",
+          "publicKey": "rCzYzTjbFSUI8ZIGqwbsWbt2m8C4y6g58+vGTugDO5w="
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.3",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "8f7e91c4b34f2cbc2eecf07f4dd7bb080ab08054",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.fuyu",
+          "sha256": "9dd0ae61dcd4d72754f3be93e415471d39d8de39208c73c04c07dff017a855aa",
+          "size": 177553,
+          "publishedAt": "2026-12-20T09:57:41Z",
+          "reviewedAt": "2026-12-20T09:56:46Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "jGL/EuzfLc+OYXbzX7pB0tOYnJ05ZcxzuC2zeUe9I1kznKYk//h0UodeKaV0GhmDi1Zsp25M0tNtDoTup35OCQ=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "2FA 验证码",
+              "en": "2FA Authenticator"
+            },
+            "description": {
+              "zh-CN": "纯离线 TOTP/HOTP/Steam 验证码管理，钥匙串加密、定时自动锁定、统一搜索直出与一键粘贴。",
+              "en": "Offline TOTP/HOTP/Steam 2FA manager with OS keychain encryption, timed auto-lock, unified search, and one-click paste."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "clients",
+                "commands",
+                "secrets/v1"
+              ],
+              "optional": [
+                "biometrics/v1",
+                "clipboard/v1",
+                "system-context/v1",
+                "settings",
+                "locale",
+                "island",
+                "search.sources",
+                "clipboard.actions"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "lock",
+                "title": {
+                  "zh-CN": "立即锁定 2FA 验证码",
+                  "en": "Lock 2FA Authenticator now"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "2fa",
+              "totp",
+              "hotp",
+              "otp",
+              "authenticator",
+              "mfa",
+              "steam",
+              "security",
+              "验证码",
+              "动态口令",
+              "两步验证",
+              "身份验证器"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.icon.svg",
+            "sha256": "e19fd6bb307b3f8dc6d97e709c3e7e427603ce9fc5817f3c49b279c903d2f54c"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.screenshot-1.png",
+              "sha256": "53c76c22da38fc4afb02da26567ef0a1c6437235854f451486d04eedea45db37",
+              "caption": {
+                "zh-CN": "岛上 2FA 面板：实时动态码、环形倒计时、临期下期预览与一键复制粘贴",
+                "en": "Island 2FA dashboard: live codes, countdown rings, next-code preview, and one-click copy/paste"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.screenshot-2.png",
+              "sha256": "0f7c847dc5cb3a2f52a1b727fbb35baaf72bf19ad9a3e73db51fe7ffef880e28",
+              "caption": {
+                "zh-CN": "可选收起条：默认关闭防窥屏，开启后可钉选常用账号并受锁定保护",
+                "en": "Optional collapsed bar: off by default for privacy, respects vault lock when enabled"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "1cf0579af8952c4241d47475212fb973cf3bcf718ff2a3f33b654d5551238305"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.try-page.html",
+              "sha256": "2ad9c747d8f422a5b18d030c2db234ffe47ec1186fbda33042bcdef83f337ac3",
+              "size": 429
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.try.js",
+              "sha256": "7ea3eba08d7fad5bccaf884f5b899447ca67e20e884a67f86ad9deb892921553",
+              "size": 286697
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.3/abramovathekla621-authenticator-0.1.3.try.css",
+              "sha256": "848f5d37bc1549f61318dfc401baeb503492557d395bce33f0ff4ed3bf1ed16e",
+              "size": 25581
             }
           }
         }
@@ -6689,7 +6835,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 166
+        "installs": 169
       },
       "versions": [
         {
