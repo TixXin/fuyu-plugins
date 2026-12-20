@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797669021,
-  "generatedAt": "2026-12-19T08:30:21Z",
-  "expires": "2026-12-26T08:30:21Z",
+  "serial": 1797756140,
+  "generatedAt": "2026-12-20T08:42:20Z",
+  "expires": "2026-12-27T08:42:20Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -17,7 +17,7 @@
         }
       ],
       "stats": {
-        "installs": 10
+        "installs": 11
       },
       "versions": [
         {
@@ -605,7 +605,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 3
+        "installs": 4
       },
       "versions": [
         {
@@ -812,7 +812,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 90
+        "installs": 93
       },
       "versions": [
         {
@@ -1612,7 +1612,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 14
+        "installs": 15
       },
       "versions": [
         {
@@ -2331,7 +2331,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 156
+        "installs": 158
       },
       "versions": [
         {
@@ -3072,7 +3072,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 117
+        "installs": 120
       },
       "versions": [
         {
@@ -3912,7 +3912,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 80
+        "installs": 82
       },
       "versions": [
         {
@@ -4265,7 +4265,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 44
+        "installs": 49
       },
       "versions": [
         {
@@ -4778,7 +4778,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 107
+        "installs": 110
       },
       "versions": [
         {
@@ -5306,7 +5306,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 42
+        "installs": 45
       },
       "versions": [
         {
@@ -5835,7 +5835,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 39
+        "installs": 43
       },
       "versions": [
         {
@@ -6304,7 +6304,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 25
+        "installs": 28
       },
       "versions": [
         {
@@ -6689,7 +6689,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 159
+        "installs": 166
       },
       "versions": [
         {
@@ -7425,7 +7425,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 57
+        "installs": 64
       },
       "versions": [
         {
@@ -8844,7 +8844,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 135
+        "installs": 136
       },
       "versions": [
         {
@@ -9721,7 +9721,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 179
+        "installs": 180
       },
       "versions": [
         {
@@ -11067,7 +11067,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 97
+        "installs": 100
       },
       "versions": [
         {
@@ -11946,7 +11946,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 406
+        "installs": 413
       },
       "versions": [
         {
@@ -13276,7 +13276,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 115
+        "installs": 118
       },
       "versions": [
         {
@@ -13669,7 +13669,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 137
+        "installs": 140
       },
       "versions": [
         {
@@ -14196,7 +14196,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 339
+        "installs": 342
       },
       "versions": [
         {
@@ -15401,7 +15401,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 79
+        "installs": 82
       },
       "versions": [
         {
@@ -16376,7 +16376,7 @@
         }
       },
       "stats": {
-        "installs": 50
+        "installs": 51
       },
       "versions": [
         {
