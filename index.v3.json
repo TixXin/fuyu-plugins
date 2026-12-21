@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797886695,
-  "generatedAt": "2026-12-21T20:58:15Z",
-  "expires": "2026-12-28T20:58:15Z",
+  "serial": 1797894548,
+  "generatedAt": "2026-12-21T23:09:08Z",
+  "expires": "2026-12-28T23:09:08Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -2765,7 +2765,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 40
+        "installs": 44
       },
       "versions": [
         {
@@ -8974,6 +8974,118 @@
       },
       "versions": [
         {
+          "version": "0.39.2",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "221598959b0135fdc19b0db5699de8e3f7308626",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.2/fuyu-mobile-bridge-0.39.2.fuyu",
+          "sha256": "cdad66daee5cf2d9a7a9d5a484dc3bdd71c4cba08e26b12758f4edaa9f08fc53",
+          "size": 438378,
+          "publishedAt": "2026-12-21T23:09:08Z",
+          "reviewedAt": "2026-12-21T23:07:32Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-context/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.2/fuyu-mobile-bridge-0.39.2.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.2/fuyu-mobile-bridge-0.39.2.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "bce707e8202c65962ff43bd989d39537a3f2e0d5d767c0a84f29ddb5ee9cd7df",
+            "README.md": "88be4592adc4c88537be1329a937b9fa5bda6af253e2ce92ea44b803afb61fe8"
+          }
+        },
+        {
           "version": "0.39.0",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "4a32e68db8d15e03824df4c6855bb777144aa4a7",
@@ -10725,7 +10837,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 144
+        "installs": 146
       },
       "versions": [
         {
