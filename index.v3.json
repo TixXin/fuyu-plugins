@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797846884,
-  "generatedAt": "2026-12-21T09:54:44Z",
-  "expires": "2026-12-28T09:54:44Z",
+  "serial": 1797850512,
+  "generatedAt": "2026-12-21T10:55:12Z",
+  "expires": "2026-12-28T10:55:12Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -304,6 +304,137 @@
         }
       ],
       "versions": [
+        {
+          "version": "0.1.4",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "a2d9f616533ba4255377763eadb2f605dc36c34c",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.fuyu",
+          "sha256": "b3c9cb4734cd738853644b6ee8d922a4878114a2169d84296621445863703b8f",
+          "size": 179946,
+          "publishedAt": "2026-12-21T10:55:12Z",
+          "reviewedAt": "2026-12-21T10:53:57Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "v7c2/wNSzVxIYlQK29lWbJY99oNXPlgVQ9Tuj5NhUccm8HmZwQBxvHQsXicVkA0zHE5ucpYxghOQY8yJqt5XBA=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "2FA 验证码",
+              "en": "2FA Authenticator"
+            },
+            "description": {
+              "zh-CN": "纯离线 TOTP/HOTP/Steam 验证码管理，钥匙串加密、定时自动锁定、统一搜索直出与一键粘贴。",
+              "en": "Offline TOTP/HOTP/Steam 2FA manager with OS keychain encryption, timed auto-lock, unified search, and one-click paste."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "clients",
+                "commands",
+                "secrets/v1"
+              ],
+              "optional": [
+                "biometrics/v1",
+                "clipboard/v1",
+                "system-context/v1",
+                "settings",
+                "locale",
+                "island",
+                "search.sources",
+                "clipboard.actions"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "lock",
+                "title": {
+                  "zh-CN": "立即锁定 2FA 验证码",
+                  "en": "Lock 2FA Authenticator now"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "2fa",
+              "totp",
+              "hotp",
+              "otp",
+              "authenticator",
+              "mfa",
+              "steam",
+              "security",
+              "验证码",
+              "动态口令",
+              "两步验证",
+              "身份验证器"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.icon.svg",
+            "sha256": "e19fd6bb307b3f8dc6d97e709c3e7e427603ce9fc5817f3c49b279c903d2f54c"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.screenshot-1.png",
+              "sha256": "53c76c22da38fc4afb02da26567ef0a1c6437235854f451486d04eedea45db37",
+              "caption": {
+                "zh-CN": "岛上 2FA 面板：实时动态码、环形倒计时、临期下期预览与一键复制粘贴",
+                "en": "Island 2FA dashboard: live codes, countdown rings, next-code preview, and one-click copy/paste"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.screenshot-2.png",
+              "sha256": "0f7c847dc5cb3a2f52a1b727fbb35baaf72bf19ad9a3e73db51fe7ffef880e28",
+              "caption": {
+                "zh-CN": "可选收起条：默认关闭防窥屏，开启后可钉选常用账号并受锁定保护",
+                "en": "Optional collapsed bar: off by default for privacy, respects vault lock when enabled"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "215537d8d9137db7c66536423e2e7b223214f8bd7a2c95fe895288117c4eade6"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.try-page.html",
+              "sha256": "2ad9c747d8f422a5b18d030c2db234ffe47ec1186fbda33042bcdef83f337ac3",
+              "size": 429
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.try.js",
+              "sha256": "854a0a426491cc11d06ea0bc7afe7cf3e08b25642e49ad8cab22267a746ba0f0",
+              "size": 288208
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.authenticator@0.1.4/abramovathekla621-authenticator-0.1.4.try.css",
+              "sha256": "848f5d37bc1549f61318dfc401baeb503492557d395bce33f0ff4ed3bf1ed16e",
+              "size": 25581
+            }
+          }
+        },
         {
           "version": "0.1.3",
           "repository": "https://github.com/abramovathekla621/fuyu-plugins",
@@ -4192,7 +4323,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 83
+        "installs": 84
       },
       "versions": [
         {
