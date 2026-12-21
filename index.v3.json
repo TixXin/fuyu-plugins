@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797859098,
-  "generatedAt": "2026-12-21T13:18:18Z",
-  "expires": "2026-12-28T13:18:18Z",
+  "serial": 1797860562,
+  "generatedAt": "2026-12-21T13:42:42Z",
+  "expires": "2026-12-28T13:42:42Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -2758,6 +2758,121 @@
       ]
     },
     {
+      "name": "@fuyu/base-desktop-widgets",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "authorKeys": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "a27278f1ef6d5290925f192c660aa8a82aaefacd",
+          "engines": {
+            "fuyu": ">=0.3.19"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.0/fuyu-base-desktop-widgets-1.0.0.fuyu",
+          "sha256": "b97e3da1b392a898fb440b3871fd4b370c9ff5a86ab12ca1318c9f6b3a873489",
+          "size": 230327,
+          "publishedAt": "2026-12-21T13:42:42Z",
+          "reviewedAt": "2026-12-21T13:41:09Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "桌面组件",
+              "en": "Desktop widgets"
+            },
+            "description": {
+              "zh-CN": "把浮屿与插件小组件固定在桌面壁纸上方，支持多屏布局、材质外观与布局预设。",
+              "en": "Pin Fuyu and plugin widget cards onto your desktop wallpaper with multi-display layouts and presets."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "desktop.canvas/v1",
+                "settings.kv/v1"
+              ],
+              "optional": [
+                "clients",
+                "commands",
+                "locale",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.desktop-widgets/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "toggle-enabled",
+                "title": {
+                  "zh-CN": "切换桌面组件显示",
+                  "en": "Toggle desktop widgets"
+                }
+              },
+              {
+                "id": "toggle-locked",
+                "title": {
+                  "zh-CN": "锁定或解锁桌面组件位置",
+                  "en": "Lock or unlock desktop widget positions"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "桌面组件",
+              "桌面小组件",
+              "桌面卡片",
+              "画布",
+              "壁纸组件",
+              "布局预设",
+              "多屏组件",
+              "desktop widgets",
+              "desktop cards",
+              "desktop canvas",
+              "layout presets",
+              "wallpaper widgets"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.0/fuyu-base-desktop-widgets-1.0.0.icon.svg",
+            "sha256": "a15a60b40e6f3f3dccddfb2547a0bfcda50d930a041859641b38a728a6b5918c"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.0/fuyu-base-desktop-widgets-1.0.0.screenshot-1.png",
+              "sha256": "9efb69b7251bf706ef40d19c41839024cb60cc988bdbab8d26461815a4af82c4",
+              "caption": {
+                "zh-CN": "桌面组件设置：目标屏幕、不透明度、位置锁定与布局预设",
+                "en": "Desktop widgets settings: target display, opacity, position lock and layout presets"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "37055a0bb955eedbf38dbe94d5313318a88377e21d12329a23afc12091c19bae",
+            "README.md": "31d94bd6d0336e3d9f261bde19c3bee832240aedb53d918419906a5466bbb84b"
+          }
+        }
+      ]
+    },
+    {
       "name": "@fuyu/bookmarks",
       "publisher": {
         "github": "TixXin",
@@ -3150,7 +3265,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 164
+        "installs": 165
       },
       "versions": [
         {
@@ -4842,7 +4957,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 84
+        "installs": 85
       },
       "versions": [
         {
