@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797845705,
-  "generatedAt": "2026-12-21T09:35:05Z",
-  "expires": "2026-12-28T09:35:05Z",
+  "serial": 1797846884,
+  "generatedAt": "2026-12-21T09:54:44Z",
+  "expires": "2026-12-28T09:54:44Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -20,6 +20,140 @@
         "installs": 12
       },
       "versions": [
+        {
+          "version": "0.2.5",
+          "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+          "commit": "1b855f98f04cd9385bac4c6dd1e17ad925b7fa5d",
+          "engines": {
+            "fuyu": ">=0.3.12-beta.2"
+          },
+          "platforms": [
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.fuyu",
+          "sha256": "a771ea628ab75414a50445b65078d5cb7f058d21c9fbe7b54f2c721fda420824",
+          "size": 166216,
+          "publishedAt": "2026-12-21T09:54:44Z",
+          "reviewedAt": "2026-12-21T09:53:23Z",
+          "authorSignature": {
+            "keyId": "76518d5ea6606a4f",
+            "signature": "9dgKKhFU6ZaFzGUCSsWztSM8WCVij9XhjiSzQbWTZ92QtYTEhNWe/ZMuhySy6lhBg2CaUnsWgrx0jCWdig/jDA=="
+          },
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 用量",
+              "en": "Antigravity Usage"
+            },
+            "description": {
+              "zh-CN": "后台增量扫描本机 Antigravity Token 用量与趋势，每日同步官方价格估算 API 费用。",
+              "en": "Local Antigravity token usage dashboard and API-equivalent cost estimator with automatic background incremental refresh."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "os",
+              "path",
+              "sqlite"
+            ],
+            "network": [
+              "aistudio.google.com",
+              "platform.claude.com",
+              "open.er-api.com"
+            ],
+            "inject": {
+              "required": [
+                "clients",
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "locale",
+                "mcp"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即扫描 Antigravity 用量",
+                  "en": "Scan Antigravity usage now"
+                }
+              },
+              {
+                "id": "refreshPricing",
+                "title": {
+                  "zh-CN": "同步官方模型价格与汇率",
+                  "en": "Sync official model pricing and FX"
+                }
+              }
+            ],
+            "categories": [
+              "productivity"
+            ],
+            "keywords": [
+              "antigravity",
+              "token",
+              "usage",
+              "cost",
+              "gemini",
+              "claude",
+              "用量",
+              "费用",
+              "统计"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.icon.svg",
+            "sha256": "f7329f80a2afbc83b66bcd9d1794daf6d00558abaaa61057cc4e286e36845ea0"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.screenshot-1.png",
+              "sha256": "a6143f03c0fc80f392d903f1c9910d57c73ab3b505409920ce119490335c3666",
+              "caption": {
+                "zh-CN": "岛上用量看板：等效费用、Token 构成、时间卡片与模型明细",
+                "en": "Island usage dashboard: estimated API cost, token split, time cards, and per-model breakdown"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.screenshot-2.png",
+              "sha256": "43664074424f968352a72fc24494307866158adb2560facc90893ae6bd159c86",
+              "caption": {
+                "zh-CN": "收起条：后台增量刷新实时展示今日费用与 Token",
+                "en": "Collapsed bar: real-time today cost and tokens updated automatically in the background"
+              }
+            }
+          ],
+          "docs": {
+            "README.md": "ee4e5c62f1188ea981ce7e710cc7906958f59dd53f87385ac1340fbc37cd9042"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.try-page.html",
+              "sha256": "a19fa436c0a50cae3c1630d76fcd390dba7837c65fe488709cfbcbb391905680",
+              "size": 433
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.try.js",
+              "sha256": "1576279926ebd4b803819f03e4f7a0a1761ee0b9f69c494e1e7dc9525bece2e4",
+              "size": 273092
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.abramovathekla621.antigravity-usage@0.2.5/abramovathekla621-antigravity-usage-0.2.5.try.css",
+              "sha256": "816b38515a4507ef7f803a0a753b3ab3737e97d19d7e13d7f5aa4d89a75d3828",
+              "size": 23675
+            }
+          }
+        },
         {
           "version": "0.2.4",
           "repository": "https://github.com/abramovathekla621/fuyu-plugins",
