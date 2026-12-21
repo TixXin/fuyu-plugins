@@ -1,0 +1,11 @@
+{
+  "name": "@fuyu/base-desktop-widgets",
+  "path": "plugins/v3/official/base-desktop-widgets",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "a27278f1ef6d5290925f192c660aa8a82aaefacd"
+    }
+  ]
+}
