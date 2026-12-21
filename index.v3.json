@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797860562,
-  "generatedAt": "2026-12-21T13:42:42Z",
-  "expires": "2026-12-28T13:42:42Z",
+  "serial": 1797882457,
+  "generatedAt": "2026-12-21T19:47:37Z",
+  "expires": "2026-12-28T19:47:37Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -17,7 +17,7 @@
         }
       ],
       "stats": {
-        "installs": 12
+        "installs": 13
       },
       "versions": [
         {
@@ -1320,7 +1320,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 96
+        "installs": 97
       },
       "versions": [
         {
@@ -2254,7 +2254,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 16
+        "installs": 19
       },
       "versions": [
         {
@@ -2764,6 +2764,9 @@
         "official": true
       },
       "authorKeys": [],
+      "stats": {
+        "installs": 31
+      },
       "versions": [
         {
           "version": "1.0.0",
@@ -2880,7 +2883,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 8
+        "installs": 9
       },
       "versions": [
         {
@@ -3265,7 +3268,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 165
+        "installs": 166
       },
       "versions": [
         {
@@ -4006,7 +4009,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 126
+        "installs": 127
       },
       "versions": [
         {
@@ -4957,7 +4960,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 85
+        "installs": 86
       },
       "versions": [
         {
@@ -5949,7 +5952,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 118
+        "installs": 119
       },
       "versions": [
         {
@@ -6477,7 +6480,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 48
+        "installs": 49
       },
       "versions": [
         {
@@ -7132,7 +7135,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 48
+        "installs": 49
       },
       "versions": [
         {
@@ -7753,7 +7756,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 32
+        "installs": 33
       },
       "versions": [
         {
@@ -8231,7 +8234,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 182
+        "installs": 184
       },
       "versions": [
         {
@@ -8967,9 +8970,121 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 72
+        "installs": 77
       },
       "versions": [
+        {
+          "version": "0.38.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "7c12c05259ce0363265ecbe4f941398922e11230",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.38.1/fuyu-mobile-bridge-0.38.1.fuyu",
+          "sha256": "5198c1cc688dbc301d185fcde7464ad47ea2801b0b41a4f25c64785054bf46f0",
+          "size": 434248,
+          "publishedAt": "2026-12-21T19:47:37Z",
+          "reviewedAt": "2026-12-21T19:45:45Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-context/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.38.1/fuyu-mobile-bridge-0.38.1.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.38.1/fuyu-mobile-bridge-0.38.1.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "fc94b9fcc5a95d8c79979bd2bd7ffd99cb47b93d7f121de0877afb4fdb15c937",
+            "README.md": "3971441848697fe2968a41efa3f906d342e219c4d21ab84f3264b2e2b514a045"
+          }
+        },
         {
           "version": "0.38.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -10498,7 +10613,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 140
+        "installs": 143
       },
       "versions": [
         {
@@ -10973,7 +11088,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 24
+        "installs": 25
       },
       "versions": [
         {
@@ -11464,7 +11579,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 188
+        "installs": 189
       },
       "versions": [
         {
@@ -13957,7 +14072,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 421
+        "installs": 424
       },
       "versions": [
         {
@@ -15406,7 +15521,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 126
+        "installs": 127
       },
       "versions": [
         {
@@ -15906,7 +16021,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 150
+        "installs": 151
       },
       "versions": [
         {
@@ -16539,7 +16654,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 364
+        "installs": 366
       },
       "versions": [
         {
@@ -17882,7 +17997,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 87
+        "installs": 89
       },
       "versions": [
         {
