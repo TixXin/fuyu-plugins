@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797947815,
-  "generatedAt": "2026-12-22T13:56:55Z",
-  "expires": "2026-12-29T13:56:55Z",
+  "serial": 1797948320,
+  "generatedAt": "2026-12-22T14:05:20Z",
+  "expires": "2026-12-29T14:05:20Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1019,6 +1019,103 @@
         "installs": 8
       },
       "versions": [
+        {
+          "version": "0.4.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "5312c6b9a7ba23086fb29bf6a79e6f353d14d85a",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.fuyu",
+          "sha256": "6dc04f4b4a54a64405bb81f4b819d34f53fdfcbd1a9604b677ce8dbe92e2c376",
+          "size": 112637,
+          "publishedAt": "2026-12-22T14:05:20Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "会话历史",
+              "en": "Session history"
+            },
+            "description": {
+              "zh-CN": "记下岛上看到过的 AI 代理会话，按天回看几天前的会话，可搜索、可跳转。",
+              "en": "Browse the AI agent sessions of past days, recorded from the session list the island already has."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "agents/v1"
+              ],
+              "optional": [
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "会话历史",
+              "AI 代理",
+              "历史记录",
+              "Claude Code",
+              "Codex",
+              "session history",
+              "agent",
+              "history"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.icon.svg",
+            "sha256": "e8b547eb080aa06cf6a09471cf50ee69b5c5ba3ff906cd587441b14f9896761e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.screenshot-1.png",
+              "sha256": "aa344dc803008c4d06cc6355fa081e45c6c133f447aefd6b9777f3618f524f53",
+              "caption": {
+                "zh-CN": "岛上页面：按天分组的会话历史，可搜索、可筛代理",
+                "en": "Island page: session history grouped by day, with search and an agent filter"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "5060ad866079c706e6517bab5d4c00bf1f220e828dea9237ce7a91ba022452e1",
+            "README.md": "ef9c8740385b906f8ea6979a14e32c0f91940710a2ecc629e392b96f32a16f43"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.try-page.html",
+              "sha256": "3f17299bfc9b00e62858976800cecfc688b16feedcd072349ea120307831ff1f",
+              "size": 416
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.try.js",
+              "sha256": "eba564b07f7ef40d19a3f4cbc362f34a331c0c2e95d5b9cee408d5efd20e41bc",
+              "size": 217256
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.agent-history@0.4.0/fuyu-agent-history-0.4.0.try.css",
+              "sha256": "cf1e7023925189c8020103e332a288d77a8a135cd7cd5bb46c286aeaf3e950d4",
+              "size": 10721
+            }
+          }
+        },
         {
           "version": "0.3.1",
           "repository": "https://github.com/TixXin/fuyu",
