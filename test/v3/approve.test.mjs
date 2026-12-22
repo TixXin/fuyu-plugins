@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { TRUSTED_AUTHORS_FILE, approve, reasonsAgainst, statusesFor, trustedAuthors } from "../../scripts/v3/approve.mjs";
+import { TRUSTED_AUTHORS_FILE, approve, reasonsAgainst, recomputePlan, statusesFor, trustedAuthors } from "../../scripts/v3/approve.mjs";
+import { commitAll, initRepo, run, tempDir } from "./helpers.mjs";
 
 const HEAD = "h".repeat(40);
 const A = "a".repeat(40);
@@ -175,4 +176,25 @@ test("build results count only for the planned name, version and commit", () => 
   assert.equal(statuses.b0.tier, "green");
   assert.equal(statuses.b1.tier, "yellow");
   assert.equal(statuses.b1.id, "b1");
+});
+
+test("the plan is made with the maintainers main lists now, not those of an old base", async () => {
+  const origin = initRepo(tempDir());
+  run("git", ["config", "uploadpack.allowAnySHA1InWant", "true"], origin);
+  const list = path.join(origin, "market", "v3", "maintainers.json");
+  mkdirSync(path.dirname(list), { recursive: true });
+  writeFileSync(list, JSON.stringify({ maintainers: ["former"] }));
+  const base = commitAll(origin, "base");
+  run("git", ["switch", "-q", "-c", "pr"], origin);
+  writeFileSync(path.join(origin, "market", "v3", "build-config.json"), "{}");
+  const head = commitAll(origin, "settings");
+  run("git", ["update-ref", "refs/pull/5/head", head], origin);
+  run("git", ["switch", "-q", "main"], origin);
+  writeFileSync(list, JSON.stringify({ maintainers: [] }));
+  commitAll(origin, "former leaves");
+  const checkout = path.join(tempDir(), "market");
+  run("git", ["clone", "-q", `file://${origin}`, checkout], origin);
+  const pullRequest = { number: 5, base: { sha: base }, head: { sha: head }, user: { login: "former" }, author_association: "COLLABORATOR" };
+  const plan = await recomputePlan(pullRequest, { root: checkout, request: async () => ({ status: 404, body: null }) });
+  assert.match(plan.errors.join(), /build-config\.json: only maintainers may change the market's settings/);
 });

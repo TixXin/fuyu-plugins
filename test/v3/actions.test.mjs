@@ -209,6 +209,19 @@ test("publishing lists the new version at the commit that brought it to main, an
   rewritten.actions[0].versions[1].url = rawUrl("someone/elsewhere", first, FILE);
   assert.match(guard(rewritten), /action @someone\/search-github@1\.0\.0 changed from what the index on main lists/);
 
+  const backdated = structuredClone(result.doc);
+  backdated.actions[0].versions[0].publishedAt = "2026-11-01T00:00:00Z";
+  assert.match(guard(backdated), /action @someone\/search-github@1\.1\.0 is new but is not the action file on main/);
+  const harmless = structuredClone(result.doc);
+  harmless.actions[0].versions[0].risk = "medium";
+  assert.match(guard(harmless), /action @someone\/search-github@1\.1\.0 is new but is not the action file on main/);
+  const claimed = structuredClone(result.doc);
+  claimed.actions[0].publisher.github = "someone-else";
+  assert.match(guard(claimed), /action @someone\/search-github: the publisher or first publish time is not/);
+  const aged = structuredClone(result.doc);
+  aged.actions[0].firstPublishedAt = "2026-10-01T00:00:00Z";
+  assert.match(guard(aged), /action @someone\/search-github: the publisher or first publish time is not/);
+
   const again = await planPublish(root, { request: noApi });
   assert.equal(again.actions.length, 1);
   write(root, "index.v3.json", result.doc);
