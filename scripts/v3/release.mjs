@@ -1,12 +1,20 @@
-// After a merge: publishes each built version as a GitHub release (the .fuyu,
+// After a merge: publishes each packed version as a GitHub release (the .fuyu,
 // its icon and screenshots) and assembles the unsigned index.v3.json, with the
 // action versions the plan found (they need no release: the index points at the
 // file in this repository at the commit that brought it to main). Runs in a
-// job that can write releases but has no signing key and runs no author code: it
-// only checks the build job's files against their listed hashes and uploads them.
+// job that can write releases but has no signing key and runs no author code.
 //
-//   node scripts/v3/release.mjs --plan <dir> --builds <dir> --out <dir> [--target <commit>] [--rehearsal]
+// It trusts no artifact by itself. The files come from the pack job, which runs
+// none of the plugins' code, and each listing.json must have the sha256 that job
+// gave as its output (PACK_LISTINGS); every file must match its listing. The
+// review jobs, which do run plugin code, only give a tier, read from each one's
+// own artifact folder, and it must be about the very package that was packed.
+// A version the previous index already lists is never released again.
 //
+//   node scripts/v3/release.mjs --plan <dir> --pack <dir> --reviews <dir> --out <dir> [--target <commit>] [--rehearsal]
+//
+// PACK_LISTINGS is the pack job's "listings" output ({ "<id>": "<sha256>" });
+// --reviews holds one folder per review artifact (v3-review-<id>/<id>/status.json).
 // GITHUB_REPOSITORY, GITHUB_SHA (the default --target) and GH_TOKEN (for `gh`)
 // come from Actions. A
 // rehearsal (a run on a branch other than main) tags its releases
@@ -30,7 +38,30 @@ import { ROOT } from "./lib/tools.mjs";
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Checks that the build job's files are the ones its listing names; returns their paths. */
+/** The packed listing of build `id`, checked against the sha256 the pack job gave as its output. */
+export function packedListing(packDir, id, expected) {
+  if (!/^[0-9a-f]{64}$/.test(expected ?? "")) throw new Error("the pack job did not pack it.");
+  const file = path.join(packDir, id, "listing.json");
+  if (!existsSync(file) || sha256File(file) !== expected) throw new Error("its listing.json is not the one the pack job made.");
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+/** Where the review of build `id` is, inside the folder its own artifact was downloaded to. */
+export const reviewStatusFile = (reviewsDir, id) => path.join(reviewsDir, `v3-review-${id}`, id, "status.json");
+
+/** The tier a review job gave `build`; it must be about the packed package. */
+export function reviewedTier(status, build, listing) {
+  if (!status) throw new Error("the review did not finish.");
+  if (!status.ok) throw new Error(status.error ?? "the review did not pass.");
+  if (status.id !== build.id || status.name !== build.name || status.version !== build.version || status.commit !== build.commit) throw new Error("the review is for another version.");
+  if (status.sha256 !== listing.sha256 || status.digest !== listing.digest) throw new Error("the reviewed package is not the packed one; the build is not reproducible.");
+  if (!["green", "yellow"].includes(status.tier)) throw new Error(`the review is ${status.tier ?? "missing"}.`);
+  return status.tier;
+}
+
+const SAME_FIELDS = ["id", "name", "version", "repository", "commit", "official"];
+
+/** Checks that the files are the ones the listing names; returns their paths. */
 export function verifiedFiles(dir, listing) {
   const files = [
     { name: listing.file, sha256: listing.sha256, size: listing.size },
@@ -86,25 +117,25 @@ export async function ensureRelease({ repo, tag, target, title, notes, files, pr
   }
 }
 
-export async function releaseAll({ plan, buildsDir, repo, target, runId, rehearsal = false, now = Date.now(), root = ROOT, ensure = ensureRelease, countDownloads = (name) => releaseDownloads(name, gh) }) {
+export async function releaseAll({ plan, packDir, reviewsDir, packListings, repo, target, runId, rehearsal = false, now = Date.now(), root = ROOT, ensure = ensureRelease, countDownloads = (name) => releaseDownloads(name, gh) }) {
   const released = new Map();
   const failed = [];
   const publishedAt = isoSeconds(now);
+  const previous = readJson(path.join(root, INDEX_FILE));
+  const listed = new Set((previous?.plugins ?? []).flatMap((plugin) => plugin.versions.map((entry) => `${plugin.name}@${entry.version}`)));
   for (const build of plan.builds) {
-    const dir = path.join(buildsDir, build.id);
-    const status = readJson(path.join(dir, "status.json"));
-    const listing = readJson(path.join(dir, "listing.json"));
-    if (!status?.ok || !listing) {
-      failed.push(`${build.name} ${build.version}: ${status?.error ?? "the build did not finish"}`);
-      continue;
-    }
     try {
-      if (listing.name !== build.name || listing.version !== build.version || listing.commit !== build.commit) throw new Error("the build output is for another version.");
+      if (!/^b\d+$/.test(build.id ?? "")) throw new Error(`"${build.id}" is not a build id.`);
+      if (listed.has(`${build.name}@${build.version}`)) throw new Error("the index already lists it; a listed version is never released again.");
+      const listing = packedListing(packDir, build.id, packListings?.[build.id]);
+      if (SAME_FIELDS.some((field) => listing[field] !== build[field])) throw new Error("the packed listing is for another version.");
+      const tier = reviewedTier(readJson(reviewStatusFile(reviewsDir, build.id)), build, listing);
+      const dir = path.join(packDir, build.id);
       const files = verifiedFiles(dir, listing);
       const tag = releaseTag(build.name, build.version, rehearsal ? `rehearsal-${runId}` : "v3");
       const notes = [
         `\`${build.name}\` ${build.version}, built by the market from ${build.repository}/tree/${build.commit}${build.path ? `/${build.path}` : ""}`,
-        `with TixXin/fuyu@${listing.tools} (fuyu-plugin ${listing.builtWith}). Review: ${listing.tier}.`,
+        `with TixXin/fuyu@${listing.tools} (fuyu-plugin ${listing.builtWith}). Review: ${tier}.`,
         `sha256 ${listing.sha256}`,
         rehearsal ? "\nRehearsal: deleted when the run ends." : "",
       ].join("\n");
@@ -116,7 +147,6 @@ export async function releaseAll({ plan, buildsDir, repo, target, runId, rehears
   }
   const trust = readTrust(root);
   const revoked = currentRevoked(root, trust);
-  const previous = readJson(path.join(root, INDEX_FILE));
   const actions = { files: actionFiles(root).files, released: plan.actions ?? [] };
   const warnings = [];
   let downloads = null;
@@ -141,17 +171,19 @@ export async function releaseAll({ plan, buildsDir, repo, target, runId, rehears
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const { values } = parseArgs({ options: { plan: { type: "string" }, builds: { type: "string" }, out: { type: "string" }, target: { type: "string" }, rehearsal: { type: "boolean" } } });
+  const { values } = parseArgs({ options: { plan: { type: "string" }, pack: { type: "string" }, reviews: { type: "string" }, out: { type: "string" }, target: { type: "string" }, rehearsal: { type: "boolean" } } });
   const repo = process.env.GITHUB_REPOSITORY;
   const target = values.target ?? process.env.GITHUB_SHA;
-  if (!values.plan || !values.builds || !values.out || !repo || !/^[0-9a-f]{40}$/.test(target ?? "")) {
-    console.error("Usage: node scripts/v3/release.mjs --plan <dir> --builds <dir> --out <dir> [--target <commit>] [--rehearsal]; GITHUB_REPOSITORY, GH_TOKEN and GITHUB_SHA or --target set.");
+  if (!values.plan || !values.pack || !values.reviews || !values.out || !repo || !/^[0-9a-f]{40}$/.test(target ?? "")) {
+    console.error("Usage: node scripts/v3/release.mjs --plan <dir> --pack <dir> --reviews <dir> --out <dir> [--target <commit>] [--rehearsal]; GITHUB_REPOSITORY, GH_TOKEN, PACK_LISTINGS and GITHUB_SHA or --target set.");
     process.exit(2);
   }
   const plan = JSON.parse(readFileSync(path.join(values.plan, "plan.json"), "utf8"));
   const result = await releaseAll({
     plan,
-    buildsDir: path.resolve(values.builds),
+    packDir: path.resolve(values.pack),
+    reviewsDir: path.resolve(values.reviews),
+    packListings: JSON.parse(process.env.PACK_LISTINGS || "{}"),
     repo,
     target,
     runId: process.env.GITHUB_RUN_ID ?? "local",

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { reasonsAgainst } from "../../scripts/v3/approve.mjs";
 import { actionFiles, assembleActions, rawUrl, sameIdProblems, sha256Text } from "../../scripts/v3/lib/actions.mjs";
 import { revokedChangeProblems } from "../../scripts/v3/lib/documents.mjs";
+import { indexProblems } from "../../scripts/v3/lib/index-guard.mjs";
 import { assembleIndex } from "../../scripts/v3/lib/market-index.mjs";
 import { planPublish, planPullRequest } from "../../scripts/v3/plan.mjs";
 import { releaseAll } from "../../scripts/v3/release.mjs";
@@ -189,7 +190,7 @@ test("publishing lists the new version at the commit that brought it to main, an
   assert.equal(planned.entry.keywords, undefined);
   assert.equal(planned.entry.risk, "low");
 
-  const result = await releaseAll({ plan: { builds: [], actions: plan.actions }, buildsDir: tempDir(), repo: REPO, target: second, runId: "1", root, now: Date.parse("2026-11-13T00:00:00Z"), countDownloads: () => new Map() });
+  const result = await releaseAll({ plan: { builds: [], actions: plan.actions }, packDir: tempDir(), reviewsDir: tempDir(), packListings: {}, repo: REPO, target: second, runId: "1", root, now: Date.parse("2026-11-13T00:00:00Z"), countDownloads: () => new Map() });
   assert.deepEqual(result.failed, []);
   assert.deepEqual(market.validateIndex(result.doc), []);
   const [listed] = result.doc.actions;
@@ -197,6 +198,16 @@ test("publishing lists the new version at the commit that brought it to main, an
   assert.equal(listed.firstPublishedAt, "2026-11-10T08:00:00Z");
   assert.deepEqual(listed.versions.map((entry) => entry.version), ["1.1.0", "1.0.0"]);
   assert.deepEqual(listed.versions[1], old);
+
+  const onMain = JSON.parse(readFileSync(path.join(root, "index.v3.json"), "utf8"));
+  const guard = (doc) => indexProblems({ doc, previous: onMain, submissions: [], repo: REPO, root }).join("\n");
+  assert.equal(guard(result.doc), "");
+  const swapped = structuredClone(result.doc);
+  swapped.actions[0].versions[0].sha256 = "0".repeat(64);
+  assert.match(guard(swapped), /action @someone\/search-github@1\.1\.0 is new but is not the action file on main/);
+  const rewritten = structuredClone(result.doc);
+  rewritten.actions[0].versions[1].url = rawUrl("someone/elsewhere", first, FILE);
+  assert.match(guard(rewritten), /action @someone\/search-github@1\.0\.0 changed from what the index on main lists/);
 
   const again = await planPublish(root, { request: noApi });
   assert.equal(again.actions.length, 1);

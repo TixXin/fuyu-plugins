@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { buildVersion } from "../../scripts/v3/build.mjs";
+import { indexProblems, packedListings } from "../../scripts/v3/lib/index-guard.mjs";
+import { sha256File } from "../../scripts/v3/lib/listing.mjs";
 import { assembleIndex, ephemeralTrust, indexText, releaseTag, signIndex, versionEntry } from "../../scripts/v3/lib/market-index.mjs";
-import { releaseAll, verifiedFiles } from "../../scripts/v3/release.mjs";
+import { packAll } from "../../scripts/v3/pack.mjs";
+import { packedListing, releaseAll, reviewStatusFile, reviewedTier, verifiedFiles } from "../../scripts/v3/release.mjs";
 import { buildReport } from "../../scripts/v3/report.mjs";
 import { loadDryRun, toolsDir } from "../../scripts/v3/lib/tools.mjs";
 import { DEMO, DEMO_FILE, DEMO_REPO, authorKey, makeMirror, tempDir, versionLine } from "./helpers.mjs";
@@ -12,7 +15,18 @@ import { DEMO, DEMO_FILE, DEMO_REPO, authorKey, makeMirror, tempDir, versionLine
 const installed = existsSync(path.join(toolsDir(), "packages", "plugin-cli", "node_modules", "esbuild"));
 const skip = installed ? false : 'run "npm run tools -- --install" first';
 
-test("a clean first release and a poisoned update go through build, review, release and a signed index", { skip, timeout: 180_000 }, async () => {
+/** The review jobs' artifacts as release downloads them: each into v3-review-<id>/<id>/. */
+function reviewArtifacts(out, ids) {
+  const dir = tempDir();
+  for (const id of ids) {
+    const file = reviewStatusFile(dir, id);
+    mkdirSync(path.dirname(file), { recursive: true });
+    if (existsSync(path.join(out, id, "status.json"))) copyFileSync(path.join(out, id, "status.json"), file);
+  }
+  return dir;
+}
+
+test("a clean first release and a poisoned update go through pack, review, release and a signed index", { skip, timeout: 240_000 }, async () => {
   const mirror = makeMirror();
   process.env.FUYU_MARKET_GIT_MIRROR = mirror.url;
   const first = mirror.commit("demo-1.0.0");
@@ -58,16 +72,34 @@ test("a clean first release and a poisoned update go through build, review, rele
   assert.throws(() => verifiedFiles(path.join(out, "b0"), listing), /does not match its listed hash/);
   writeFileSync(path.join(out, "b0", listing.icon.file), readFileSync(path.join(mirror.root, "TixXin", "fuyu-plugins.git", "assets", "icon.svg")));
 
+  const packOut = tempDir();
+  const packed = await packAll({ builds }, { out: packOut, work: tempDir() });
+  assert.deepEqual(packed.failed, []);
+  const packedB0 = JSON.parse(readFileSync(path.join(packOut, "b0", "listing.json"), "utf8"));
+  assert.equal(packedB0.tier, undefined, "the pack job gives no tier");
+  assert.equal(packedB0.sha256, listing.sha256, "packing without the review gives the reviewed package");
+  assert.equal(packedB0.digest, clean.digest);
+  assert.equal(packed.listings.b0, sha256File(path.join(packOut, "b0", "listing.json")));
+  assert.throws(() => packedListing(packOut, "b0", "0".repeat(64)), /not the one the pack job made/);
+  assert.throws(() => packedListing(packOut, "b0", undefined), /did not pack it/);
+  assert.equal(reviewedTier(clean, builds[0], packedB0), "yellow");
+  assert.throws(() => reviewedTier({ ...clean, sha256: "0".repeat(64) }, builds[0], packedB0), /not the packed one/);
+  assert.throws(() => reviewedTier({ ...clean, commit: poisoned }, builds[0], packedB0), /another version/);
+  assert.throws(() => reviewedTier({ ...clean, tier: "red" }, builds[0], packedB0), /is red/);
+
   const submission = { name: DEMO, authorKeys: [key], versions: lines };
   const root = tempDir();
   mkdirSync(path.join(root, "plugins", "v3", "tixxin"), { recursive: true });
   mkdirSync(path.join(root, "keys"));
   writeFileSync(path.join(root, DEMO_FILE), JSON.stringify(submission));
   writeFileSync(path.join(root, "keys", "trusted.v3.json"), JSON.stringify({ index: [], revocation: [] }));
+  const reviewsDir = reviewArtifacts(out, ["b0", "b1"]);
   const ensured = [];
   const result = await releaseAll({
     plan: { builds: builds.map((build, index) => ({ ...build, reviewedAt: index === 0 ? "2026-11-15T00:00:00Z" : undefined })) },
-    buildsDir: out,
+    packDir: packOut,
+    reviewsDir,
+    packListings: packed.listings,
     repo: "TixXin/fuyu-plugins",
     target: "f".repeat(40),
     runId: "1",
@@ -82,6 +114,40 @@ test("a clean first release and a poisoned update go through build, review, rele
   const { privateKey: indexKey, trust } = ephemeralTrust();
   const signed = signIndex(indexText(result.doc), indexKey, trust, { now: Date.parse("2026-11-16T00:00:00Z") });
   assert.equal(signed.doc.plugins[0].name, DEMO);
+
+  const listings = packedListings(packOut, packed.listings);
+  const guard = (doc, previous = null) => indexProblems({ doc, previous, submissions: [submission], listings, repo: "TixXin/fuyu-plugins", root }).join("\n");
+  assert.equal(guard(result.doc), "");
+  const swapped = structuredClone(result.doc);
+  swapped.plugins[0].versions.at(-1).sha256 = "0".repeat(64);
+  assert.match(guard(swapped), /@tixxin\/market-ci-demo@1\.0\.0 is not what its packed listing gives/);
+  const unpacked = indexProblems({ doc: result.doc, previous: null, submissions: [submission], listings: new Map(), repo: "TixXin/fuyu-plugins", root }).join("\n");
+  assert.match(unpacked, /is new but was not packed in this run/);
+  const changed = structuredClone(result.doc);
+  changed.plugins[0].versions.at(-1).url = "https://example.com/x.fuyu";
+  assert.match(guard(changed, result.doc), /changed from what the index on main lists/);
+  assert.equal(guard(result.doc, result.doc), "");
+  const relisted = await releaseAll({
+    plan: { builds: [builds[0]] },
+    packDir: packOut,
+    reviewsDir,
+    packListings: packed.listings,
+    repo: "TixXin/fuyu-plugins",
+    target: "f".repeat(40),
+    runId: "2",
+    root: (() => {
+      const listedRoot = tempDir();
+      cpSync(root, listedRoot, { recursive: true });
+      writeFileSync(path.join(listedRoot, "index.v3.json"), indexText(result.doc));
+      return listedRoot;
+    })(),
+    now: Date.parse("2026-11-17T00:00:00Z"),
+    ensure: async () => assert.fail("a listed version is not released again"),
+    countDownloads: () => new Map(),
+  });
+  assert.match(relisted.failed.join(), /already lists it/);
+  writeFileSync(path.join(packOut, "b0", "listing.json"), JSON.stringify({ ...packedB0, sha256: "0".repeat(64) }));
+  assert.throws(() => packedListings(packOut, packed.listings), /not the one the pack job made/);
 
   const report = buildReport({ plan: { tools: "0".repeat(40), errors: [], notes: [{ name: DEMO, lines: ["First listing: read the whole source."] }], builds }, buildsDir: out, root });
   assert.match(report.body, /^<!-- fuyu-market-v3-report -->/);

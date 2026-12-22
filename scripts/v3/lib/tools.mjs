@@ -11,13 +11,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 export const TOOLS_FILE = "market/v3/tools.json";
 export const BUILD_CONFIG_FILE = "market/v3/build-config.json";
+/** The only repository the tools may come from; scripts/v3/check-tools.mjs also checks the commit is on its protected main. */
+export const TOOLS_REPOSITORY = "https://github.com/TixXin/fuyu";
 
 export const toolsDir = () => path.resolve(process.env.FUYU_TOOLS ?? path.join(ROOT, ".tools", "fuyu"));
 
-/** { repository, commit, pnpm } from market/v3/tools.json. */
-export function toolsPin(root = ROOT) {
-  const pin = JSON.parse(readFileSync(path.join(root, TOOLS_FILE), "utf8"));
-  if (!/^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(pin?.repository ?? "")) throw new Error(`${TOOLS_FILE}: "repository" must be https://github.com/<owner>/<repo>.`);
+/** { repository, commit, pnpm } from market/v3/tools.json (or `text`, its content). */
+export function toolsPin(root = ROOT, text = null) {
+  const pin = JSON.parse(text ?? readFileSync(path.join(root, TOOLS_FILE), "utf8"));
+  if (pin?.repository !== TOOLS_REPOSITORY) throw new Error(`${TOOLS_FILE}: "repository" must be ${TOOLS_REPOSITORY}.`);
   if (!/^[0-9a-f]{40}$/.test(pin.commit ?? "")) throw new Error(`${TOOLS_FILE}: "commit" must be a full 40-digit commit id.`);
   if (!/^\d+\.\d+\.\d+$/.test(pin.pnpm ?? "")) throw new Error(`${TOOLS_FILE}: "pnpm" must be an exact version.`);
   return pin;

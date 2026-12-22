@@ -1,0 +1,16 @@
+# The Node that dry-runs plugins, the same for the pull request check and the
+# publish run: its permission model blocks the network (Node 25 and later) and
+# records files and programs (25.8 and later), and scripts/v3/build.mjs refuses
+# anything older. Sets FUYU_DRY_RUN_NODE; set up the Node the scripts run on
+# (22) after this step.
+name: Dry-run Node
+description: Installs the pinned Node for plugin dry runs and exports FUYU_DRY_RUN_NODE.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 26.15.0
+    - name: Keep this Node for the dry run
+      shell: bash
+      run: echo "FUYU_DRY_RUN_NODE=$(command -v node)" >> "$GITHUB_ENV"

@@ -12,7 +12,8 @@
 #              read-only token, the author's commit fetched by id, dependencies
 #              from the npm registry without install scripts, built with the
 #              market's settings and the pinned TixXin/fuyu tools, then reviewed
-#              against the last listed version
+#              against the last listed version; the dry run uses the Node of
+#              .github/actions/dry-run-node, the same as the publish run
 #   v3-report  puts it together, rehearses the index the merge would produce
 #              (signed with a throwaway key, opened as the island opens it),
 #              comments on the pull request (the "Comment the v3 report"
@@ -35,9 +36,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/dry-run-node
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
           cache: npm
       - run: npm ci
       - name: Fetch the market tools
@@ -63,7 +65,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs
       - name: Plan
@@ -92,14 +94,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - uses: ./.github/actions/dry-run-node
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 26
-      - name: Keep Node 26 for the dry run
-        run: echo "FUYU_DRY_RUN_NODE=$(command -v node)" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs --install
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -130,7 +128,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0

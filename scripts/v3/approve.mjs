@@ -2,14 +2,20 @@
 // routine update of a plugin they already listed, so they can merge it without
 // waiting for a maintainer. Everything else still waits for a person.
 //
-//   node scripts/v3/approve.mjs --plan <plan.json> --builds <dir> --pr-file <pr.json> --head-sha <sha>
+//   node scripts/v3/approve.mjs --builds <dir> --head-sha <sha>
 //
 // Runs from the "Approve routine v3 updates" workflow on the default branch's
-// code, after a "Check submission" run that succeeded. Its inputs are that run's
-// artifacts, which a fork controls; they are trusted only because the pull
-// request may change nothing but plugins/v3/<its author>/<name>.json, so the run
-// that made them used the market's own workflow and scripts (and the build never
-// runs the author's code, see lib/source.mjs). Approves only when all hold:
+// code, after a "Check submission" run that succeeded. That run's artifacts are
+// the author's to shape (its scripts could come from another base branch), so
+// they decide nothing here but the review tier of each build:
+//   - the pull request is the one open pull request whose head is the checked
+//     commit, found through GitHub; when the run names its pull requests
+//     (RUN_PULL_REQUESTS, same-repository branches), they are that one, against main
+//   - the plan is made again here, with the default branch's code and its
+//     market/v3/maintainers.json, on the pull request's files (read as data,
+//     never run)
+//   - a build result counts only for the planned name, version and commit
+// Approves only when all hold:
 //   - the pull request is open, against main, not a draft, its head is the
 //     checked commit, and its author is a collaborator, member or owner
 //   - every changed file is an existing plugins/v3/<author>/<name>.json
@@ -28,13 +34,16 @@
 // repository or folder, urgent and removed versions still wait for a person,
 // in case their account is taken over; red never builds.
 // The approval is for that commit; the ruleset dismisses it on the next push.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { api } from "../lib/github.mjs";
 import { all } from "./comment.mjs";
+import { git } from "./lib/git.mjs";
 import { ROOT } from "./lib/tools.mjs";
+import { planPullRequest } from "./plan.mjs";
 
 export const TRUSTED_AUTHORS_FILE = "market/v3/trusted-authors.json";
 const ASSOCIATIONS = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
@@ -56,8 +65,8 @@ export function trustedAuthors(root = ROOT) {
   return new Set(authors);
 }
 
-/** Why the market should not approve this pull request; an empty list means it may. */
-export function reasonsAgainst({ pull, headSha, files, plan, statuses, trusted = new Set() }) {
+/** Why the pull request itself (state, author, files) keeps the market from approving it. */
+export function pullReasons({ pull, headSha, files, trusted = new Set() }) {
   const reasons = [];
   const author = pull.user?.login?.toLowerCase() ?? "";
   const vouched = trusted.has(author);
@@ -81,7 +90,14 @@ export function reasonsAgainst({ pull, headSha, files, plan, statuses, trusted =
     else if (scope !== author) reasons.push(`${file.filename} is not in @${author}'s scope.`);
     else if (!(file.status === "modified" || (vouched && file.status === "added"))) reasons.push(`${file.filename} is ${file.status}, not an update of a listed plugin.`);
   }
+  return reasons;
+}
 
+/** Why the market should not approve this pull request; an empty list means it may. */
+export function reasonsAgainst({ pull, headSha, files, plan, statuses, trusted = new Set() }) {
+  const reasons = pullReasons({ pull, headSha, files, trusted });
+  const author = pull.user?.login?.toLowerCase() ?? "";
+  const vouched = trusted.has(author);
   if (!plan) return [...reasons, "the plan is missing."];
   if (plan.mode !== "pr") reasons.push(`the plan is for ${plan.mode}, not a pull request.`);
   if ((plan.errors ?? []).length > 0) reasons.push("the plan has problems.");
@@ -118,17 +134,72 @@ export function reasonsAgainst({ pull, headSha, files, plan, statuses, trusted =
   return reasons;
 }
 
-export async function approve({ repo, number, headSha, plan, statuses, trusted = new Set(), request = api }) {
-  if (!Number.isSafeInteger(number) || number <= 0) return { approved: false, reasons: ["no pull request number."] };
+/**
+ * The one open pull request whose head is `headSha`, or why there is none. When
+ * the check run named its pull requests (`runPulls`, from workflow_run), they
+ * must all be that one, against the default branch.
+ */
+export async function checkedPull({ repo, headSha, runPulls = [], request = api }) {
+  const listed = await request(`/repos/${repo}/commits/${headSha}/pulls`);
+  if (listed.status !== 200 || !Array.isArray(listed.body)) return { reason: `the pull requests of ${headSha} could not be read (${listed.status}).` };
+  const open = listed.body.filter((pull) => pull?.state === "open" && pull.head?.sha === headSha);
+  if (open.length !== 1) return { reason: `${open.length} open pull requests have ${headSha} as their head, not one.` };
+  const number = open[0].number;
+  for (const run of runPulls ?? []) {
+    if (run?.number !== number) return { reason: `the check ran for #${run?.number}, not #${number}.` };
+    const main = open[0].base?.repo?.default_branch ?? "main";
+    if (run.base?.ref !== main) return { reason: `the check ran against ${run.base?.ref}, not ${main}.` };
+  }
+  return { number };
+}
+
+/** Build results keyed by the id of the planned build they are for: same name, version and commit. */
+export function statusesFor(plan, results) {
+  const statuses = {};
+  for (const build of plan?.builds ?? []) {
+    const found = results.find((result) => result?.name === build.name && result.version === build.version && result.commit === build.commit);
+    if (found) statuses[build.id] = { ...found, id: build.id };
+  }
+  return statuses;
+}
+
+/** Plans the pull request again with this checkout's code: its head is fetched into a worktree and read as data. */
+export async function recomputePlan(pull, { root = ROOT, request = api } = {}) {
+  const work = mkdtempSync(path.join(os.tmpdir(), "fuyu-approve-"));
+  const tree = path.join(work, "head");
+  try {
+    git(["fetch", "-q", "--no-tags", "origin", `+refs/pull/${pull.number}/head:refs/fuyu-approve/head`, pull.base.sha], { cwd: root });
+    const fetched = git(["rev-parse", "refs/fuyu-approve/head"], { cwd: root }).trim();
+    if (fetched !== pull.head.sha) throw new Error(`#${pull.number}'s head moved to ${fetched}.`);
+    git(["-c", "core.symlinks=false", "worktree", "add", "-q", "--detach", tree, pull.head.sha], { cwd: root });
+    const plan = await planPullRequest(tree, { base: pull.base.sha, author: pull.user?.login ?? "", association: pull.author_association ?? "NONE", request });
+    return { mode: plan.mode, errors: plan.errors, notes: plan.notes, actions: plan.actions, builds: plan.builds.map((build, index) => ({ id: `b${index}`, ...build })) };
+  } finally {
+    git(["worktree", "remove", "--force", tree], { cwd: root, allowFailure: true });
+    git(["update-ref", "-d", "refs/fuyu-approve/head"], { cwd: root, allowFailure: true });
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
+export async function approve({ repo, headSha, runPulls = [], results = [], planFor = (pull) => recomputePlan(pull), trusted = new Set(), request = api }) {
+  const found = await checkedPull({ repo, headSha, runPulls, request });
+  if (!found.number) return { approved: false, reasons: [found.reason] };
+  const number = found.number;
   const pull = await request(`/repos/${repo}/pulls/${number}`);
   if (pull.status !== 200) throw new Error(`pull request #${number} answered ${pull.status}.`);
   const files = await all(request, `/repos/${repo}/pulls/${number}/files`);
+  const early = pullReasons({ pull: pull.body, headSha, files, trusted });
+  if (early.length > 0) return { approved: false, reasons: early };
+  const plan = await planFor(pull.body);
+  const statuses = statusesFor(plan, results);
   const reasons = reasonsAgainst({ pull: pull.body, headSha, files, plan, statuses, trusted });
   if (reasons.length > 0) return { approved: false, reasons };
   const reviews = await all(request, `/repos/${repo}/pulls/${number}/reviews`);
   if (reviews.some((review) => review.user?.login === BOT && review.state === "APPROVED" && review.commit_id === headSha)) {
     return { approved: true, reasons: [], already: true };
   }
+  const now = await request(`/repos/${repo}/pulls/${number}`);
+  if (now.status !== 200 || now.body?.head?.sha !== headSha) return { approved: false, reasons: [`#${number}'s head moved while it was checked.`] };
   const versions = [...plan.builds.map((build) => `\`${build.name}\` ${build.version}`), ...(plan.actions ?? []).map((action) => `\`${action.id}\` ${action.version}`)].join("、");
   const vouched = trusted.has(pull.body.user.login.toLowerCase());
   const body = vouched
@@ -147,22 +218,34 @@ export async function approve({ repo, number, headSha, plan, statuses, trusted =
   return { approved: true, reasons: [] };
 }
 
-const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null);
+const readJson = (file) => {
+  try {
+    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Every status.json one level below `dir` (<dir>/<id>/status.json). */
+export function buildResults(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => readJson(path.join(dir, entry.name, "status.json")))
+    .filter(Boolean);
+}
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const { values } = parseArgs({ options: { plan: { type: "string" }, builds: { type: "string" }, "pr-file": { type: "string" }, "head-sha": { type: "string" } } });
-  if (!values.plan || !values.builds || !values["pr-file"] || !values["head-sha"] || !process.env.GITHUB_REPOSITORY) {
-    console.error("Usage: node scripts/v3/approve.mjs --plan <plan.json> --builds <dir> --pr-file <pr.json> --head-sha <sha>; GITHUB_REPOSITORY and GITHUB_TOKEN set.");
+  const { values } = parseArgs({ options: { builds: { type: "string" }, "head-sha": { type: "string" } } });
+  if (!values.builds || !/^[0-9a-f]{40}$/.test(values["head-sha"] ?? "") || !process.env.GITHUB_REPOSITORY) {
+    console.error("Usage: node scripts/v3/approve.mjs --builds <dir> --head-sha <sha>; GITHUB_REPOSITORY, GITHUB_TOKEN and RUN_PULL_REQUESTS set.");
     process.exit(2);
   }
-  const plan = readJson(values.plan);
-  const statuses = Object.fromEntries((plan?.builds ?? []).map((build) => [build.id, readJson(path.join(values.builds, build.id, "status.json"))]));
   const result = await approve({
     repo: process.env.GITHUB_REPOSITORY,
-    number: Number(readJson(values["pr-file"])?.number),
     headSha: values["head-sha"],
-    plan,
-    statuses,
+    runPulls: JSON.parse(process.env.RUN_PULL_REQUESTS || "[]"),
+    results: buildResults(values.builds),
     trusted: trustedAuthors(),
   });
   if (result.approved) console.log(result.already ? "Already approved for this commit." : "Approved.");

@@ -201,6 +201,28 @@ function chainsTo(name, key, oldKeys, newKeys, seen = new Set()) {
   return Boolean(parent) && market.verifyEndorsement(name, key, [parent]) !== null && chainsTo(name, parent, oldKeys, newKeys, seen);
 }
 
+const sameKey = (left, right) => left?.keyId === right?.keyId && left?.publicKey === right?.publicKey;
+
+/**
+ * Whether the key `keyId` of `newKeys` carries on from `oldKeys`: it is one of
+ * them (same id and public key), or a chain of endorsements in `newKeys` leads
+ * to one of them. A key that does not is a new author as far as islands go.
+ */
+export function keyContinues(name, keyId, oldKeys, newKeys, seen = new Set()) {
+  const key = newKeys.find((item) => item.keyId === keyId);
+  if (!key) return false;
+  if (oldKeys.some((old) => sameKey(old, key))) return true;
+  if (seen.has(key.keyId) || !key.endorsedBy) return false;
+  seen.add(key.keyId);
+  const parent = newKeys.find((item) => item.keyId === key.endorsedBy.keyId) ?? oldKeys.find((item) => item.keyId === key.endorsedBy.keyId);
+  if (!parent || market.verifyEndorsement(name, key, [parent]) === null) return false;
+  if (oldKeys.some((old) => sameKey(old, parent))) return true;
+  return keyContinues(name, parent.keyId, oldKeys, newKeys, seen);
+}
+
+/** The key id that signed `line` of `name`, among `keys`, or null. */
+export const signerOf = (name, line, keys) => market.verifyCommit(commitFields(name, line), line.authorSignature, Array.isArray(keys) ? keys : []);
+
 /** Every submission file under plugins/v3 of `root`, as { file, text }, sorted. */
 export function submissionFiles(root) {
   const dir = path.join(root, V3_DIR);
