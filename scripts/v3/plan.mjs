@@ -7,6 +7,13 @@
 //   node scripts/v3/plan.mjs --mode pr --out <dir>       a pull request (BASE_SHA, PR_AUTHOR, AUTHOR_ASSOCIATION)
 //   node scripts/v3/plan.mjs --mode publish --out <dir>  the branch as it is: versions not yet in index.v3.json
 //
+// Maintainers are the repository's owner and market/v3/maintainers.json as it is
+// on the base (see lib/maintainers.mjs); other collaborators are authors like
+// anyone else. Publishing holds back a third-party version signed by a key that
+// does not carry on from the listed version's keys, or moved to another
+// repository, until a maintainer opened, merged or approved the pull request
+// that brought it (lib/confirm.mjs).
+//
 // Writes <dir>/plan.json and, under Actions, the outputs "ids" (JSON list) and "count".
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -18,11 +25,23 @@ import { BUNDLES_DIR, BUNDLE_FILE_PATTERN, listedBundles } from "./lib/bundles.m
 import { CURATION_FILE, listedCuration } from "./lib/curation.mjs";
 import { INDEX_FILE, REVOKED_FILE, TRUST_FILE, parseTrust, revokedChangeProblems, signatureFile, trustProblems } from "./lib/documents.mjs";
 import { changedFiles, fileAt, firstAddedAt } from "./lib/git.mjs";
+import { checkToolsPin } from "./check-tools.mjs";
+import { maintainerConfirmed } from "./lib/confirm.mjs";
+import { MAINTAINERS_FILE, isMaintainer, maintainersAt, maintainersOf, parseMaintainers } from "./lib/maintainers.mjs";
 import { onProtectedMain } from "./lib/official.mjs";
-import { FILE_PATTERN, V3_DIR, compareSubmissions, isOfficialName, latestOf, ownerOf, previousOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
-import { ROOT, toolsPin } from "./lib/tools.mjs";
+import { FILE_PATTERN, V3_DIR, compareSubmissions, isOfficialName, keyContinues, latestOf, ownerOf, previousOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
+import { ROOT, TOOLS_FILE, toolsPin } from "./lib/tools.mjs";
 
-const MAINTAINERS = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+const MARKET_SETTINGS = "market/";
+
+function readMaintainers(read, errors) {
+  try {
+    return read();
+  } catch (error) {
+    errors.push(error.message);
+    return new Set();
+  }
+}
 
 /** True when `user` owns the GitHub repository at `repository`, or is a public member of the organization that does. */
 export async function ownsRepository(user, repository, request = api) {
@@ -64,11 +83,12 @@ async function checkOfficial(submission, lines, errors, file, request) {
 }
 
 /** A pull request: only the files it changes, checked against who opened it. */
-export async function planPullRequest(root, { base, author, association, request = api, now = Date.now() }) {
+export async function planPullRequest(root, { base, author, association, request = api, now = Date.now(), maintainers = null }) {
   const errors = [];
   const notes = [];
   const builds = [];
-  const maintainer = MAINTAINERS.has(association);
+  const listedMaintainers = maintainers ?? readMaintainers(() => maintainersAt(base, root), errors);
+  const maintainer = isMaintainer(author, { maintainers: listedMaintainers, association });
   const changes = changedFiles(base, root);
 
   for (const { file } of changes) {
@@ -83,13 +103,13 @@ export async function planPullRequest(root, { base, author, association, request
     const compared = compareSubmissions(before, after, { maintainer });
     own.push(...compared.errors.map((problem) => `${file}: ${problem}`));
     if (after && own.length === 0) {
-      if (isOfficialName(after.name)) {
-        if (!maintainer && compared.added.length > 0) own.push(`${file}: only maintainers may submit official plugins.`);
+      if (isOfficialName(after.name) || isOfficialName(before?.name)) {
+        if (!maintainer) own.push(`${file}: only maintainers may submit official plugins or change them.`);
         else await checkOfficial(after, compared.added, own, file, request);
       } else if (!maintainer) {
         const repositories = new Set(compared.added.map((line) => line.repository));
         const last = latestOf(before?.versions ?? []);
-        if (last && compared.added.some((line) => line.repository !== last.repository)) repositories.add(last.repository);
+        if (last) repositories.add(last.repository);
         for (const repository of repositories) {
           if (!(await ownsRepository(author, repository, request))) own.push(`${file}: @${author} must own ${repository} (be its owner, or a public member of its organization).`);
         }
@@ -136,7 +156,29 @@ export async function planPullRequest(root, { base, author, association, request
     }
   }
 
+  for (const { status, file } of changes.filter((change) => change.file.startsWith(MARKET_SETTINGS) && change.file !== CURATION_FILE)) {
+    if (!maintainer) {
+      errors.push(`${file}: only maintainers may change the market's settings.`);
+      continue;
+    }
+    if (status === "D") {
+      errors.push(`${file}: the market's settings files are not removed.`);
+    } else if (file === MAINTAINERS_FILE) {
+      try {
+        const next = parseMaintainers(fileAt("HEAD", MAINTAINERS_FILE, root));
+        notes.push({ name: MAINTAINERS_FILE, lines: [`Maintainers: ${[...next].map((login) => `@${login}`).join(", ") || "only the repository's owner"}.`] });
+      } catch (error) {
+        errors.push(error.message);
+      }
+    } else if (file === TOOLS_FILE) {
+      const checked = await checkToolsPin({ text: fileAt("HEAD", TOOLS_FILE, root), request });
+      if (checked.ok) notes.push({ name: TOOLS_FILE, lines: [`The market tools move to ${checked.pin.commit}, on the protected main of ${checked.pin.repository}.`] });
+      else errors.push(checked.reason);
+    }
+  }
+
   if (changes.some(({ file }) => file === TRUST_FILE)) {
+    if (!maintainer) errors.push(`${TRUST_FILE}: only maintainers may change the trust root.`);
     const text = fileAt("HEAD", TRUST_FILE, root);
     let trust = null;
     try {
@@ -178,10 +220,28 @@ export async function planPullRequest(root, { base, author, association, request
 }
 
 /** The branch as it is: every submitted version that index.v3.json does not list yet. */
-export async function planPublish(root, { request = api, now = Date.now(), repo = process.env.GITHUB_REPOSITORY || undefined } = {}) {
+/**
+ * Why `line` needs a maintainer before it is listed, or null: it is signed by a
+ * key that does not carry on from the keys `plugin` (its index entry) was listed
+ * with, or it comes from another repository than the newest listed version.
+ */
+export function authorChange(submission, line, plugin) {
+  if (!plugin || isOfficialName(submission.name)) return null;
+  const reasons = [];
+  const signer = signerOf(submission.name, line, submission.authorKeys);
+  if (!signer || !keyContinues(submission.name, signer, plugin.authorKeys ?? [], submission.authorKeys ?? [])) {
+    reasons.push(`it is signed by key ${signer ?? "(none)"}, which no key of the listed versions vouches for`);
+  }
+  const last = latestOf(plugin.versions ?? []);
+  if (last && last.repository !== line.repository) reasons.push(`it comes from ${line.repository}, not ${last.repository}`);
+  return reasons.length > 0 ? reasons.join(" and ") : null;
+}
+
+export async function planPublish(root, { request = api, now = Date.now(), repo = process.env.GITHUB_REPOSITORY || undefined, maintainers = null } = {}) {
   const errors = [];
   const notes = [];
   const builds = [];
+  const listedMaintainers = maintainers ?? readMaintainers(() => maintainersOf(root), errors);
   const indexPath = path.join(root, INDEX_FILE);
   const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : null;
   const listed = new Map((index?.plugins ?? []).map((plugin) => [plugin.name, plugin]));
@@ -211,11 +271,23 @@ export async function planPublish(root, { request = api, now = Date.now(), repo 
     errors.push(...own);
     if (own.length > 0) continue;
     const listedVersions = [...entries.values()].map((entry) => ({ ...entry, path: submission.path ?? "" }));
+    const confirmations = [];
+    const planned = [];
     for (const line of pending) {
+      const change = authorChange(submission, line, plugin);
+      if (change) {
+        const confirmed = await maintainerConfirmed({ root, file, text: line.commit, repo, request, maintainers: listedMaintainers });
+        if (!confirmed.ok) {
+          errors.push(`${file}: version ${line.version} is held back: ${change}, and ${confirmed.reason} A maintainer must approve the pull request that brings it.`);
+          continue;
+        }
+        confirmations.push(`${line.version}: ${change}; let through by ${confirmed.by}.`);
+      }
       const reviewedAt = firstAddedAt(line.commit, file, { cwd: root }) ?? nowText;
       builds.push(buildEntry(submission, line, previousOf(line.version, listedVersions), { reviewedAt }));
+      planned.push(line);
     }
-    notes.push({ name: submission.name, lines: pending.map((line) => `To list: ${line.version} (${line.commit}).`) });
+    notes.push({ name: submission.name, lines: [...planned.map((line) => `To list: ${line.version} (${line.commit}).`), ...confirmations] });
   }
   const actions = pendingActions(root, { index, repo });
   errors.push(...actions.errors);

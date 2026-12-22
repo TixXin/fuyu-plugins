@@ -1,7 +1,8 @@
 // Assembling and signing index.v3.json (format: docs/architecture/plugins/v3-market.md
 // in TixXin/fuyu). The submissions say what is listed; build results (address,
 // hash, publish time) carry over from the previous index, so a listed version
-// never changes; only "urgent" follows what the maintainers currently say.
+// never changes (a version released again does not replace it); only "urgent"
+// follows what the maintainers currently say.
 import { generateKeyPairSync } from "node:crypto";
 import { assembleActions } from "./actions.mjs";
 import { listedBundles } from "./bundles.mjs";
@@ -79,7 +80,7 @@ export function assembleIndex({ submissions, previous = null, released = new Map
     const listed = new Map((before.get(submission.name)?.versions ?? []).map((entry) => [entry.version, entry]));
     const versions = [];
     for (const line of submission.versions) {
-      const found = released.get(`${submission.name}@${line.version}`) ?? listed.get(line.version);
+      const found = listed.get(line.version) ?? released.get(`${submission.name}@${line.version}`);
       if (!found) {
         pending.push(`${submission.name}@${line.version}`);
         continue;

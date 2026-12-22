@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { TRUSTED_AUTHORS_FILE, approve, reasonsAgainst, trustedAuthors } from "../../scripts/v3/approve.mjs";
+import { TRUSTED_AUTHORS_FILE, approve, reasonsAgainst, statusesFor, trustedAuthors } from "../../scripts/v3/approve.mjs";
 
 const HEAD = "h".repeat(40);
 const A = "a".repeat(40);
@@ -104,11 +104,18 @@ test("the trusted author list holds lowercase logins", () => {
   assert.deepEqual([...trustedAuthors()], ["shenglin1001"]);
 });
 
-function fakeGitHub({ pullBody = pull(), reviews = [] } = {}) {
+const open = (extra = {}) => ({ number: 7, state: "open", head: { sha: HEAD }, base: { ref: "main", repo: { default_branch: "main" } }, ...extra });
+
+function fakeGitHub({ pullBody = pull(), reviews = [], pulls = [open()], afterCheck = null } = {}) {
   const calls = [];
+  let reads = 0;
   const request = async (url, { method = "GET", body } = {}) => {
     calls.push({ method, url, body });
-    if (url === "/repos/o/r/pulls/7") return { status: 200, body: pullBody };
+    if (url === `/repos/o/r/commits/${HEAD}/pulls`) return { status: 200, body: pulls };
+    if (url === "/repos/o/r/pulls/7") {
+      reads += 1;
+      return { status: 200, body: reads > 1 && afterCheck ? afterCheck : pullBody };
+    }
     if (url.startsWith("/repos/o/r/pulls/7/files")) return { status: 200, body: files };
     if (url.startsWith("/repos/o/r/pulls/7/reviews") && method === "GET") return { status: 200, body: reviews };
     return { status: 200, body: {} };
@@ -116,24 +123,56 @@ function fakeGitHub({ pullBody = pull(), reviews = [] } = {}) {
   return { request, calls };
 }
 
+const planFor = async () => plan();
+
 test("the approval is for the checked commit and is not repeated", async () => {
   const fresh = fakeGitHub();
-  assert.equal((await approve({ repo: "o/r", number: 7, headSha: HEAD, plan: plan(), statuses: { b0: status() }, request: fresh.request })).approved, true);
+  assert.equal((await approve({ repo: "o/r", headSha: HEAD, results: [status()], planFor, request: fresh.request })).approved, true);
   assert.equal(fresh.calls.at(-1).method, "POST");
+  assert.equal(fresh.calls.at(-1).url, "/repos/o/r/pulls/7/reviews");
   assert.equal(fresh.calls.at(-1).body.commit_id, HEAD);
   assert.equal(fresh.calls.at(-1).body.event, "APPROVE");
 
   const again = fakeGitHub({ reviews: [{ user: { login: "github-actions[bot]" }, state: "APPROVED", commit_id: HEAD }] });
-  assert.equal((await approve({ repo: "o/r", number: 7, headSha: HEAD, plan: plan(), statuses: { b0: status() }, request: again.request })).already, true);
+  assert.equal((await approve({ repo: "o/r", headSha: HEAD, results: [status()], planFor, request: again.request })).already, true);
   assert.ok(again.calls.every((call) => call.method === "GET"));
 
   const yellow = fakeGitHub();
-  const left = await approve({ repo: "o/r", number: 7, headSha: HEAD, plan: plan(), statuses: { b0: status({ tier: "yellow" }) }, request: yellow.request });
+  const left = await approve({ repo: "o/r", headSha: HEAD, results: [status({ tier: "yellow" })], planFor, request: yellow.request });
   assert.equal(left.approved, false);
   assert.ok(yellow.calls.every((call) => call.method === "GET"));
 
   const vouched = fakeGitHub();
-  const result = await approve({ repo: "o/r", number: 7, headSha: HEAD, plan: plan(), statuses: { b0: status({ tier: "yellow" }) }, trusted: new Set(["someone"]), request: vouched.request });
+  const result = await approve({ repo: "o/r", headSha: HEAD, results: [status({ tier: "yellow" })], planFor, trusted: new Set(["someone"]), request: vouched.request });
   assert.equal(result.approved, true);
   assert.match(vouched.calls.at(-1).body.body, /trusted-authors\.json/);
+});
+
+test("the pull request comes from GitHub, not from the check run's artifacts", async () => {
+  const refused = async (options, pattern) => {
+    const github = fakeGitHub(options.github);
+    const result = await approve({ repo: "o/r", headSha: HEAD, results: [status()], planFor, request: github.request, ...options.approve });
+    assert.equal(result.approved, false);
+    assert.match(result.reasons.join(), pattern);
+    assert.ok(github.calls.every((call) => call.method === "GET"));
+  };
+  await refused({ github: { pulls: [] } }, /0 open pull requests/);
+  await refused({ github: { pulls: [open(), open({ number: 8, base: { ref: "evil-base", repo: { default_branch: "main" } } })] } }, /2 open pull requests/);
+  await refused({ github: { pulls: [open({ state: "closed" })] } }, /0 open pull requests/);
+  await refused({ approve: { runPulls: [{ number: 8, base: { ref: "main" } }] } }, /ran for #8, not #7/);
+  await refused({ approve: { runPulls: [{ number: 7, base: { ref: "evil-base" } }] } }, /ran against evil-base/);
+  await refused({ github: { afterCheck: pull({ head: { sha: "g".repeat(40) } }) } }, /head moved/);
+  await refused({ approve: { results: [status({ commit: A })] } }, /has no build result/);
+  await refused({ approve: { planFor: async () => plan({ errors: ["@someone/weather: only maintainers may mark a version urgent."] }) } }, /plan has problems/);
+  const same = fakeGitHub();
+  assert.equal((await approve({ repo: "o/r", headSha: HEAD, runPulls: [{ number: 7, base: { ref: "main" } }], results: [status()], planFor, request: same.request })).approved, true);
+});
+
+test("build results count only for the planned name, version and commit", () => {
+  const planned = plan({ builds: [build({ id: "b0" }), build({ id: "b1", version: "1.2.0", commit: A })] });
+  const statuses = statusesFor(planned, [status({ id: "b9" }), status({ id: "b0", version: "1.2.0", commit: A, tier: "yellow" }), status({ name: "@other/weather" })]);
+  assert.deepEqual(Object.keys(statuses).sort(), ["b0", "b1"]);
+  assert.equal(statuses.b0.tier, "green");
+  assert.equal(statuses.b1.tier, "yellow");
+  assert.equal(statuses.b1.id, "b1");
 });

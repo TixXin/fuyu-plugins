@@ -31,7 +31,7 @@ jobs:
           ssh-key: ${{ secrets.CI_PUSH_DEPLOY_KEY }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Build themes.json
         run: node scripts/build-themes.mjs
       - name: Commit

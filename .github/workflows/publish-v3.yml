@@ -2,26 +2,42 @@
 # them, and re-signs index.v3.json every day (the island treats it as expired
 # after 7 days).
 #
-#   plan     which submitted versions index.v3.json lacks; signatures and official
-#            commits are checked again; when each version reached main is its review time.
-#            Action versions (actions/<user>/<name>.fuyu-action.json) are reviewed again
-#            here and need no build or release: the index points at the file at the
-#            commit that brought it to main, and that commit's time is when it was published
-#   build    plugins only. No secrets, read-only token: each version is built and reviewed from its
-#            commit like the pull request check did; a build error or a red review
-#            keeps it out
-#   release  may write releases, runs no plugin code: checks the build's files against
-#            their hashes, publishes one release per version (.fuyu, icon, screenshots),
-#            checks the public addresses and assembles the unsigned index, with the
-#            bundles of bundles/ whose plugins are all listed and the planned actions
-#   sign     the "release" environment's FUYU_INDEX_V3_SIGNING_KEY; installs nothing and
-#            loads only @fuyu/plugin-market, gets only the assembled index.v3.json
+#   plan     which submitted versions index.v3.json lacks; signatures, official
+#            commits and the tools pin (scripts/v3/check-tools.mjs) are checked
+#            again, and a third-party version whose key or repository changed
+#            waits for a maintainer's approval of the pull request that brought it.
+#            When each version reached main is its review time. Action versions
+#            (actions/<user>/<name>.fuyu-action.json) are reviewed again here and need
+#            no build or release: the index points at the file at the commit that
+#            brought it to main, and that commit's time is when it was published.
+#            Outputs the sha256 of plan.json; every later job checks it.
+#   pack     plugins only, all of them in one job that runs none of their code: each
+#            commit fetched by id, dependencies without install scripts, bundled by
+#            esbuild. Its output "listings" (the sha256 of each listing.json) is what
+#            release and sign take as the truth about the files; its artifact could
+#            be replaced by a job that ran plugin code, a job output cannot.
+#   review   one job per version, treated as running hostile code, like the pull
+#            request check (same dry-run Node, network blocked): no secrets,
+#            read-only token. It gives only a tier; its files are never published.
+#   release  may write releases, runs no plugin code: checks the packed files against
+#            the pack job's output, takes each review's tier from its own artifact
+#            folder (it must be about the packed package), refuses to release a
+#            listed version again, publishes one release per version (.fuyu, icon,
+#            screenshots), checks the public addresses and assembles the unsigned
+#            index, with the bundles of bundles/ whose plugins are all listed and
+#            the planned actions. Outputs the index's sha256.
+#   sign     the "release" environment's FUYU_INDEX_V3_SIGNING_KEY; installs nothing,
+#            loads only @fuyu/plugin-market and -manifest from a tools pin it checked
+#            itself, takes the index only if it has release's sha256, and signs it
+#            only if it agrees with main's index and submissions and the pack job's
+#            listings (scripts/v3/lib/index-guard.mjs)
 #   push     the "ci-push" environment's deploy key, the one thing that may push to main
-#            past its ruleset
+#            past its ruleset; pushes only the files sign gave the sha256 of
 #
 # Run on any other branch (workflow_dispatch with that ref) it is a rehearsal: the
 # releases are pre-releases tagged "rehearsal-<run id>.…" and deleted at the end,
-# the index is signed with a throwaway key, and nothing is pushed.
+# the index is checked the same way and signed with a throwaway key, and nothing
+# is pushed.
 name: Publish v3
 
 on:
@@ -37,6 +53,7 @@ on:
       - "market/v3/**"
       - "scripts/v3/**"
       - ".github/workflows/publish-v3.yml"
+      - ".github/actions/**"
   schedule:
     - cron: "41 2 * * *"
   workflow_dispatch:
@@ -55,6 +72,7 @@ jobs:
       ids: ${{ steps.plan.outputs.ids }}
       count: ${{ steps.plan.outputs.count }}
       sha: ${{ steps.sha.outputs.sha }}
+      plan-sha256: ${{ steps.hash.outputs.sha256 }}
     steps:
       # main as it is when the run starts: a run that waited behind another
       # must see the index.v3.json that one pushed. Every later job checks out
@@ -68,7 +86,11 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
+      - name: Check the tools pin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v3/check-tools.mjs
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs
       - name: Plan
@@ -76,13 +98,48 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/v3/plan.mjs --mode publish --out "$RUNNER_TEMP/v3-plan"
+      - id: hash
+        run: echo "sha256=$(sha256sum "$RUNNER_TEMP/v3-plan/plan.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: v3-plan
           path: ${{ runner.temp }}/v3-plan
           retention-days: 7
 
-  build:
+  pack:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    outputs:
+      listings: ${{ steps.pack.outputs.listings }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - name: Fetch the market tools
+        run: node scripts/v3/fetch-tools.mjs --install
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: v3-plan
+          path: ${{ runner.temp }}/v3-plan
+      - name: Check the plan
+        env:
+          PLAN_SHA256: ${{ needs.plan.outputs.plan-sha256 }}
+        run: echo "$PLAN_SHA256  $RUNNER_TEMP/v3-plan/plan.json" | sha256sum --check --strict
+      - name: Pack without running plugin code
+        id: pack
+        run: node scripts/v3/pack.mjs --plan "$RUNNER_TEMP/v3-plan/plan.json" --out "$RUNNER_TEMP/v3-pack" --work "$RUNNER_TEMP/v3-work"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v3-pack
+          path: ${{ runner.temp }}/v3-pack
+          retention-days: 7
+
+  review:
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
@@ -95,15 +152,20 @@ jobs:
         with:
           ref: ${{ needs.plan.outputs.sha }}
           persist-credentials: false
+      - uses: ./.github/actions/dry-run-node
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs --install
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: v3-plan
           path: ${{ runner.temp }}/v3-plan
+      - name: Check the plan
+        env:
+          PLAN_SHA256: ${{ needs.plan.outputs.plan-sha256 }}
+        run: echo "$PLAN_SHA256  $RUNNER_TEMP/v3-plan/plan.json" | sha256sum --check --strict
       - name: Build and review
         env:
           ID: ${{ matrix.id }}
@@ -111,16 +173,21 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: v3-build-${{ matrix.id }}
-          path: ${{ runner.temp }}/v3-builds
+          name: v3-review-${{ matrix.id }}
+          path: |
+            ${{ runner.temp }}/v3-builds/*/status.json
+            ${{ runner.temp }}/v3-builds/*/report.*
+            ${{ runner.temp }}/v3-builds/*/dry-run.json
           retention-days: 7
 
   release:
-    needs: [plan, build]
+    needs: [plan, pack, review]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      index-sha256: ${{ steps.hash.outputs.sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -128,28 +195,42 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
       - name: Fetch the market tools
         run: node scripts/v3/fetch-tools.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: v3-plan
           path: ${{ runner.temp }}/v3-plan
+      - name: Check the plan
+        env:
+          PLAN_SHA256: ${{ needs.plan.outputs.plan-sha256 }}
+        run: echo "$PLAN_SHA256  $RUNNER_TEMP/v3-plan/plan.json" | sha256sum --check --strict
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         if: needs.plan.outputs.count != '0'
         continue-on-error: true
         with:
-          pattern: v3-build-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/v3-builds
+          name: v3-pack
+          path: ${{ runner.temp }}/v3-pack
+      # Each review into its own folder (v3-review-<id>/); release reads only
+      # v3-review-<id>/<id>/ for build <id>.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.plan.outputs.count != '0'
+        continue-on-error: true
+        with:
+          pattern: v3-review-*
+          path: ${{ runner.temp }}/v3-reviews
       - name: Publish the releases and assemble the index
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ needs.plan.outputs.sha }}
           REHEARSAL: ${{ github.ref != 'refs/heads/main' }}
+          PACK_LISTINGS: ${{ needs.pack.outputs.listings }}
         run: |
-          mkdir -p "$RUNNER_TEMP/v3-builds"
-          node scripts/v3/release.mjs --plan "$RUNNER_TEMP/v3-plan" --builds "$RUNNER_TEMP/v3-builds" --out "$RUNNER_TEMP/v3-index" --target "$TARGET" $([ "$REHEARSAL" = "true" ] && echo --rehearsal)
+          mkdir -p "$RUNNER_TEMP/v3-pack" "$RUNNER_TEMP/v3-reviews"
+          node scripts/v3/release.mjs --plan "$RUNNER_TEMP/v3-plan" --pack "$RUNNER_TEMP/v3-pack" --reviews "$RUNNER_TEMP/v3-reviews" --out "$RUNNER_TEMP/v3-index" --target "$TARGET" $([ "$REHEARSAL" = "true" ] && echo --rehearsal)
+      - id: hash
+        run: echo "sha256=$(sha256sum "$RUNNER_TEMP/v3-index/index.v3.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
@@ -158,10 +239,12 @@ jobs:
           retention-days: 7
 
   sign:
-    needs: [plan, release]
+    needs: [plan, pack, release]
     if: always() && needs.release.result == 'success' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: release
+    outputs:
+      signed-sha256: ${{ steps.hash.outputs.sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -169,17 +252,38 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
+      - name: Check the tools pin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v3/check-tools.mjs
       - name: Fetch @fuyu/plugin-market
         run: node scripts/v3/fetch-tools.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: v3-index
           path: ${{ runner.temp }}/v3-index
-      - name: Sign
+      # A missing pack is fine only if the pack job listed nothing: sign-index.mjs
+      # refuses a listing it cannot find.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.plan.outputs.count != '0'
+        continue-on-error: true
+        with:
+          name: v3-pack
+          path: ${{ runner.temp }}/v3-pack
+      - name: Check the index is the one release assembled
+        env:
+          INDEX_SHA256: ${{ needs.release.outputs.index-sha256 }}
+        run: echo "$INDEX_SHA256  $RUNNER_TEMP/v3-index/index.v3.json" | sha256sum --check --strict
+      - name: Check and sign
         env:
           FUYU_INDEX_V3_SIGNING_KEY: ${{ secrets.FUYU_INDEX_V3_SIGNING_KEY }}
-        run: node scripts/v3/sign-index.mjs --dir "$RUNNER_TEMP/v3-index"
+          PACK_LISTINGS: ${{ needs.pack.outputs.listings }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/v3-pack"
+          node scripts/v3/sign-index.mjs --dir "$RUNNER_TEMP/v3-index" --pack "$RUNNER_TEMP/v3-pack"
+      - id: hash
+        run: echo "sha256=$(cat "$RUNNER_TEMP/v3-index/index.v3.json" "$RUNNER_TEMP/v3-index/index.v3.json.sig" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: v3-signed
@@ -189,7 +293,7 @@ jobs:
           retention-days: 7
 
   rehearse-sign:
-    needs: [plan, release]
+    needs: [plan, pack, release]
     if: always() && needs.release.result == 'success' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -199,15 +303,36 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22.24.0
+      - name: Check the tools pin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v3/check-tools.mjs
       - name: Fetch @fuyu/plugin-market
         run: node scripts/v3/fetch-tools.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: v3-index
           path: ${{ runner.temp }}/v3-index
-      - name: Sign with a throwaway key
-        run: node scripts/v3/sign-index.mjs --dir "$RUNNER_TEMP/v3-index" --ephemeral
+      # A missing pack is fine only if the pack job listed nothing: sign-index.mjs
+      # refuses a listing it cannot find.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.plan.outputs.count != '0'
+        continue-on-error: true
+        with:
+          name: v3-pack
+          path: ${{ runner.temp }}/v3-pack
+      - name: Check the index is the one release assembled
+        env:
+          INDEX_SHA256: ${{ needs.release.outputs.index-sha256 }}
+        run: echo "$INDEX_SHA256  $RUNNER_TEMP/v3-index/index.v3.json" | sha256sum --check --strict
+      - name: Check and sign with a throwaway key
+        env:
+          PACK_LISTINGS: ${{ needs.pack.outputs.listings }}
+          PREFIX: rehearsal-${{ github.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/v3-pack"
+          node scripts/v3/sign-index.mjs --dir "$RUNNER_TEMP/v3-index" --pack "$RUNNER_TEMP/v3-pack" --ephemeral --tag-prefix "$PREFIX"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: v3-signed
@@ -231,7 +356,11 @@ jobs:
           name: v3-signed
           path: ${{ runner.temp }}/v3-signed
       - name: Commit
+        env:
+          SIGNED_SHA256: ${{ needs.sign.outputs.signed-sha256 }}
         run: |
+          echo "$SIGNED_SHA256  -" > "$RUNNER_TEMP/signed.sha256"
+          cat "$RUNNER_TEMP/v3-signed/index.v3.json" "$RUNNER_TEMP/v3-signed/index.v3.json.sig" | sha256sum --check --strict "$RUNNER_TEMP/signed.sha256"
           cp "$RUNNER_TEMP/v3-signed/index.v3.json" "$RUNNER_TEMP/v3-signed/index.v3.json.sig" .
           git add index.v3.json index.v3.json.sig
           if git diff --cached --quiet; then
@@ -262,7 +391,7 @@ jobs:
             done
 
   result:
-    needs: [plan, build, release, sign, rehearse-sign, push]
+    needs: [plan, pack, review, release, sign, rehearse-sign, push]
     if: always()
     runs-on: ubuntu-latest
     steps:

@@ -33,3 +33,9 @@ export function firstAddedAt(text, file, { rev = "HEAD", cwd } = {}) {
   const first = out?.split("\n").find(Boolean);
   return first ? new Date(first).toISOString().replace(/\.\d{3}Z$/, "Z") : null;
 }
+
+/** The commit on the first-parent history of `rev` where `text` first appeared in `file` (the merge that brought it), or null. */
+export function firstAddedCommit(text, file, { rev = "HEAD", cwd } = {}) {
+  const out = git(["log", "--first-parent", "--reverse", "--format=%H", "-S", text, rev, "--", file], { cwd, allowFailure: true });
+  return out?.split("\n").find(Boolean) ?? null;
+}
