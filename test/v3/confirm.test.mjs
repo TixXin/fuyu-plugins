@@ -149,8 +149,8 @@ test("a first listing is published when the repository's owner submitted it, els
   await listed(fixture, owner);
   await listed(fixture, { ...owner, autoMerge: true });
   await listed(fixture, {});
-  await held(fixture, { opener: "helper", mergedBy: "helper", commits: [commit(HEAD, "helper")], pushes: [push(HEAD, "helper")] }, /version 1\.1\.0 is held back: it is a first listing and @helper opened #5/);
-  await held(fixture, { ...owner, pushes: [push(HEAD, "helper")] }, /it is a first listing and @helper pushed/);
+  await held(fixture, { opener: "helper", mergedBy: "helper", commits: [commit(HEAD, "helper")], pushes: [push(HEAD, "helper")] }, /version 1\.1\.0 is held back: it is a first listing not shown to come from the owner of \S+ \(@helper opened #5\)/);
+  await held(fixture, { ...owner, pushes: [push(HEAD, "helper")] }, /it is a first listing not shown to come from the owner of \S+ \(@helper pushed/);
 });
 
 test("official plugins need no confirmation: their commit is on the protected main", async () => {

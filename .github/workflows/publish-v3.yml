@@ -4,8 +4,9 @@
 #
 #   plan     which submitted versions index.v3.json lacks; signatures, official
 #            commits and the tools pin (scripts/v3/check-tools.mjs) are checked
-#            again, and a third-party version whose key or repository changed
-#            waits for a maintainer's approval of the pull request that brought it.
+#            again. A third-party version whose key or repository changed, and a
+#            first listing its repository's owner did not submit, wait until a
+#            maintainer let in the pull request that brought it.
 #            When each version reached main is its review time. Action versions
 #            (actions/<user>/<name>.fuyu-action.json) are reviewed again here and need
 #            no build or release: the index points at the file at the commit that
@@ -29,7 +30,7 @@
 #   sign     the "release" environment's FUYU_INDEX_V3_SIGNING_KEY; installs nothing,
 #            loads only @fuyu/plugin-market and -manifest from a tools pin it checked
 #            itself, takes the index only if it has release's sha256, and signs it
-#            only if it agrees with main's index and submissions and the pack job's
+#            only if it agrees with main's index, files and history and the pack job's
 #            listings (scripts/v3/lib/index-guard.mjs)
 #   push     the "ci-push" environment's deploy key, the one thing that may push to main
 #            past its ruleset; pushes only the files sign gave the sha256 of
@@ -249,6 +250,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -300,6 +302,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:

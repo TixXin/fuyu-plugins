@@ -42,6 +42,7 @@ import { parseArgs } from "node:util";
 import { api } from "../lib/github.mjs";
 import { all } from "./comment.mjs";
 import { git } from "./lib/git.mjs";
+import { maintainersOf } from "./lib/maintainers.mjs";
 import { ROOT } from "./lib/tools.mjs";
 import { planPullRequest } from "./plan.mjs";
 
@@ -172,7 +173,7 @@ export async function recomputePlan(pull, { root = ROOT, request = api } = {}) {
     const fetched = git(["rev-parse", "refs/fuyu-approve/head"], { cwd: root }).trim();
     if (fetched !== pull.head.sha) throw new Error(`#${pull.number}'s head moved to ${fetched}.`);
     git(["-c", "core.symlinks=false", "worktree", "add", "-q", "--detach", tree, pull.head.sha], { cwd: root });
-    const plan = await planPullRequest(tree, { base: pull.base.sha, author: pull.user?.login ?? "", association: pull.author_association ?? "NONE", request });
+    const plan = await planPullRequest(tree, { base: pull.base.sha, author: pull.user?.login ?? "", association: pull.author_association ?? "NONE", request, maintainers: maintainersOf(root) });
     return { mode: plan.mode, errors: plan.errors, notes: plan.notes, actions: plan.actions, builds: plan.builds.map((build, index) => ({ id: `b${index}`, ...build })) };
   } finally {
     git(["worktree", "remove", "--force", tree], { cwd: root, allowFailure: true });

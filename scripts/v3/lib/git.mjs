@@ -34,8 +34,13 @@ export function firstAddedAt(text, file, { rev = "HEAD", cwd } = {}) {
   return first ? new Date(first).toISOString().replace(/\.\d{3}Z$/, "Z") : null;
 }
 
-/** The commit on the first-parent history of `rev` where `text` first appeared in `file` (the merge that brought it), or null. */
-export function firstAddedCommit(text, file, { rev = "HEAD", cwd } = {}) {
-  const out = git(["log", "--first-parent", "--reverse", "--format=%H", "-S", text, rev, "--", file], { cwd, allowFailure: true });
+/**
+ * The commit on the first-parent history of `rev` (the merge) that brought `text`
+ * to `file` as it is there now, or null: the newest one that added it, so a line
+ * that was taken out and put back is judged by the change that put it back.
+ */
+export function broughtBy(text, file, { rev = "HEAD", cwd } = {}) {
+  if (!fileAt(rev, file, cwd)?.includes(text)) return null;
+  const out = git(["log", "--first-parent", "-1", "--format=%H", "-S", text, rev, "--", file], { cwd, allowFailure: true });
   return out?.split("\n").find(Boolean) ?? null;
 }

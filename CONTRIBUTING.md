@@ -51,7 +51,7 @@ npx fuyu-plugin publish
 - `authorKeys` 第一次写 `keygen` 打印的公钥，之后只能加不能删。
 - 已经上架的那一行谁都不能改，同一个版本号不能换提交再交一次，有问题就发新版本号。
 - 删版本、删密钥、删文件、标紧急（`urgent`）、改别人的条目和提交或修改官方插件 `@fuyu/*` 只有维护者能做。维护者是仓库所有者和 `market/v3/maintainers.json` 里的人，仓库协作者不算。
-- 换了作者密钥（新密钥没有被上一版的密钥背书）或换了仓库的版本，要维护者批准带它进来的 PR 才会上架；自动批准不算。
+- 换了作者密钥（新密钥没有被上一版的密钥背书）或换了仓库的版本，要维护者放行带它进来的 PR 才会上架；自动批准不算。首次上架要仓库的主人自己开 PR、自己推提交，否则也要维护者放行。这样的 PR 只改自己的提交文件，不要让别人往里推提交。
 
 ### PR 检查和审核
 
@@ -139,7 +139,7 @@ Full author docs: [fuyu.tix.xin/docs](https://fuyu.tix.xin/docs/).
 1. Dependencies only from registry.npmjs.org, locked by a committed `package-lock.json` (the market runs `npm ci --ignore-scripts`). Run `npx fuyu-plugin check --market` and `npx fuyu-plugin review <last listed commit> <this commit>` to see what the pull request will report.
 2. Run `npx fuyu-plugin keygen` once, push the version, then `npx fuyu-plugin publish`: it checks, signs the commit, adds the version to `plugins/v3/<scope>/<name>.json` and opens the pull request (forking first if needed). By hand: `npx fuyu-plugin sign --commit <sha>` and add its `version`, `repository`, `commit` and `authorSignature` as the last line of `versions`, with your public key in `authorKeys` the first time. A listed line can never change; ship a new version instead.
 3. The check builds the commit with pinned tools and no secrets, compares it with the last listed version and posts a green, yellow or red report; red is never listed. It also dry-runs the build with no network, no programs and no files outside the plugin; new addresses, files or programs are yellow for a maintainer and never block a listing. Collaborators' and trusted authors' green updates of their own plugins are approved automatically. Only the maintainers (the repository's owner and `market/v3/maintainers.json`; being a collaborator is not enough) remove versions or keys, mark `urgent`, or change other authors' or official entries.
-4. Once merged, the market rebuilds the version, publishes it to this repository's releases and signs `index.v3.json`; islands update to it by themselves 3 days later. A version signed by a new key that no listed key endorsed, or from another repository, is listed only once a maintainer approved its pull request (an automatic approval does not count).
+4. Once merged, the market rebuilds the version, publishes it to this repository's releases and signs `index.v3.json`; islands update to it by themselves 3 days later. A version signed by a new key that no listed key endorsed, or from another repository, is listed only once a maintainer let its pull request in (an automatic approval does not count); so is a first listing that the repository's owner did not open and push themselves. Keep such a pull request to your own submission files and let no one else push to it.
 
 **Actions** (`actions/<login>/<name>.fuyu-action.json`, id `@<login>/<name>`): export the action from the island, keep its content (two-space JSON, one trailing newline), bump `version` for each new one. The check rates it green, yellow or red against the newest listed version; red (bad format, a domain that is not written out, a `run` step, an id that does not match its place, a version that is not newer) is never listed.
 

@@ -97,7 +97,17 @@ test("publishing plans what the index lacks, with the time the version reached m
   commitAll(root, "1.0.0", "2026-11-10T08:00:00Z");
   write(root, DEMO_FILE, submission([versionLine(privateKey, { version: "1.0.0", commit: A }), versionLine(privateKey, { version: "1.1.0", commit: B })]));
   commitAll(root, "1.1.0", "2026-11-12T09:30:00Z");
-  const plan = await planPublish(root, { request: noApi, now: Date.parse("2026-11-15T00:00:00Z") });
+  const repo = "TixXin/fuyu-plugins";
+  const ownerPull = { number: 5, merged_at: "2026-11-12T09:30:00Z", user: { login: "TixXin" }, head: { sha: C, ref: "publish/demo", repo: { full_name: repo } }, commits: 1, changed_files: 1 };
+  const request = async (url) => {
+    if (/\/commits\/[0-9a-f]{40}\/pulls$/.test(url)) return { status: 200, body: [ownerPull] };
+    if (url === `/repos/${repo}/pulls/5`) return { status: 200, body: ownerPull };
+    if (url.includes("/pulls/5/files")) return { status: 200, body: [{ filename: DEMO_FILE }] };
+    if (url.includes("/pulls/5/commits")) return { status: 200, body: [{ sha: C, author: { login: "TixXin" }, committer: { login: "TixXin" } }] };
+    if (url.includes("/activity?")) return { status: 200, body: [{ after: C, actor: { login: "TixXin" } }] };
+    return noApi(url);
+  };
+  const plan = await planPublish(root, { request, repo, now: Date.parse("2026-11-15T00:00:00Z") });
   assert.deepEqual(plan.errors, []);
   assert.deepEqual(
     plan.builds.map((build) => [build.version, build.reviewedAt, build.previous?.version ?? null]),
@@ -192,7 +202,7 @@ test("publishing holds back a version signed by a key the listed versions do not
   const collaborator = { user: { login: "helper", type: "User" }, state: "APPROVED", commit_id: "e".repeat(40) };
 
   const held = await plan(merged(selfMerged, [bot, collaborator]));
-  assert.match(held.errors.join(), /version 1\.1\.0 is held back: it is signed by key .*no maintainer opened, merged or approved #5/);
+  assert.match(held.errors.join(), /version 1\.1\.0 is held back: it is signed by key .*no maintainer opened #5, merged it by hand or approved its last commit/);
   assert.deepEqual(held.builds, []);
 
   const stale = await plan(merged(selfMerged, [{ ...collaborator, user: { login: "tixxin", type: "User" }, commit_id: "f".repeat(40) }]));
@@ -202,7 +212,6 @@ test("publishing holds back a version signed by a key the listed versions do not
   assert.deepEqual(approved.errors, []);
   assert.deepEqual(approved.builds.map((build) => build.version), ["1.1.0"]);
   assert.match(JSON.stringify(approved.notes), /let through by @TixXin \(approved #5\)/);
-  assert.deepEqual((await plan(merged({ user: { login: "mallory" }, merged_by: { login: "tixxin" } }))).errors, []);
 });
 
 test("a key endorsed by a listed key and the same repository need no maintainer when publishing", async () => {
