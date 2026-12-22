@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797931792,
-  "generatedAt": "2026-12-22T09:29:52Z",
-  "expires": "2026-12-29T09:29:52Z",
+  "serial": 1797947815,
+  "generatedAt": "2026-12-22T13:56:55Z",
+  "expires": "2026-12-29T13:56:55Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1324,6 +1324,140 @@
       },
       "versions": [
         {
+          "version": "1.2.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "3d899fe098c43783cb71aff3ad44746d6364e8ec",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.fuyu",
+          "sha256": "acaca37fe00790683408eb60ef189abee83bcb53eaf8222a678fc91bf6a9a4d7",
+          "size": 146743,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "闹钟",
+              "en": "Alarm"
+            },
+            "description": {
+              "zh-CN": "到点在岛上响铃提醒，可以按星期重复，没睡醒就贪睡几分钟。",
+              "en": "Rings on the island at the time you set, repeats on the weekdays you pick, and lets you snooze."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "reminders/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.runner/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "dismiss",
+                "title": {
+                  "zh-CN": "停止闹钟响铃",
+                  "en": "Dismiss ringing alarm"
+                }
+              },
+              {
+                "id": "snooze",
+                "title": {
+                  "zh-CN": "闹钟贪睡",
+                  "en": "Snooze ringing alarm"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "闹钟",
+              "闹铃",
+              "起床",
+              "提醒",
+              "贪睡",
+              "alarm",
+              "alarm clock",
+              "wake up",
+              "reminder",
+              "snooze"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.icon.svg",
+            "sha256": "aaa303ed86d5d08eb91e194c88b49ba851d5a7497aa1ccba119e74926ea0f390"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.screenshot-1.png",
+              "sha256": "33e2ca09f18afd3c071b19b43db79ef134e841fb17844dfaeb70af49c27e0275",
+              "caption": {
+                "zh-CN": "岛上页面：添加闹钟，看全部闹钟",
+                "en": "Island page: add alarms and see them all"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.screenshot-2.png",
+              "sha256": "b3fbd293353f0ec6026e141dc588704c36a68de79d441673a2d5bcf61381cb0d",
+              "caption": {
+                "zh-CN": "收起条：可以常驻显示下一次闹钟",
+                "en": "Collapsed bar: can always show the next alarm"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.screenshot-3.png",
+              "sha256": "c8a4d5b92c095890b9317cb2ad9a0088ae06b89464d2849daae1ab07450bc518",
+              "caption": {
+                "zh-CN": "到点在岛上响铃，可以贪睡",
+                "en": "Rings on the island, with snooze"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "fdcca36342ddb62621c61b368a3b9b079b7b4337bb94c4624a906a2c8a675861",
+            "README.md": "6f986eb88f1a124e9900d6c555786d7419260059f9074b83dff968fa85fdbb7f"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.try-page.html",
+              "sha256": "46f9452845a9374c051407d967a0c25820635be16750f311f70b0963cbadd842",
+              "size": 408
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.try.js",
+              "sha256": "0de64740f10bdf69d8aea3c8ebb8cbfe0ddbea63cdb0e2dc54fa205ddaa2a7d0",
+              "size": 226621
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.alarm@1.2.5/fuyu-alarm-1.2.5.try.css",
+              "sha256": "626c60eb7db2ed2cd16cff2bf9d4c4053053f90591d4a41f0611ff668506a742",
+              "size": 16282
+            }
+          }
+        },
+        {
           "version": "1.2.4",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "084b69a3625b5c2db6f6db182e90ae83b60437f5",
@@ -2258,6 +2392,90 @@
       },
       "versions": [
         {
+          "version": "0.4.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "951b0146fd5c30a724d0ff4da0039e6b3a1ce267",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.4/fuyu-antigravity-approval-0.4.4.fuyu",
+          "sha256": "1e0351fad5c11d3cfc397bb86d068595d8c5e1ec18e06a942f76141e642fe0cf",
+          "size": 494768,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 岛上审批",
+              "en": "Antigravity island approval"
+            },
+            "description": {
+              "zh-CN": "实验：Antigravity 跑命令前在岛上审批，可让 AI 先分诊；只读命令不打扰，浮屿没开时照常放行。",
+              "en": "Experimental: approve Antigravity's commands on the island, with optional AI triage."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "approvals/v1",
+                "ai/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "developer",
+              "productivity"
+            ],
+            "keywords": [
+              "Antigravity",
+              "agy",
+              "审批",
+              "岛上审批",
+              "命令确认",
+              "Gemini",
+              "approvals",
+              "command approval",
+              "AI 分诊",
+              "AI triage",
+              "experimental"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.4/fuyu-antigravity-approval-0.4.4.icon.svg",
+            "sha256": "ab096bc818702ca7daf72de885524cda11d875c3d97b31378f211453b328d35e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.4/fuyu-antigravity-approval-0.4.4.screenshot-1.png",
+              "sha256": "bf32961bb5423df793b671f099b54e0c770b159bb1f1ebb37cd233709b9bdaf4",
+              "caption": {
+                "zh-CN": "设置页：不拦、AI 分诊、严格三档审批方式，放行规则和最近的命令",
+                "en": "Settings: don't stop, AI triage or strict mode, pass rules and recent commands"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "ba425ab216f595849111d1ef80a19f02cef78f9aedde0368894ec01972189a27",
+            "README.md": "7771352d980d6be724f46426d389a36c10c166a4d4b11a3166a45da3a61411d6"
+          }
+        },
+        {
           "version": "0.4.2",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "084b69a3625b5c2db6f6db182e90ae83b60437f5",
@@ -2765,7 +2983,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 144
+        "installs": 162
       },
       "versions": [
         {
@@ -2886,6 +3104,99 @@
         "installs": 10
       },
       "versions": [
+        {
+          "version": "0.1.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "f738d4fde3d89f89e04da0420e7609b973bb4335",
+          "engines": {
+            "fuyu": ">=0.3.17"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.4/fuyu-bookmarks-0.1.4.fuyu",
+          "sha256": "1ddb01f7ae9b80fadcb6c1e6432ec3fe8effb1fad72f4279cc769749510114cf",
+          "size": 169440,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "书签搜索",
+              "en": "Bookmark search"
+            },
+            "description": {
+              "zh-CN": "在统一搜索里搜 Chrome、Edge 和 Brave 的书签，回车打开，Ctrl/⌘+K 复制链接或看详情。",
+              "en": "Search your Chrome, Edge and Brave bookmarks from the quick panel; Enter opens one, Ctrl/⌘+K copies the link or shows details."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [],
+            "commands": [
+              {
+                "id": "search",
+                "title": {
+                  "zh-CN": "搜索书签",
+                  "en": "Search bookmarks"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "书签",
+              "收藏",
+              "浏览器",
+              "bookmark",
+              "bookmarks",
+              "browser",
+              "chrome",
+              "edge"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.4/fuyu-bookmarks-0.1.4.icon.svg",
+            "sha256": "6579bd571feb195107fe69ecbb57b099ca610fd3763fda04d96331d0632b6b93"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.4/fuyu-bookmarks-0.1.4.screenshot-1.png",
+              "sha256": "868da65d8d989b4fc8cf2726023b41741b635e80f1eb97b191ddaa2d53284b36",
+              "caption": {
+                "zh-CN": "在统一搜索里打开「搜索书签」，按浏览器分组列出书签",
+                "en": "Open Search bookmarks in unified search: bookmarks grouped by browser"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.bookmarks@0.1.4/fuyu-bookmarks-0.1.4.screenshot-2.png",
+              "sha256": "8ae0eb8ce850bd70bef81d478eee93744a38fc23d24d9c8b9574d4c00a903b4c",
+              "caption": {
+                "zh-CN": "按 ⌘K / Ctrl+K 打开动作面板：打开、看详情、复制链接",
+                "en": "Press ⌘K / Ctrl+K for actions: open, show details, copy the link"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "f14e0dbdc2bb067bdff8a27d3e5ec2efbb0777e5d776371794be47aaabe16d00",
+            "README.md": "c7c8ebaab64ed756c368e54b5f298e87fb4b06d6339dddd00912c56658413b08"
+          }
+        },
         {
           "version": "0.1.3",
           "repository": "https://github.com/TixXin/fuyu",
@@ -3271,6 +3582,118 @@
         "installs": 170
       },
       "versions": [
+        {
+          "version": "1.3.6",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "ccd85f99b3eef7b9d2a5c71a172427d7b9af60be",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.fuyu",
+          "sha256": "8e8a84650745769a89bdc57128720af26795dcda394aaee11a0e0dd2996d571b",
+          "size": 193824,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "全能计算器",
+              "en": "Calculator"
+            },
+            "description": {
+              "zh-CN": "岛上的全能计算器：算式、汇率、长度面积体积重量等单位换算、日期、进制、大写数字、个税、房贷、亲戚称呼和 BMI。",
+              "en": "Expressions, exchange rates, units, dates, number bases, income tax, mortgages, kinship terms and BMI."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "open.er-api.com",
+              "cdn.jsdelivr.net"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开计算器",
+                  "en": "Open Calculator"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "计算器",
+              "汇率",
+              "单位换算",
+              "个税",
+              "房贷",
+              "亲戚称呼",
+              "大写数字",
+              "进制转换",
+              "calculator",
+              "currency",
+              "unit converter",
+              "mortgage",
+              "BMI"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.icon.svg",
+            "sha256": "d69f4e55667d27f465db61cb06d4eb9ed7828a90df04f64a623aef2f4b300992"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.screenshot-1.png",
+              "sha256": "6f806e08ba0f9515fbe49cf2dc49a4e84d4e131e27cd21ea0d8bb155650f3dd5",
+              "caption": {
+                "zh-CN": "岛上页面：左边选分类，右边算",
+                "en": "Island page: pick a category on the left, work it out on the right"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "8ace9ead7000f9417ea548a2b4c586bf82c305f4dd034de4b13ecc431d23251d",
+            "README.md": "9ba7f626afb4f8d119bfc16bce98e97fcaa4951c866f20eae5adb1cfb53e6736"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.try-page.html",
+              "sha256": "b0ef3fd01125366fa0e527deea3879fbef0b38515f3f1fe801ab09753510862a",
+              "size": 413
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.try.js",
+              "sha256": "3580fff92e5e788197fbe435375f2a9fd34ff7e55680d27731b429b455596d55",
+              "size": 278612
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.6/fuyu-calculator-1.3.6.try.css",
+              "sha256": "fc70571bd088f5495555e6351fb1d75360bfe28082e20f2f4c83a85fafe31bf2",
+              "size": 18515
+            }
+          }
+        },
         {
           "version": "1.3.5",
           "repository": "https://github.com/TixXin/fuyu",
@@ -4009,9 +4432,120 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 130
+        "installs": 131
       },
       "versions": [
+        {
+          "version": "1.4.3",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "de6475fe46166435db102508c2a06036d2a792f2",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.fuyu",
+          "sha256": "eea98a21211467b45ba07502452b5338b723f05709e2f784df5dcfbb3398a27d",
+          "size": 162837,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "倒数日",
+              "en": "Day counter"
+            },
+            "description": {
+              "zh-CN": "记着生日、纪念日和截止日，每年自动续上，收起条上一眼看到还剩几天。",
+              "en": "Keeps track of birthdays, anniversaries and deadlines year after year, with the days left on the collapsed bar."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "messages/v1",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.countdown/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "倒数日",
+              "倒计时",
+              "纪念日",
+              "生日",
+              "截止日",
+              "还有几天",
+              "countdown",
+              "days until",
+              "anniversary",
+              "birthday",
+              "deadline"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.icon.svg",
+            "sha256": "5fd85958462a057fa956bc2c5d8bfc944087c633c84dffb3a8e973b595e37910"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.screenshot-1.png",
+              "sha256": "548db04ee55b0899d03dca9c72f965be22ef0557413f8506decec8463f9b8d04",
+              "caption": {
+                "zh-CN": "岛上页面：置顶的日子和其他日子",
+                "en": "Island page: the pinned date and the rest"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.screenshot-2.png",
+              "sha256": "e193f534a044e061cb950649421dae35b5f26d37ff6cefb4ed23ca9c44e771d2",
+              "caption": {
+                "zh-CN": "收起条：还剩几天，可以带上名称",
+                "en": "Collapsed bar: days left, with the name if you like"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "a6268716a69a10d25179dad035c7c264d340450be55006bd57166eee75f44bc4",
+            "README.md": "32d76805161fcc43b95549a500c404ca797735322158522b32da1deec381e644"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.try-page.html",
+              "sha256": "53997d209d38fa54a53640c846f2089bcd9d29dfc3ddcd5ab050daba80d73cea",
+              "size": 412
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.try.js",
+              "sha256": "6267a736dc0545d25daf057d078c1eed8013fbf00631fec2f6eb9c22cd0f99b5",
+              "size": 224885
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.countdown@1.4.3/fuyu-countdown-1.4.3.try.css",
+              "sha256": "e7b7e67d64e8242b66ec70896dc1322dab5ebba9ff0759c899b879c737d34b70",
+              "size": 14309
+            }
+          }
+        },
         {
           "version": "1.4.2",
           "repository": "https://github.com/TixXin/fuyu",
@@ -4964,6 +5498,102 @@
       },
       "versions": [
         {
+          "version": "1.0.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "ce064f1feba68702287efcbd3ecde2b83e44e71a",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.ecdict@1.0.4/fuyu-ecdict-1.0.4.fuyu",
+          "sha256": "d81971b8f82ec07c2bff270c0f930ae80b9d444e2e7e1b1010aa34793b023f6c",
+          "size": 640027,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "离线词典",
+              "en": "Offline dictionary"
+            },
+            "description": {
+              "zh-CN": "在快捷翻译里查英文单词，不联网也能查，也能用中文反查英文。",
+              "en": "Look up English words in Quick translate even when you're offline, or find the English for a Chinese word."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "translator.engines"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "词典",
+              "字典",
+              "查词",
+              "单词",
+              "英汉",
+              "离线",
+              "翻译",
+              "dictionary",
+              "translation",
+              "offline",
+              "word lookup",
+              "ecdict"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.ecdict@1.0.4/fuyu-ecdict-1.0.4.icon.svg",
+            "sha256": "16d2e6c668135ae05d53950ef0bb99cfe9be267b63bd37e79930cc8f788e0b71"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.ecdict@1.0.4/fuyu-ecdict-1.0.4.screenshot-1.png",
+              "sha256": "960c80e5e2759f8f1abb0652136ee9a569a91786de314c623ac6d7396171b5ce",
+              "caption": {
+                "zh-CN": "在快捷翻译里查英文单词：音标和各词性的中文释义",
+                "en": "Looking up an English word in Quick translate: phonetics and meanings by part of speech"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.ecdict@1.0.4/fuyu-ecdict-1.0.4.screenshot-2.png",
+              "sha256": "1a453f09e4afda7b6a7dc8b9ab5a0143544f0c76cc0b2b77e3cbfec2b1e2a97d",
+              "caption": {
+                "zh-CN": "变形词先还原成原形再查",
+                "en": "Inflected forms are traced back to the base word"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.ecdict@1.0.4/fuyu-ecdict-1.0.4.screenshot-3.png",
+              "sha256": "886f2aa89cd226e220d46ddfb62e22f4ea0a6a1103de60818056c55d926c2640",
+              "caption": {
+                "zh-CN": "输入中文，反查对应的英文词条",
+                "en": "Type Chinese to find the matching English entries"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "f0446f76b306308220820c6da08f1e416c54c0f6c0fcd2cd6d35aea0bf27b465",
+            "README.md": "9c00555bb63b282833203db913b475b56f2666ec85f647f862eb626b17c7c144"
+          }
+        },
+        {
           "version": "1.0.3",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "95a5233edd9b35b9376dc3d4427773aaca25268d",
@@ -5316,6 +5946,132 @@
         "installs": 53
       },
       "versions": [
+        {
+          "version": "1.0.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "447b61c9ea2041bed1a6a659c561ed406467bbb6",
+          "engines": {
+            "fuyu": ">=0.3.16-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.fuyu",
+          "sha256": "e7ba57a2d2aa6aa702d4c057706d663f8daeb53e3fb56cf98936cfadcc0e1e30",
+          "size": 143536,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "外部存储",
+              "en": "External storage"
+            },
+            "description": {
+              "zh-CN": "插入 U 盘或移动硬盘时上岛提醒，直接在岛内浏览、管理、拖出文件并安全弹出。",
+              "en": "Spot USB drives and external disks on the island to browse, manage, drag out files, and safely eject."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "island",
+                "settings",
+                "file-shelf/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.external-storage/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开外部存储",
+                  "en": "Open External storage"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "外部存储",
+              "U盘",
+              "优盘",
+              "移动硬盘",
+              "可移动磁盘",
+              "安全弹出",
+              "挂载",
+              "USB",
+              "external storage",
+              "removable drive",
+              "flash drive",
+              "eject",
+              "disk",
+              "volumes"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.icon.svg",
+            "sha256": "0ad22a8f04bb5b503f49cd499859df9c44e03047ebd65a145f47f150cd0570fa"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.screenshot-1.png",
+              "sha256": "7e73c3c1d72a43ac2e1a0f7dbe1f3816c65e103d9201b1c908397df0ef8590ce",
+              "caption": {
+                "zh-CN": "岛上页面：切换外接盘、浏览目录、管理并拖出文件与安全弹出",
+                "en": "Island page: switch drives, browse folders, manage or drag out files, and eject safely"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.screenshot-2.png",
+              "sha256": "435ed41a62dc89189b85a9102f62fad6dcff916322a4cf5cb6c15642ff2e6fa2",
+              "caption": {
+                "zh-CN": "收起条：显示已连接的外部存储数量并一键展开",
+                "en": "Collapsed bar: shows connected external drives and opens the page in one click"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "97cf7e2e87b67cc784eb25244c433984e3f7cd9d252d8de458561b7bfa672316",
+            "README.md": "e30e6b65cf63208973ed5b7e1e02605839c2deb339a13bc9f0c0e15b45505183"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.try-page.html",
+              "sha256": "185234169b0cb628aa71036c8c2f681897602118949099f2f8e20bdd73413cf6",
+              "size": 419
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.try.js",
+              "sha256": "75255f1b6fe133acb935055606b53fb620a48b467a3cb5dd3fd2258ea13658d2",
+              "size": 250812
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.external-storage@1.0.5/fuyu-external-storage-1.0.5.try.css",
+              "sha256": "295cb5ad8d1049a0a0b1f3cf8d95b62ce319033616fc44a32c60afce577fcab2",
+              "size": 32559
+            }
+          }
+        },
         {
           "version": "1.0.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -5952,9 +6708,119 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 122
+        "installs": 123
       },
       "versions": [
+        {
+          "version": "1.3.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "700ec0c54c27128084056d61cb3f8968fec9d41c",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.fuyu",
+          "sha256": "2ce4eb5ee6dc7fb01fbda91fa5f4992292fe842070c2c413fbb793d61a6ac575",
+          "size": 126553,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "文件搜索",
+              "en": "File search"
+            },
+            "description": {
+              "zh-CN": "按快捷键按文件名搜索电脑上的文件：Windows 用 Everything，macOS 用 Spotlight。",
+              "en": "Press a shortcut and search every file on your computer by name: Everything on Windows, Spotlight on macOS."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [
+              "www.voidtools.com"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "settings",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开文件搜索",
+                  "en": "Open File search"
+                },
+                "keybinding": "Ctrl+Alt+F"
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "文件搜索",
+              "搜索文件",
+              "找文件",
+              "Everything",
+              "Spotlight",
+              "file search",
+              "find file",
+              "search files"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.icon.svg",
+            "sha256": "6dc0bd7414833769cfa26c070c0231c278be8bc688b467cb5449d5a8abc7bc2d"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.screenshot-1.png",
+              "sha256": "261bfe73935a31d3278e03f26f2ef739ffc7e4c5094c5b121b7f7940df795228",
+              "caption": {
+                "zh-CN": "输入即出结果，回车打开，旁边的按钮打开所在文件夹",
+                "en": "Results as you type; Enter opens a file, the button beside it opens its folder"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "c40849ea840951ab0c7bbad9333a253ddacc520fa0a351f0e7f342b96c16b8e1",
+            "README.md": "d67e2419122d4baecf0fcf9c0e77021cf4e8c348f83083393c4561cc063b1b1b"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.try-page.html",
+              "sha256": "7f7102e6db78d43121a01b1e8d4851971b47566538965034034308bdb454b852",
+              "size": 414
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.try.js",
+              "sha256": "05db4da1febb64d767166a6b69558ef9a8709f929937cf89cd54617df30eaa94",
+              "size": 232438
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.5/fuyu-file-search-1.3.5.try.css",
+              "sha256": "2f532e146ca6882d30e19d6f7287f321d6b2763397c6bdd71a94f7bb888be9a2",
+              "size": 18989
+            }
+          }
+        },
         {
           "version": "1.3.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -6480,9 +7346,135 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 53
+        "installs": 54
       },
       "versions": [
+        {
+          "version": "1.2.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "c7fe5ca9a5c6e5f6b68030538d53ef1f6e95f878",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.fuyu",
+          "sha256": "e7d4f27721968b0830a6c468ac33b66155b21167e70897d8bb9746b14fb66338",
+          "size": 202115,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "GitHub Issues",
+              "en": "GitHub Issues"
+            },
+            "description": {
+              "zh-CN": "在岛上看你关注的 GitHub 仓库还有哪些没关的 issue，按仓库分好组。",
+              "en": "See the open issues of the GitHub repositories you follow, grouped by repository, right on the island."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.github.com"
+            ],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新",
+                  "en": "Refresh now"
+                }
+              }
+            ],
+            "categories": [
+              "developer"
+            ],
+            "keywords": [
+              "GitHub",
+              "issue",
+              "issues",
+              "工单",
+              "问题",
+              "仓库",
+              "开源",
+              "repository",
+              "repo",
+              "bug tracker"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.icon.svg",
+            "sha256": "99a0cf60672d196b276081127555cfaa8beb7caae26858a752146cc3d8dd20bc"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.screenshot-1.png",
+              "sha256": "f593e5491e49267b169bdcf0a5317d0fbfd9140b624789e908abc8a270efb1b2",
+              "caption": {
+                "zh-CN": "岛上页面：按仓库分组的未关闭 issue",
+                "en": "Island page: open issues grouped by repository"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.screenshot-2.png",
+              "sha256": "46dc2ec30988f058002fea6a45acb03295398fa55a6877d4d38b852c2d97e80b",
+              "caption": {
+                "zh-CN": "收起条：未关闭 issue 的总数",
+                "en": "Collapsed bar: the total number of open issues"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.screenshot-3.png",
+              "sha256": "c8f43338e1fcb66a7c228a436b1fb2f94e52c4a06e93b614fcd27265d62e13c9",
+              "caption": {
+                "zh-CN": "设置：添加要关注的仓库",
+                "en": "Settings: add the repositories you follow"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "5453209a1beb7b4acb2edae6f2f3936383f04bcf0a2753a84a066a8cfdaad97e",
+            "README.md": "ec6d72fa3713962e2248bebf5a8afbae37004cb6a5f7d84247b43d1d7f63a429"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.try-page.html",
+              "sha256": "4f3ddfe639e7e78b0dc54641e328a12148b8748a8b528d35410b26d0722be9ea",
+              "size": 416
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.try.js",
+              "sha256": "3591be4136987d89e0b2b9da611cd0f13123fa674fb2335209fddd95f6c049b4",
+              "size": 221626
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.github-issues@1.2.5/fuyu-github-issues-1.2.5.try.css",
+              "sha256": "0ac1c8a501a653fdd71c1372507cb64511c49b4a3393adef30c835535f6b1ec2",
+              "size": 14515
+            }
+          }
+        },
         {
           "version": "1.2.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -7139,6 +8131,158 @@
       },
       "versions": [
         {
+          "version": "1.0.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "69b7b0c96505e3004fcd381c5dc6c3124c465492",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.fuyu",
+          "sha256": "0023705f5e3b1622c5139306bb4a6cc70e7e32a8dcd7211c9f341246ada5d601",
+          "size": 126910,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "健康提醒",
+              "en": "Health Reminders"
+            },
+            "description": {
+              "zh-CN": "久坐起身、定时喝水和护眼休息三合一提醒，空闲自动重置，全屏或勿扰时自动暂停。",
+              "en": "Stand-up, hydration, and non-blocking eye-care reminders on the island, with idle reset and automatic quiet pause."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "system-context/v1",
+                "locale"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.runner/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "drink",
+                "title": {
+                  "zh-CN": "记录喝水 +1 杯",
+                  "en": "Log +1 cup of water"
+                }
+              },
+              {
+                "id": "stand",
+                "title": {
+                  "zh-CN": "标记已起身",
+                  "en": "Mark stood up"
+                }
+              },
+              {
+                "id": "eyeRestDone",
+                "title": {
+                  "zh-CN": "护眼休息完成",
+                  "en": "Finish eye rest"
+                }
+              },
+              {
+                "id": "togglePause",
+                "title": {
+                  "zh-CN": "暂停 / 继续健康提醒",
+                  "en": "Pause or resume health reminders"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "健康提醒",
+              "健康",
+              "久坐",
+              "久坐提醒",
+              "起身",
+              "喝水",
+              "喝水提醒",
+              "饮水",
+              "护眼",
+              "护眼提醒",
+              "休息",
+              "health",
+              "health reminders",
+              "sedentary",
+              "stand up",
+              "posture",
+              "water",
+              "hydration",
+              "drink",
+              "eye care",
+              "break",
+              "20-20-20"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.icon.svg",
+            "sha256": "fa7762d846b36271c068334d9170ffec1a5cb32dc23a9a402e9c754166abcebb"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.screenshot-1.png",
+              "sha256": "1860a7c74eedee3bca0d63e0a17134b366d8136d839354947d196f5d594692db",
+              "caption": {
+                "zh-CN": "岛上页面：久坐、喝水与护眼不锁屏提醒和一键记录",
+                "en": "Island page: stand-up, hydration, and non-blocking eye-care reminders with quick actions"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.screenshot-2.png",
+              "sha256": "0f4ed6368abc0584b7e83c0870e2f3ad0e8211af266c4a56abe725b6cedaaf93",
+              "caption": {
+                "zh-CN": "收起条：可选显示饮水进度或下一次提醒倒计时",
+                "en": "Collapsed bar: optionally show water progress or the next reminder"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "4397eb0e2109c1f5d720e369822c55bc57b293e1751438f38f56b75e2ca5967c",
+            "README.md": "d7373630b361c83610c98ecbe8b460ca3ffef3028432ec1f01ac3811fe70def0"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.try-page.html",
+              "sha256": "e805d3a3111227bce1ff675a2137e43fe629d4c9aa161c7ecc19ecd2cc5a7b8a",
+              "size": 419
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.try.js",
+              "sha256": "1e9810495f566f52f921b46b86c09eba5a4f55ad38cfb3a153e7022838f33bbf",
+              "size": 228119
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.health-reminders@1.0.4/fuyu-health-reminders-1.0.4.try.css",
+              "sha256": "855029408c5889162e23198de1f2b952b990224a9d55a63dc91fd2f8daab1e92",
+              "size": 12976
+            }
+          }
+        },
+        {
           "version": "1.0.3",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "084b69a3625b5c2db6f6db182e90ae83b60437f5",
@@ -7756,9 +8900,102 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 36
+        "installs": 37
       },
       "versions": [
+        {
+          "version": "1.0.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "1f21ae319ba8d3c706144ec3560ad6d29faf765f",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.image-host@1.0.5/fuyu-image-host-1.0.5.fuyu",
+          "sha256": "8df62f4630a8cfaca3b3cff3c0f356a8a616be1f8ab517f75af298d0c62459c4",
+          "size": 233991,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "截图图床",
+              "en": "Image host"
+            },
+            "description": {
+              "zh-CN": "把截图传到你自己的 S3 兼容存储（R2、S3、OSS、COS 或 MinIO），并复制链接。",
+              "en": "Uploads a screenshot to your own S3-compatible storage (R2, S3, OSS, COS or MinIO) and copies the link."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [
+              "*.r2.cloudflarestorage.com",
+              "*.amazonaws.com",
+              "*.aliyuncs.com",
+              "*.myqcloud.com",
+              "localhost"
+            ],
+            "inject": {
+              "required": [
+                "http",
+                "screenshot.actions",
+                "secrets/v1"
+              ],
+              "optional": [
+                "clipboard/v1",
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "图床",
+              "截图",
+              "上传",
+              "链接",
+              "对象存储",
+              "image host",
+              "screenshot",
+              "upload",
+              "S3",
+              "R2",
+              "OSS",
+              "MinIO"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.image-host@1.0.5/fuyu-image-host-1.0.5.icon.svg",
+            "sha256": "2e79d2104a78a17dbd623f6d980e91bbc4ae993ed737d211db50f5615685e7d6"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.image-host@1.0.5/fuyu-image-host-1.0.5.screenshot-1.png",
+              "sha256": "86dd12d81b56ba0cf477c08fcfb6945f3f3442083c2758bf0903c8ad89b541c2",
+              "caption": {
+                "zh-CN": "设置：服务地址、桶、密钥和链接格式；密钥存在系统凭据里",
+                "en": "Settings: endpoint, bucket, keys and link format; the keys live in the system credential store"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "ae6fea72ca6c06009627d2d2d4bdd0356eec2f77e628a6db6e2237cb67b900b3",
+            "README.md": "f031f1f8288fbed8d2e6d74c4b7f98584c696ca5815d265dc42d19dfa6db9dc8"
+          }
+        },
         {
           "version": "1.0.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -8234,9 +9471,125 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 185
+        "installs": 187
       },
       "versions": [
+        {
+          "version": "1.2.6",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "10e04988b5a7ae070823a99c807753e468875ccc",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.fuyu",
+          "sha256": "b480da9eb01919b3201dd2baf6647789eea5c9b2ee10ff467c61675b692fc4bd",
+          "size": 74933,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "应用启动台",
+              "en": "App launcher"
+            },
+            "description": {
+              "zh-CN": "在岛上输入几个字母就能打开电脑上的应用，常用的排在前面。",
+              "en": "Type a few letters on the island to open any app on your computer; the ones you use most come first."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开应用启动台",
+                  "en": "Open App launcher"
+                }
+              },
+              {
+                "id": "rescan",
+                "title": {
+                  "zh-CN": "重新扫描应用",
+                  "en": "Rescan apps"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "启动台",
+              "启动器",
+              "应用",
+              "打开应用",
+              "搜索应用",
+              "快速启动",
+              "launcher",
+              "launchpad",
+              "app",
+              "apps",
+              "open app"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.icon.svg",
+            "sha256": "d9559e5a6024379559db9624e4f00a65c064bf562b83da5d1d6706e5f9731756"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.screenshot-1.png",
+              "sha256": "45c58f3d1603a8c23a94fc2c2b16b2557d2720dc86f97a7c0499469ecf040bd2",
+              "caption": {
+                "zh-CN": "最近用过的应用排在最前，回车就能打开",
+                "en": "Recently used apps come first; press Enter to open"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "b32137e03344fb261d7c0213cdc7bed4ce6fc96da0dfb41153573fedcbfdaf2d",
+            "README.md": "0e22d48dbf794b656a953417774c138768fca2809d69914b2c4bae7efef13055"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.try-page.html",
+              "sha256": "bb48b8fda4c35ad2d465e4dd521a45a0813adfb2e59fbfecad5fed95ad80c8fd",
+              "size": 411
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.try.js",
+              "sha256": "d4db7227721041c6db6b311990ac441c341e93d35129ef80009903523fd665f3",
+              "size": 218926
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.launcher@1.2.6/fuyu-launcher-1.2.6.try.css",
+              "sha256": "431f1d2d175da8128f085bdb70a227ae4596ad9d544a5052e1a7b77a51131f13",
+              "size": 11621
+            }
+          }
+        },
         {
           "version": "1.2.5",
           "repository": "https://github.com/TixXin/fuyu",
@@ -8973,6 +10326,118 @@
         "installs": 84
       },
       "versions": [
+        {
+          "version": "0.39.3",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "7342b50955fb5a270a8b232dada03f976b3b2f67",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.3/fuyu-mobile-bridge-0.39.3.fuyu",
+          "sha256": "b83507f6f3a895c53ffbeaf119c503f1f8e6b94897471b3da2b7caf81ba43648",
+          "size": 439085,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "手机远控",
+              "en": "Phone remote"
+            },
+            "description": {
+              "zh-CN": "扫码配对手机，在手机上看和回复 AI 会话、处理审批、同步待办，端到端加密。",
+              "en": "Pair a phone to answer AI sessions, approvals and todos, end-to-end encrypted."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "dgram",
+              "events",
+              "fs",
+              "http",
+              "os",
+              "path",
+              "url"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "secrets/v1"
+              ],
+              "optional": [
+                "agents/v1",
+                "computer-control/v1",
+                "agents.transcript/v1",
+                "agents.control/v1",
+                "approvals/v1",
+                "todos/v1",
+                "system-context/v1",
+                "system-control/v1",
+                "appearance/v1",
+                "clipboard/v1",
+                "media/v1",
+                "timers/v1",
+                "file-shelf/v1",
+                "actions/v1",
+                "mobile-grants/v1",
+                "commands/v1",
+                "messages/v1",
+                "activities",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.mobile/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "developer"
+            ],
+            "keywords": [
+              "手机远控",
+              "手机",
+              "远程",
+              "扫码配对",
+              "审批",
+              "端到端加密",
+              "Tailscale",
+              "中继",
+              "phone remote",
+              "mobile",
+              "remote control",
+              "pairing",
+              "approvals",
+              "end-to-end encryption",
+              "relay"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.3/fuyu-mobile-bridge-0.39.3.icon.svg",
+            "sha256": "68b96849b0390d7cc77c211cfb6d84d5c2b0cd6b97dfa878b9c49b1bf898de31"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.mobile-bridge@0.39.3/fuyu-mobile-bridge-0.39.3.screenshot-1.png",
+              "sha256": "fffa638fa0633cfe7ce1694026434256823b2563577a1ad5ce648806b2399720",
+              "caption": {
+                "zh-CN": "设置页：配对二维码、已配对设备、连接方式和权限",
+                "en": "Settings: pairing code, paired devices, connection and permissions"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "e8f3cdec64b93d470547e6368a67805f65ab258365f8584b866985e9a82fc301",
+            "README.md": "88be4592adc4c88537be1329a937b9fa5bda6af253e2ce92ea44b803afb61fe8"
+          }
+        },
         {
           "version": "0.39.2",
           "repository": "https://github.com/TixXin/fuyu",
@@ -10841,6 +12306,95 @@
       },
       "versions": [
         {
+          "version": "1.3.3",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "682d7bcdaee3e8dee9aa73ad67ddb8cebf9cd229",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.now-playing@1.3.3/fuyu-now-playing-1.3.3.fuyu",
+          "sha256": "162a111c3b1fbb7a006c121bfca17dc6869ed6a51ee14ea2f784fc643bc29a42",
+          "size": 45708,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "换歌提示",
+              "en": "Track change notice"
+            },
+            "description": {
+              "zh-CN": "换歌时在岛上弹一下歌名和歌手，不用切过去看。",
+              "en": "Shows the song title and artist on the island when the track changes."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "commands",
+                "media/v1",
+                "messages/v1"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "show",
+                "title": {
+                  "zh-CN": "立即提示当前歌曲",
+                  "en": "Show the current song"
+                }
+              }
+            ],
+            "categories": [
+              "media"
+            ],
+            "keywords": [
+              "换歌",
+              "切歌",
+              "歌名",
+              "歌曲",
+              "音乐",
+              "正在播放",
+              "now playing",
+              "music",
+              "song",
+              "track",
+              "media"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.now-playing@1.3.3/fuyu-now-playing-1.3.3.icon.svg",
+            "sha256": "d19e2c82fddb9bdff03abdb8251e0c897ad5b7fe3a07ed89895302ee9f0ec3c7"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.now-playing@1.3.3/fuyu-now-playing-1.3.3.screenshot-1.png",
+              "sha256": "519ed116a98e99602d7e29ca37a9854e2303e5a4557c418dfa7ea8990412b683",
+              "caption": {
+                "zh-CN": "换歌时岛上弹出的提示：封面、歌名、歌手和播放软件，带上一首、暂停、下一首",
+                "en": "The notice on the island when the track changes: cover, title, artist and player, with previous, pause and next"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "6eaeb67907ca37a735c0c421b39435afaadfc6844b738a13e26dd166d1a8b738",
+            "README.md": "6b770ad0b5a3ab2e76deac3a505389c5d9693176aa8a29b8d3334392bdde7415"
+          }
+        },
+        {
           "version": "1.3.2",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "084b69a3625b5c2db6f6db182e90ae83b60437f5",
@@ -11315,6 +12869,126 @@
         "installs": 28
       },
       "versions": [
+        {
+          "version": "0.2.2",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "7ba5767c02fa17f801bf39aad06c30c30fe1e06f",
+          "engines": {
+            "fuyu": ">=0.3.16-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.fuyu",
+          "sha256": "6929e7ab9d7de61964919193a5abb06451a88cc8f3b232dd6d3ce1897004a140",
+          "size": 160812,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "下班倒计时",
+              "en": "Off-Work Countdown"
+            },
+            "description": {
+              "zh-CN": "实时倒数午休、下班、周末节假日与发薪日，支持大小周、调休和今日已赚。",
+              "en": "Counts down to lunch, clock-out, payday and holidays with big/small week schedules and optional daily earnings."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "cdn.jsdelivr.net",
+              "fastly.jsdelivr.net",
+              "raw.githubusercontent.com"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "http",
+                "settings"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.overlay/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "下班倒计时",
+              "下班",
+              "倒计时",
+              "午休",
+              "发薪日",
+              "工资",
+              "大小周",
+              "节假日",
+              "调休",
+              "摸鱼",
+              "今日已赚",
+              "off work",
+              "countdown",
+              "workday",
+              "lunch break",
+              "payday",
+              "holiday",
+              "earnings"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.icon.svg",
+            "sha256": "383f5d5f66e607f0ab7472672024c187889c6fa14e87f95fe9665648de09f2c8"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.screenshot-1.png",
+              "sha256": "d8523c3a82f1db14ba083fc95a1945df4f9fdeb0a84d326c35a6c9c5e09df5f1",
+              "caption": {
+                "zh-CN": "岛上页面：实时下班倒计时、工作进度、发薪日与今日已赚",
+                "en": "Island page: live clock-out countdown, work progress, payday and daily earnings"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.screenshot-2.png",
+              "sha256": "1423d025923efd84f111ba03cc3eee390922128ef9ad22bfa980f70bd6996947",
+              "caption": {
+                "zh-CN": "收起条：一眼看到距离午休或下班还有多久",
+                "en": "Collapsed bar: time left until lunch or clock-out at a glance"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "b5cd363720a7dadfe9b5d0fc2fd5eb9d5463d1eb016f2c111832a37ae234afd4",
+            "README.md": "52586389ecb101b0d24db3d2d1ab552887005c3b0fffee1fad88e28a25bd8d7c"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.try-page.html",
+              "sha256": "fe4e18ca578fc2e5447f80b82184b67b99fab20ef47c9cc37fa5948e6741e6a6",
+              "size": 421
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.try.js",
+              "sha256": "fcc3f1848b8c582e58b1d99a9652d78c9db8d3aaf1c3c343f9bb02019f7f2056",
+              "size": 225712
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.off-work-countdown@0.2.2/fuyu-off-work-countdown-0.2.2.try.css",
+              "sha256": "68646a0133e84138bd838ac19be7f560b7ceb3139c0d35faa0e67e824748d23f",
+              "size": 13328
+            }
+          }
+        },
         {
           "version": "0.2.1",
           "repository": "https://github.com/TixXin/fuyu",
@@ -11803,7 +13477,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 194
+        "installs": 195
       },
       "versions": [
         {
@@ -13291,6 +14965,136 @@
       },
       "versions": [
         {
+          "version": "1.6.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "0a48d2568e10c46983a888301dd9ef1648d88ec0",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.fuyu",
+          "sha256": "1d8c61b0d225ea0b4eb68f9f3fc24d93c2aa3758ebbafc84f30d9881f2b092d7",
+          "size": 198847,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "自选股",
+              "en": "Stocks"
+            },
+            "description": {
+              "zh-CN": "在岛上看自选股：A 股、港股、美股在收起条上轮流显示，点开看完整列表。",
+              "en": "Your watchlist on the island: A-share, Hong Kong and US quotes take turns on the bar, the page lists them all."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "push2.eastmoney.com",
+              "searchapi.eastmoney.com",
+              "qt.gtimg.cn",
+              "web.ifzq.gtimg.cn"
+            ],
+            "inject": {
+              "required": [
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.stock/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新行情",
+                  "en": "Refresh quotes now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "股票",
+              "自选股",
+              "行情",
+              "股价",
+              "A股",
+              "港股",
+              "美股",
+              "指数",
+              "基金",
+              "ETF",
+              "stock",
+              "stocks",
+              "watchlist",
+              "quote",
+              "market",
+              "index"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.icon.svg",
+            "sha256": "9abd68cd698126be2fadc7d2fa5223ab4ee4da6746f5c5852983b90d77786147"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.screenshot-1.png",
+              "sha256": "e5ad9bbfb4f03da260720e10caab3b81ba66877213baf76f25c0664bdf908a4c",
+              "caption": {
+                "zh-CN": "岛上页面：自选股的现价和涨跌",
+                "en": "Island page: price and change for each stock on the watchlist"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.screenshot-2.png",
+              "sha256": "196483dce76befa4b610c8fff4b6d10c0bd427cb0a8bb08049d4720cda113800",
+              "caption": {
+                "zh-CN": "收起条：自选股轮流显示涨跌幅",
+                "en": "Collapsed bar: the watchlist takes turns showing its change"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "038cf8357a168976c238846f289173fe411ba412c206420e9675f3a8197edbe0",
+            "README.md": "711d4c49f077964d0224271485a9362d6e69f7eebcec6861893ba72dd1d60a9a"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.try-page.html",
+              "sha256": "e2a6b48cec3b7515de8544760be48794de03b6ff5a44b39609701925e6daeda0",
+              "size": 408
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.try.js",
+              "sha256": "c51755666b9daffac4ecec79b5632a7fe41af67d268c8888d03b3b90452786c4",
+              "size": 252156
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.6.4/fuyu-stock-1.6.4.try.css",
+              "sha256": "ac151e65166cd207f096ce422b9aaa3606b598030198c29ac8e6d1ba1e10ea5f",
+              "size": 43398
+            }
+          }
+        },
+        {
           "version": "1.6.3",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "084b69a3625b5c2db6f6db182e90ae83b60437f5",
@@ -14296,9 +16100,130 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 441
+        "installs": 446
       },
       "versions": [
+        {
+          "version": "1.4.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "76d057ded5c2c7b92ff0f898ba537fb9860133ea",
+          "engines": {
+            "fuyu": ">=0.3.10"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.fuyu",
+          "sha256": "7bbf9f1080c324343b63316bf201fc6cd5fc6fcac638244a1674efe35d20d863",
+          "size": 217005,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "系统监控",
+              "en": "System monitor"
+            },
+            "description": {
+              "zh-CN": "在岛上看 CPU、GPU、内存、网速、电池和最占资源的程序，读数偏高时收起条会变色提醒。",
+              "en": "CPU, GPU, memory, network, battery and the busiest programs on the island; the bar changes color when readings run high."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "system-control/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.system-monitor/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "information"
+            ],
+            "keywords": [
+              "系统监控",
+              "性能",
+              "任务管理器",
+              "活动监视器",
+              "CPU",
+              "GPU",
+              "内存",
+              "网速",
+              "电池",
+              "磁盘",
+              "硬盘",
+              "温度",
+              "system monitor",
+              "performance",
+              "memory",
+              "RAM",
+              "network speed",
+              "battery",
+              "disk",
+              "storage",
+              "task manager"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.icon.svg",
+            "sha256": "e8a219d5721a4fb6b7889986b10ec4c640d06f64e17615b1ba90d42cd6f7f07f"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.screenshot-1.png",
+              "sha256": "19f9254ba52f6dd6fcbce25f492df3b027a5a9001abf3b1301e765a56e86883f",
+              "caption": {
+                "zh-CN": "岛上页面：CPU、GPU、内存、网速和最占资源的程序",
+                "en": "Island page: CPU, GPU, memory, network and the busiest programs"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.screenshot-2.png",
+              "sha256": "020f3a7bcb0312819f5396a2579d219940bbbdf346c5cb9370dab91d91c1bff4",
+              "caption": {
+                "zh-CN": "收起条：CPU、内存、网速、系统盘剩余与电池电量",
+                "en": "Collapsed bar: CPU, memory, network speed, system disk free space and battery"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "cef81fc195247258899cadb69e9da4ade7ab501191ed25c65d13430f5fc5e54f",
+            "README.md": "afc1607a806a82ec482422f6959b2de97baacdc782ac036ce651e0db4d92ff53"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.try-page.html",
+              "sha256": "197e47c8a96a5ed0491eaa6adf248167f2097ea9ebe338f6059ca66119ad3540",
+              "size": 417
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.try.js",
+              "sha256": "c590954363a87dca6f5ad8db43ca830ab683ae9c44bbda72bbfe4640cdf3d89e",
+              "size": 253825
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.1/fuyu-system-monitor-1.4.1.try.css",
+              "sha256": "586e034d4faf3bf62d9b757ef391fdd0e383c3cc7b24e80a07f830f9cdaf8499",
+              "size": 18596
+            }
+          }
+        },
         {
           "version": "1.4.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -15745,9 +17670,116 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 134
+        "installs": 135
       },
       "versions": [
+        {
+          "version": "1.1.4",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "b84a480934e706a9f1ebaa0f158c1d2129f21c22",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-digest@1.1.4/fuyu-todo-digest-1.1.4.fuyu",
+          "sha256": "90e390a348998dff0c9ebb9a790dc57a5d63ff9fee9c2de6745259cab33252b1",
+          "size": 283625,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "待办摘要",
+              "en": "To-do digest"
+            },
+            "description": {
+              "zh-CN": "一键或定时把还没做完的待办写进今天的笔记，收工前顺手做个记录。",
+              "en": "Writes your unfinished to-dos into today's note in one click or at a set time, a quick wrap-up before you stop for the day."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "todos/v1"
+              ],
+              "optional": [
+                "messages/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "write-digest",
+                "title": {
+                  "zh-CN": "写入待办摘要",
+                  "en": "Write to-do digest"
+                }
+              }
+            ],
+            "categories": [
+              "todos",
+              "productivity"
+            ],
+            "keywords": [
+              "待办",
+              "摘要",
+              "日报",
+              "总结",
+              "笔记",
+              "收工",
+              "todo",
+              "to-do",
+              "digest",
+              "summary",
+              "daily note",
+              "journal"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-digest@1.1.4/fuyu-todo-digest-1.1.4.icon.svg",
+            "sha256": "e665054799fe7fa90b9dce7a9a4815c71ef898b58549f91b0ebdf7ddb07ad37b"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-digest@1.1.4/fuyu-todo-digest-1.1.4.screenshot-1.png",
+              "sha256": "197bd3355a5fdd353c677d85f55c59580ca0d8b99b351062acb6059dd5ef2c9b",
+              "caption": {
+                "zh-CN": "预览将要写进今日笔记的内容，点一下就写入",
+                "en": "Preview what goes into today's note, then write it with one click"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-digest@1.1.4/fuyu-todo-digest-1.1.4.screenshot-2.png",
+              "sha256": "2ebe064b3aa97478ea50fab6b78dca4ab2dfffdf68117207c92da54b5b52c9c7",
+              "caption": {
+                "zh-CN": "设置：写入范围、条目格式、定时写入和提示",
+                "en": "Settings: what to write, item style, daily schedule and notification"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-digest@1.1.4/fuyu-todo-digest-1.1.4.screenshot-3.png",
+              "sha256": "697669225772717190cf197c594ed2db5e8658ad4f01aba65d0fa1e7832533fe",
+              "caption": {
+                "zh-CN": "写完后岛上的提示",
+                "en": "The notice on the island after writing"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "a492ff0587b45b524e2819fcfe407ec035ca3de231ac53ca4b4ad147f1494b3f",
+            "README.md": "d39a593485934a420f3afdbb8b0b9bd4057a9d12be3f111f4640e8b583d5bbe7"
+          }
+        },
         {
           "version": "1.1.3",
           "repository": "https://github.com/TixXin/fuyu",
@@ -16245,9 +18277,115 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 157
+        "installs": 158
       },
       "versions": [
+        {
+          "version": "1.1.6",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "16d79edd74ce059431957bd7fe476e68ad537b2a",
+          "engines": {
+            "fuyu": ">=0.3.11"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.fuyu",
+          "sha256": "d7d9f60c05376b825154dd8b9c0c9696a3ba328efb97d8ca4d06db5b3b1cde97",
+          "size": 84357,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "待办进度环",
+              "en": "To-do progress ring"
+            },
+            "description": {
+              "zh-CN": "用一个圆环显示今天的待办完成了多少，接下来要做的也列在旁边。",
+              "en": "A ring shows how much of today's to-do list is done, with what's next listed beside it."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "todos/v1"
+              ],
+              "optional": []
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "todos",
+              "productivity"
+            ],
+            "keywords": [
+              "待办",
+              "进度",
+              "圆环",
+              "完成度",
+              "今日任务",
+              "todo",
+              "to-do",
+              "progress",
+              "ring",
+              "tasks"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.icon.svg",
+            "sha256": "88bda2b51d23d4660297a0049e17e2acf093a4a305320070bf609367938542c5"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.screenshot-1.png",
+              "sha256": "33afe8432729142288dd6329d67322814b78dda5cfa896d6392ca6c7e3d89581",
+              "caption": {
+                "zh-CN": "岛上页面：完成进度和接下来的待办",
+                "en": "Island page: progress and what's next"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.screenshot-2.png",
+              "sha256": "5de61eb32000a6f8afb2b6458908d18e8887a74c1a7dfe8b8bcc28bf4bdda638",
+              "caption": {
+                "zh-CN": "收起条：小圆环和完成数",
+                "en": "Collapsed bar: a small ring and the count"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "c9f62ffeb25e7ac38125d135793e4dd93a5e004cee5175c43935714e74c10eca",
+            "README.md": "97d9d380083bfa50b030d2f9c4517430a96f1549d48767a053ac7f398b1c5d15"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.try-page.html",
+              "sha256": "3b21c2d80bec2e3bf433646e210bac53c70e5f0fc36bbb6f87145f62965dc96c",
+              "size": 412
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.try.js",
+              "sha256": "22b201890ada3bdad86604832dc6581485556f382e4f45179ee566ade1527645",
+              "size": 216361
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.todo-ring@1.1.6/fuyu-todo-ring-1.1.6.try.css",
+              "sha256": "f2fd67d98cc19e0e9b208cd5de90b01404db3bcb9479ec3fe44b853a23c5a724",
+              "size": 12127
+            }
+          }
+        },
         {
           "version": "1.1.5",
           "repository": "https://github.com/TixXin/fuyu",
@@ -16878,9 +19016,147 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 383
+        "installs": 385
       },
       "versions": [
+        {
+          "version": "1.10.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "0d32b779fd51c22d9ed99c6d004167b6b1ac79bc",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.fuyu",
+          "sha256": "648ce3414631a92ba8aca7b48789da55d349622d74f7151de22b7363e32f50ca",
+          "size": 148387,
+          "publishedAt": "2026-12-22T13:56:55Z",
+          "reviewedAt": "2026-12-22T13:53:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "天气",
+              "en": "Weather"
+            },
+            "description": {
+              "zh-CN": "在岛上看现在的天气和未来几天的预报，快下雨时提醒你带伞。",
+              "en": "Current weather and the next few days' forecast on the island, with a heads-up before it rains."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.open-meteo.com",
+              "geocoding-api.open-meteo.com",
+              "air-quality-api.open-meteo.com",
+              "photon.komoot.io",
+              "www.nmc.cn",
+              "api.met.no",
+              "wttr.in",
+              "ipwho.is",
+              "get.geojs.io"
+            ],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "fuyu.mobile/v1",
+                "macos-widgets/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.weather/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新天气",
+                  "en": "Refresh weather now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "天气",
+              "天气预报",
+              "气温",
+              "温度",
+              "下雨",
+              "降水",
+              "空气质量",
+              "AQI",
+              "紫外线",
+              "极端天气",
+              "weather",
+              "forecast",
+              "temperature",
+              "rain",
+              "air quality",
+              "uv"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.icon.svg",
+            "sha256": "5cf7854cd8bba8737d6b5610d2dd12b18016d1cff01b79353bc8d4fc912ea391"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.screenshot-1.png",
+              "sha256": "4964b952a547c9740e2a1a44cd4344144da2d3f3b3a24eb246a01d43e9cb8990",
+              "caption": {
+                "zh-CN": "岛上页面：现在、逐小时和 7 天",
+                "en": "Island page: now, hourly and 7 days"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.screenshot-2.png",
+              "sha256": "46f383660837cc97ff90ae3d100d978a5ec2ad6f7fb5757afb4c0e7cf2411b20",
+              "caption": {
+                "zh-CN": "收起条：天气图标和现在的温度",
+                "en": "Collapsed bar: a weather icon and the current temperature"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "94a57e29cd5c1952277460112e93921da762abc9a5b121cf81455caead0b8f3f",
+            "README.md": "89298baa473563ff55b80e0980ff1ac90097d1023c571cc23cfd9757eb7fc697"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.try-page.html",
+              "sha256": "5ce6fa7d8a4026934ce27c525a1ed4b1ad62646eff509ac783d0a61cafe19916",
+              "size": 410
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.try.js",
+              "sha256": "011f9632b5c56f133023bdf2cc030561ddc1c34ca43fc4efd1f7a21c6a0980e7",
+              "size": 258984
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.1/fuyu-weather-1.10.1.try.css",
+              "sha256": "90927c954477e45f0a31b869c781e31ebf34db6a82c6e45bbb08672952bd718c",
+              "size": 37557
+            }
+          }
+        },
         {
           "version": "1.10.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -18221,7 +20497,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 97
+        "installs": 98
       },
       "versions": [
         {
@@ -19304,7 +21580,7 @@
         }
       },
       "stats": {
-        "installs": 52
+        "installs": 53
       },
       "versions": [
         {
