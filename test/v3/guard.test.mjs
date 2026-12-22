@@ -139,8 +139,13 @@ test("the review time of a new version is when it reached main", () => {
 
 test("curation, bundles and the revocation serial are what the files on main give", () => {
   const { doc, submissions, listings } = fixture();
+  const TIMER = "@fuyu/timer";
+  const timer = listing(TIMER, "1.0.0", B, "https://github.com/TixXin/fuyu");
+  submissions.push({ name: TIMER, versions: [{ version: "1.0.0", repository: timer.repository, commit: B }] });
+  listings.set(`${TIMER}@1.0.0`, timer);
+  doc.plugins.push({ name: TIMER, publisher: { github: "TixXin", official: true }, authorKeys: [], versions: [entry(timer)] });
   const curation = { tier: "recommended", reviewedBy: "TixXin", reviewedAt: at };
-  const bundle = { id: "flow", displayName: { "zh-CN": "专注", en: "Focus" }, description: { "zh-CN": "专注", en: "Focus" }, plugins: [OFFICIAL] };
+  const bundle = { id: "flow", displayName: { "zh-CN": "专注", en: "Focus" }, description: { "zh-CN": "专注", en: "Focus" }, plugins: [OFFICIAL, TIMER] };
 
   const curated = structuredClone(doc);
   curated.plugins[1].curation = curation;
