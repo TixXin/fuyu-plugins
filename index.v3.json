@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1797948320,
-  "generatedAt": "2026-12-22T14:05:20Z",
-  "expires": "2026-12-29T14:05:20Z",
+  "serial": 1797970847,
+  "generatedAt": "2026-12-22T20:20:47Z",
+  "expires": "2026-12-29T20:20:47Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1016,7 +1016,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 8
+        "installs": 11
       },
       "versions": [
         {
@@ -1417,7 +1417,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 99
+        "installs": 101
       },
       "versions": [
         {
@@ -2485,7 +2485,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 19
+        "installs": 22
       },
       "versions": [
         {
@@ -3080,9 +3080,114 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 162
+        "installs": 180
       },
       "versions": [
+        {
+          "version": "1.0.1",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "6ecc2f1eec2670b911174e4d10b649855e2b2c46",
+          "engines": {
+            "fuyu": ">=0.3.19"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.1/fuyu-base-desktop-widgets-1.0.1.fuyu",
+          "sha256": "6cab3ab143815c150cb7ebccd47145594e51ade8f8ad7dcc907102a1468b3320",
+          "size": 230595,
+          "publishedAt": "2026-12-22T20:20:47Z",
+          "reviewedAt": "2026-12-22T20:18:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "桌面组件",
+              "en": "Desktop widgets"
+            },
+            "description": {
+              "zh-CN": "把浮屿与插件小组件固定在桌面壁纸上方，支持多屏布局、材质外观与布局预设。",
+              "en": "Pin Fuyu and plugin widget cards onto your desktop wallpaper with multi-display layouts and presets."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [
+                "desktop.canvas/v1",
+                "settings.kv/v1"
+              ],
+              "optional": [
+                "clients",
+                "commands",
+                "locale",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.desktop-widgets/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "toggle-enabled",
+                "title": {
+                  "zh-CN": "切换桌面组件显示",
+                  "en": "Toggle desktop widgets"
+                }
+              },
+              {
+                "id": "toggle-locked",
+                "title": {
+                  "zh-CN": "锁定或解锁桌面组件位置",
+                  "en": "Lock or unlock desktop widget positions"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "桌面组件",
+              "桌面小组件",
+              "桌面卡片",
+              "画布",
+              "壁纸组件",
+              "布局预设",
+              "多屏组件",
+              "desktop widgets",
+              "desktop cards",
+              "desktop canvas",
+              "layout presets",
+              "wallpaper widgets"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.1/fuyu-base-desktop-widgets-1.0.1.icon.svg",
+            "sha256": "a15a60b40e6f3f3dccddfb2547a0bfcda50d930a041859641b38a728a6b5918c"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.base-desktop-widgets@1.0.1/fuyu-base-desktop-widgets-1.0.1.screenshot-1.png",
+              "sha256": "9efb69b7251bf706ef40d19c41839024cb60cc988bdbab8d26461815a4af82c4",
+              "caption": {
+                "zh-CN": "桌面组件设置：目标屏幕、不透明度、位置锁定与布局预设",
+                "en": "Desktop widgets settings: target display, opacity, position lock and layout presets"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "58f954290b7822b6fda5995e2c3f6cb3a993bc2aaa94d8270a07f62190283cff",
+            "README.md": "31d94bd6d0336e3d9f261bde19c3bee832240aedb53d918419906a5466bbb84b"
+          }
+        },
         {
           "version": "1.0.0",
           "repository": "https://github.com/TixXin/fuyu",
@@ -3198,7 +3303,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 10
+        "installs": 13
       },
       "versions": [
         {
@@ -3676,9 +3781,121 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 170
+        "installs": 174
       },
       "versions": [
+        {
+          "version": "1.3.7",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "01597c0f74217f3162cad6de10ad9a21b0dde514",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.fuyu",
+          "sha256": "fbe1a2a93504c4fc37c8b79af7221166292500251a5bbd171796297ca15cd3a5",
+          "size": 193929,
+          "publishedAt": "2026-12-22T20:20:47Z",
+          "reviewedAt": "2026-12-22T20:18:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "全能计算器",
+              "en": "Calculator"
+            },
+            "description": {
+              "zh-CN": "岛上的全能计算器：算式、汇率、长度面积体积重量等单位换算、日期、进制、大写数字、个税、房贷、亲戚称呼和 BMI。",
+              "en": "Expressions, exchange rates, units, dates, number bases, income tax, mortgages, kinship terms and BMI."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "open.er-api.com",
+              "cdn.jsdelivr.net"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开计算器",
+                  "en": "Open Calculator"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "计算器",
+              "汇率",
+              "单位换算",
+              "个税",
+              "房贷",
+              "亲戚称呼",
+              "大写数字",
+              "进制转换",
+              "calculator",
+              "currency",
+              "unit converter",
+              "mortgage",
+              "BMI"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.icon.svg",
+            "sha256": "d69f4e55667d27f465db61cb06d4eb9ed7828a90df04f64a623aef2f4b300992"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.screenshot-1.png",
+              "sha256": "6f806e08ba0f9515fbe49cf2dc49a4e84d4e131e27cd21ea0d8bb155650f3dd5",
+              "caption": {
+                "zh-CN": "岛上页面：左边选分类，右边算",
+                "en": "Island page: pick a category on the left, work it out on the right"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "383065c90217dbfc438e65eaddfbd563eb5eadc8388de049e1fc2523c5dc2988",
+            "README.md": "9ba7f626afb4f8d119bfc16bce98e97fcaa4951c866f20eae5adb1cfb53e6736"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.try-page.html",
+              "sha256": "b0ef3fd01125366fa0e527deea3879fbef0b38515f3f1fe801ab09753510862a",
+              "size": 413
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.try.js",
+              "sha256": "3580fff92e5e788197fbe435375f2a9fd34ff7e55680d27731b429b455596d55",
+              "size": 278612
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.3.7/fuyu-calculator-1.3.7.try.css",
+              "sha256": "fc70571bd088f5495555e6351fb1d75360bfe28082e20f2f4c83a85fafe31bf2",
+              "size": 18515
+            }
+          }
+        },
         {
           "version": "1.3.6",
           "repository": "https://github.com/TixXin/fuyu",
@@ -4529,7 +4746,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 131
+        "installs": 135
       },
       "versions": [
         {
@@ -5591,7 +5808,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 88
+        "installs": 97
       },
       "versions": [
         {
@@ -6040,7 +6257,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 53
+        "installs": 55
       },
       "versions": [
         {
@@ -6805,9 +7022,119 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 123
+        "installs": 127
       },
       "versions": [
+        {
+          "version": "1.3.6",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "01597c0f74217f3162cad6de10ad9a21b0dde514",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.fuyu",
+          "sha256": "8043718936ee1c23c29e5804ae9d9c98d72c18acb25bb592b019ff6043eefa47",
+          "size": 126927,
+          "publishedAt": "2026-12-22T20:20:47Z",
+          "reviewedAt": "2026-12-22T20:18:48Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "文件搜索",
+              "en": "File search"
+            },
+            "description": {
+              "zh-CN": "按快捷键按文件名搜索电脑上的文件：Windows 用 Everything，macOS 用 Spotlight。",
+              "en": "Press a shortcut and search every file on your computer by name: Everything on Windows, Spotlight on macOS."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [
+              "www.voidtools.com"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "settings",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开文件搜索",
+                  "en": "Open File search"
+                },
+                "keybinding": "Ctrl+Alt+F"
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "文件搜索",
+              "搜索文件",
+              "找文件",
+              "Everything",
+              "Spotlight",
+              "file search",
+              "find file",
+              "search files"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.icon.svg",
+            "sha256": "6dc0bd7414833769cfa26c070c0231c278be8bc688b467cb5449d5a8abc7bc2d"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.screenshot-1.png",
+              "sha256": "261bfe73935a31d3278e03f26f2ef739ffc7e4c5094c5b121b7f7940df795228",
+              "caption": {
+                "zh-CN": "输入即出结果，回车打开，旁边的按钮打开所在文件夹",
+                "en": "Results as you type; Enter opens a file, the button beside it opens its folder"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "70da8516872268d857c6cb7f23f0eea587245f282243aee79ba382e9b700a3b7",
+            "README.md": "d67e2419122d4baecf0fcf9c0e77021cf4e8c348f83083393c4561cc063b1b1b"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.try-page.html",
+              "sha256": "7f7102e6db78d43121a01b1e8d4851971b47566538965034034308bdb454b852",
+              "size": 414
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.try.js",
+              "sha256": "05db4da1febb64d767166a6b69558ef9a8709f929937cf89cd54617df30eaa94",
+              "size": 232438
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.file-search@1.3.6/fuyu-file-search-1.3.6.try.css",
+              "sha256": "2f532e146ca6882d30e19d6f7287f321d6b2763397c6bdd71a94f7bb888be9a2",
+              "size": 18989
+            }
+          }
+        },
         {
           "version": "1.3.5",
           "repository": "https://github.com/TixXin/fuyu",
@@ -7443,7 +7770,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 54
+        "installs": 55
       },
       "versions": [
         {
@@ -8224,7 +8551,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 57
+        "installs": 60
       },
       "versions": [
         {
@@ -8997,7 +9324,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 37
+        "installs": 39
       },
       "versions": [
         {
@@ -9568,7 +9895,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 187
+        "installs": 190
       },
       "versions": [
         {
@@ -10420,7 +10747,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 84
+        "installs": 86
       },
       "versions": [
         {
@@ -12399,7 +12726,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 158
+        "installs": 163
       },
       "versions": [
         {
@@ -12963,7 +13290,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 28
+        "installs": 31
       },
       "versions": [
         {
@@ -13574,7 +13901,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 195
+        "installs": 196
       },
       "versions": [
         {
@@ -15058,7 +15385,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 119
+        "installs": 120
       },
       "versions": [
         {
@@ -16197,7 +16524,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 446
+        "installs": 448
       },
       "versions": [
         {
@@ -17188,7 +17515,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 9
+        "installs": 10
       },
       "versions": [
         {
@@ -17767,7 +18094,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 135
+        "installs": 137
       },
       "versions": [
         {
@@ -18374,7 +18701,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 158
+        "installs": 162
       },
       "versions": [
         {
@@ -19113,7 +19440,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 385
+        "installs": 389
       },
       "versions": [
         {
@@ -20594,7 +20921,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 98
+        "installs": 100
       },
       "versions": [
         {
