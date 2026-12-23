@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1798016518,
-  "generatedAt": "2026-12-23T09:01:58Z",
-  "expires": "2026-12-30T09:01:58Z",
+  "serial": 1798020634,
+  "generatedAt": "2026-12-23T10:10:34Z",
+  "expires": "2026-12-30T10:10:34Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -3083,7 +3083,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 238
+        "installs": 244
       },
       "versions": [
         {
@@ -4749,7 +4749,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 143
+        "installs": 144
       },
       "versions": [
         {
@@ -5811,7 +5811,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 105
+        "installs": 106
       },
       "versions": [
         {
@@ -15500,7 +15500,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 127
+        "installs": 128
       },
       "versions": [
         {
@@ -16639,9 +16639,130 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 465
+        "installs": 466
       },
       "versions": [
+        {
+          "version": "1.4.3",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "144c9f52bf8533b9162dd8b514f8e8630632547d",
+          "engines": {
+            "fuyu": ">=0.3.10"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.fuyu",
+          "sha256": "0557890bdf3b90f7a6b16abdc9a0c4a0214d927b3930ac68f8ee37b35634b52c",
+          "size": 219582,
+          "publishedAt": "2026-12-23T10:10:34Z",
+          "reviewedAt": "2026-12-23T10:08:58Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "系统监控",
+              "en": "System monitor"
+            },
+            "description": {
+              "zh-CN": "在岛上看 CPU、GPU、内存、网速、电池和最占资源的程序，读数偏高时收起条会变色提醒。",
+              "en": "CPU, GPU, memory, network, battery and the busiest programs on the island; the bar changes color when readings run high."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "child_process",
+              "fs",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "system-control/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.system-monitor/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "utilities",
+              "information"
+            ],
+            "keywords": [
+              "系统监控",
+              "性能",
+              "任务管理器",
+              "活动监视器",
+              "CPU",
+              "GPU",
+              "内存",
+              "网速",
+              "电池",
+              "磁盘",
+              "硬盘",
+              "温度",
+              "system monitor",
+              "performance",
+              "memory",
+              "RAM",
+              "network speed",
+              "battery",
+              "disk",
+              "storage",
+              "task manager"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.icon.svg",
+            "sha256": "e8a219d5721a4fb6b7889986b10ec4c640d06f64e17615b1ba90d42cd6f7f07f"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.screenshot-1.png",
+              "sha256": "19f9254ba52f6dd6fcbce25f492df3b027a5a9001abf3b1301e765a56e86883f",
+              "caption": {
+                "zh-CN": "岛上页面：CPU、GPU、内存、网速和最占资源的程序",
+                "en": "Island page: CPU, GPU, memory, network and the busiest programs"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.screenshot-2.png",
+              "sha256": "020f3a7bcb0312819f5396a2579d219940bbbdf346c5cb9370dab91d91c1bff4",
+              "caption": {
+                "zh-CN": "收起条：CPU、内存、网速、系统盘剩余与电池电量",
+                "en": "Collapsed bar: CPU, memory, network speed, system disk free space and battery"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "1b2943e2b69bbe605ba91c742d23d4d72482c3aa1ae58607ab3883b5a2e5f445",
+            "README.md": "b560361c72f93d01550457b7f8a8fbe055953234557d2ad1853b0b44de105183"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.try-page.html",
+              "sha256": "197e47c8a96a5ed0491eaa6adf248167f2097ea9ebe338f6059ca66119ad3540",
+              "size": 417
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.try.js",
+              "sha256": "0f5a9bfe46cfa3f04034880779306f7306eeb112dc1691845edaedbe125f8d88",
+              "size": 254156
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.system-monitor@1.4.3/fuyu-system-monitor-1.4.3.try.css",
+              "sha256": "586e034d4faf3bf62d9b757ef391fdd0e383c3cc7b24e80a07f830f9cdaf8499",
+              "size": 18596
+            }
+          }
+        },
         {
           "version": "1.4.2",
           "repository": "https://github.com/TixXin/fuyu",
@@ -17754,6 +17875,152 @@
         "installs": 12
       },
       "versions": [
+        {
+          "version": "1.1.3",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "948bb1e593648170b6671344fd8b8a0bb77bd349",
+          "engines": {
+            "fuyu": ">=0.3.16-beta.2"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.fuyu",
+          "sha256": "d6f8e5b72c912ae5dac1d86270908b669efd7d965a2f41eecf98fd56ea2c0716",
+          "size": 153956,
+          "publishedAt": "2026-12-23T10:10:34Z",
+          "reviewedAt": "2026-12-23T10:08:58Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "提词器",
+              "en": "Teleprompter"
+            },
+            "description": {
+              "zh-CN": "在刘海下方平稳滚动讲稿，开会、演示或录屏时对着镜头顺畅念词。",
+              "en": "Scrolls your speaking script smoothly right below the notch so you can keep eye contact while presenting or recording."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "island",
+                "settings",
+                "locale",
+                "windows"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "plugin-window.view/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开提词器",
+                  "en": "Open Teleprompter"
+                }
+              },
+              {
+                "id": "pop-out",
+                "title": {
+                  "zh-CN": "提词器：在独立窗口打开",
+                  "en": "Teleprompter: Open in its own window"
+                }
+              },
+              {
+                "id": "toggle",
+                "title": {
+                  "zh-CN": "提词器：开始或暂停滚动",
+                  "en": "Teleprompter: Play or pause scrolling"
+                }
+              },
+              {
+                "id": "reset",
+                "title": {
+                  "zh-CN": "提词器：回到讲稿开头",
+                  "en": "Teleprompter: Back to start"
+                }
+              }
+            ],
+            "categories": [
+              "productivity",
+              "utilities"
+            ],
+            "keywords": [
+              "提词器",
+              "讲稿",
+              "演讲",
+              "提词",
+              "字幕",
+              "滚动",
+              "录屏",
+              "开会",
+              "直播",
+              "teleprompter",
+              "prompter",
+              "script",
+              "speech",
+              "cue",
+              "presentation",
+              "recording"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.icon.svg",
+            "sha256": "87efb97c366117fd203814f1716cf88bf38d21bc8342fb8484286a3b5a39b683"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.screenshot-1.png",
+              "sha256": "14254a760462222421ea44a0da5fd3e7ae61e4b0f04a95b4163f475fe25bec6f",
+              "caption": {
+                "zh-CN": "岛上页面：在刘海下方平稳滚动讲稿，随时暂停、调速和调字号",
+                "en": "Island page: smooth script scrolling below the notch with quick play, speed and font size controls"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.screenshot-2.png",
+              "sha256": "743067a68e87ba7c4cab86425a205cd6033558795c45c47e85b517b958636a00",
+              "caption": {
+                "zh-CN": "收起条：可选显示当前讲稿进度，点一下直接打开提词器",
+                "en": "Collapsed bar: optional script progress chip that opens the Teleprompter page on click"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "996c78c0b9883c18e9bd928933c046e65dc02f43715b4c19d47ba6de73b1b33a",
+            "README.md": "fdebeee4f30664630eca672758db73574d4289a36c75776a608abe71984420d4"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.try-page.html",
+              "sha256": "c44893b1203484fe5b736fa1a20bc4efd3f0a2db1455ddb8af30373599662e5f",
+              "size": 415
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.try.js",
+              "sha256": "a74903afe11ba1df7e6103c55ff83f06477dd60973b72606869639a58116964c",
+              "size": 232024
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.teleprompter@1.1.3/fuyu-teleprompter-1.1.3.try.css",
+              "sha256": "08c581eed7cea5d5068dc8c7bf130317ab814797bb09d3ad22ec661571ff5b6f",
+              "size": 16721
+            }
+          }
+        },
         {
           "version": "1.1.2",
           "repository": "https://github.com/TixXin/fuyu",
@@ -19822,7 +20089,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 432
+        "installs": 434
       },
       "versions": [
         {
