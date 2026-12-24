@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1798085213,
-  "generatedAt": "2026-12-24T04:06:53Z",
-  "expires": "2026-12-31T04:06:53Z",
+  "serial": 1798099516,
+  "generatedAt": "2026-12-24T08:05:16Z",
+  "expires": "2026-12-31T08:05:16Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -1019,7 +1019,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 16
+        "installs": 17
       },
       "versions": [
         {
@@ -1517,7 +1517,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 108
+        "installs": 109
       },
       "versions": [
         {
@@ -2719,9 +2719,93 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 26
+        "installs": 27
       },
       "versions": [
+        {
+          "version": "0.4.8",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "d48a24aabbafad3eeff51f98f0f1c375e89d7d7b",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.4"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.8/fuyu-antigravity-approval-0.4.8.fuyu",
+          "sha256": "ad64f8bd49adee3a13942393e0a2be463cc596beaaf1d833b2ab98465bacdbcd",
+          "size": 501801,
+          "publishedAt": "2026-12-24T08:05:16Z",
+          "reviewedAt": "2026-12-24T08:03:37Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "Antigravity 岛上审批",
+              "en": "Antigravity island approval"
+            },
+            "description": {
+              "zh-CN": "实验：Antigravity 跑命令前在岛上审批，可让 AI 先分诊；只读命令不打扰，浮屿没开时照常放行。",
+              "en": "Experimental: approve Antigravity's commands on the island, with optional AI triage."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "crypto",
+              "fs",
+              "http",
+              "os",
+              "path"
+            ],
+            "network": [],
+            "inject": {
+              "required": [],
+              "optional": [
+                "approvals/v1",
+                "ai/v1"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "settings.section/v1"
+            ],
+            "commands": [],
+            "categories": [
+              "developer",
+              "productivity"
+            ],
+            "keywords": [
+              "Antigravity",
+              "agy",
+              "审批",
+              "岛上审批",
+              "命令确认",
+              "Gemini",
+              "approvals",
+              "command approval",
+              "AI 分诊",
+              "AI triage",
+              "experimental"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.8/fuyu-antigravity-approval-0.4.8.icon.svg",
+            "sha256": "ab096bc818702ca7daf72de885524cda11d875c3d97b31378f211453b328d35e"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.antigravity-approval@0.4.8/fuyu-antigravity-approval-0.4.8.screenshot-1.png",
+              "sha256": "bf32961bb5423df793b671f099b54e0c770b159bb1f1ebb37cd233709b9bdaf4",
+              "caption": {
+                "zh-CN": "设置页：不拦、AI 分诊、严格三档审批方式，放行规则和最近的命令",
+                "en": "Settings: don't stop, AI triage or strict mode, pass rules and recent commands"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "733cea39637022244d6559c67d27eae7f2b263546c423866a8565806b3d47e46",
+            "README.md": "55e1cfe148b44eeb8a0cfd33d942a128b1c99fa736ba8aaa8d7a9117c32195c0"
+          }
+        },
         {
           "version": "0.4.7",
           "repository": "https://github.com/TixXin/fuyu",
@@ -3482,7 +3566,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 277
+        "installs": 290
       },
       "versions": [
         {
@@ -4288,7 +4372,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 190
+        "installs": 195
       },
       "versions": [
         {
@@ -5366,7 +5450,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 150
+        "installs": 151
       },
       "versions": [
         {
@@ -6988,7 +7072,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 63
+        "installs": 64
       },
       "versions": [
         {
@@ -7879,7 +7963,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 151
+        "installs": 154
       },
       "versions": [
         {
@@ -8737,7 +8821,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 61
+        "installs": 62
       },
       "versions": [
         {
@@ -9645,7 +9729,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 76
+        "installs": 77
       },
       "versions": [
         {
@@ -10418,7 +10502,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 48
+        "installs": 49
       },
       "versions": [
         {
@@ -11082,7 +11166,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 207
+        "installs": 208
       },
       "versions": [
         {
@@ -12050,7 +12134,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 104
+        "installs": 106
       },
       "versions": [
         {
@@ -14253,7 +14337,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 183
+        "installs": 185
       },
       "versions": [
         {
@@ -14906,7 +14990,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 45
+        "installs": 46
       },
       "versions": [
         {
@@ -15637,7 +15721,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 202
+        "installs": 204
       },
       "versions": [
         {
@@ -17259,7 +17343,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 134
+        "installs": 135
       },
       "versions": [
         {
@@ -18528,7 +18612,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 475
+        "installs": 478
       },
       "versions": [
         {
@@ -20778,7 +20862,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 150
+        "installs": 154
       },
       "versions": [
         {
@@ -21385,7 +21469,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 171
+        "installs": 175
       },
       "versions": [
         {
@@ -22124,9 +22208,147 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 444
+        "installs": 449
       },
       "versions": [
+        {
+          "version": "1.10.5",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "b878167f59ee91271ebcbffa299c3fda66407bc2",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.fuyu",
+          "sha256": "418e6b3dce4ea940fbc1fe267ad50546adf141b0498b0290318d2b0a6ed26409",
+          "size": 157826,
+          "publishedAt": "2026-12-24T08:05:16Z",
+          "reviewedAt": "2026-12-24T08:03:37Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "天气",
+              "en": "Weather"
+            },
+            "description": {
+              "zh-CN": "在岛上看现在的天气和未来几天的预报，快下雨时提醒你带伞。",
+              "en": "Current weather and the next few days' forecast on the island, with a heads-up before it rains."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "api.open-meteo.com",
+              "geocoding-api.open-meteo.com",
+              "air-quality-api.open-meteo.com",
+              "photon.komoot.io",
+              "www.nmc.cn",
+              "api.met.no",
+              "wttr.in",
+              "ipwho.is",
+              "get.geojs.io"
+            ],
+            "inject": {
+              "required": [
+                "commands",
+                "messages/v1"
+              ],
+              "optional": [
+                "http",
+                "settings",
+                "fuyu.mobile/v1",
+                "macos-widgets/v1"
+              ]
+            },
+            "provides": [
+              "fuyu.weather/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新天气",
+                  "en": "Refresh weather now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "天气",
+              "天气预报",
+              "气温",
+              "温度",
+              "下雨",
+              "降水",
+              "空气质量",
+              "AQI",
+              "紫外线",
+              "极端天气",
+              "weather",
+              "forecast",
+              "temperature",
+              "rain",
+              "air quality",
+              "uv"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.icon.svg",
+            "sha256": "5cf7854cd8bba8737d6b5610d2dd12b18016d1cff01b79353bc8d4fc912ea391"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.screenshot-1.png",
+              "sha256": "4964b952a547c9740e2a1a44cd4344144da2d3f3b3a24eb246a01d43e9cb8990",
+              "caption": {
+                "zh-CN": "岛上页面：现在、逐小时和 7 天",
+                "en": "Island page: now, hourly and 7 days"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.screenshot-2.png",
+              "sha256": "46f383660837cc97ff90ae3d100d978a5ec2ad6f7fb5757afb4c0e7cf2411b20",
+              "caption": {
+                "zh-CN": "收起条：天气图标和现在的温度",
+                "en": "Collapsed bar: a weather icon and the current temperature"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "302bc23e45bf47ce5e7acefeef2f7cfa449a0a5593c965e7d05629286594e70f",
+            "README.md": "60622cff3ec52ca6e47f17ea6ccf19ed54e75f88e8dcbc18f01df67c5b3edaf6"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.try-page.html",
+              "sha256": "5ce6fa7d8a4026934ce27c525a1ed4b1ad62646eff509ac783d0a61cafe19916",
+              "size": 410
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.try.js",
+              "sha256": "6663ab0d8054041d0a62e0231bcda4c1c4ac8aa783495f2c308fba55cc7b1379",
+              "size": 263372
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.weather@1.10.5/fuyu-weather-1.10.5.try.css",
+              "sha256": "839697eaa0142a04e350e419eb6aa2e3cd047024d8d47f99684e9217d3b313e8",
+              "size": 40265
+            }
+          }
+        },
         {
           "version": "1.10.4",
           "repository": "https://github.com/TixXin/fuyu",
@@ -23881,7 +24103,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 108
+        "installs": 111
       },
       "versions": [
         {
@@ -25072,7 +25294,7 @@
         }
       },
       "stats": {
-        "installs": 56
+        "installs": 58
       },
       "versions": [
         {
