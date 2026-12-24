@@ -46,6 +46,11 @@
       "version": "0.4.7",
       "repository": "https://github.com/TixXin/fuyu",
       "commit": "b2ed0c9300274fc9014faa01d97a762b98881e3a"
+    },
+    {
+      "version": "0.4.8",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "d48a24aabbafad3eeff51f98f0f1c375e89d7d7b"
     }
   ]
 }
