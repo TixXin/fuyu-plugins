@@ -8,11 +8,17 @@
 //   node scripts/v3/plan.mjs --mode publish --out <dir>  the branch as it is: versions not yet in index.v3.json
 //
 // Maintainers are the repository's owner and market/v3/maintainers.json as it is
-// on the base (see lib/maintainers.mjs); other collaborators are authors like
-// anyone else. Publishing holds back a third-party version signed by a key that
-// does not carry on from the listed version's keys, or moved to another
-// repository, until a maintainer opened, merged or approved the pull request
-// that brought it (lib/confirm.mjs).
+// on main (see lib/maintainers.mjs); other collaborators are authors like anyone
+// else. A pull request's checks run its own scripts, so publishing asks again,
+// from GitHub's record of the pull requests (lib/confirm.mjs):
+//   - a third-party version signed by a key that does not carry on from the
+//     listed version's keys, or moved to another repository, is held back until
+//     a maintainer let it in
+//   - so is a first listing, unless the owner of its repository submitted it
+//   - a listed maintainer counts only once the repository's owner let them in
+// "urgent", removed versions, bundles, the curation and the tools pin are checked
+// in the pull request alone, so they rest on the main ruleset asking for a
+// maintainer's review.
 //
 // Writes <dir>/plan.json and, under Actions, the outputs "ids" (JSON list) and "count".
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,8 +32,8 @@ import { CURATION_FILE, listedCuration } from "./lib/curation.mjs";
 import { INDEX_FILE, REVOKED_FILE, TRUST_FILE, parseTrust, revokedChangeProblems, signatureFile, trustProblems } from "./lib/documents.mjs";
 import { changedFiles, fileAt, firstAddedAt } from "./lib/git.mjs";
 import { checkToolsPin } from "./check-tools.mjs";
-import { maintainerConfirmed } from "./lib/confirm.mjs";
-import { MAINTAINERS_FILE, isMaintainer, maintainersAt, maintainersOf, parseMaintainers } from "./lib/maintainers.mjs";
+import { confirmedMaintainers, maintainerConfirmed, ownerSubmitted } from "./lib/confirm.mjs";
+import { MAINTAINERS_FILE, isMaintainer, maintainersNow, maintainersOf, parseMaintainers } from "./lib/maintainers.mjs";
 import { onProtectedMain } from "./lib/official.mjs";
 import { FILE_PATTERN, V3_DIR, compareSubmissions, isOfficialName, keyContinues, latestOf, ownerOf, previousOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
 import { ROOT, TOOLS_FILE, toolsPin } from "./lib/tools.mjs";
@@ -87,7 +93,7 @@ export async function planPullRequest(root, { base, author, association, request
   const errors = [];
   const notes = [];
   const builds = [];
-  const listedMaintainers = maintainers ?? readMaintainers(() => maintainersAt(base, root), errors);
+  const listedMaintainers = maintainers ?? readMaintainers(() => maintainersNow(base, root), errors);
   const maintainer = isMaintainer(author, { maintainers: listedMaintainers, association });
   const changes = changedFiles(base, root);
 
@@ -241,7 +247,12 @@ export async function planPublish(root, { request = api, now = Date.now(), repo 
   const errors = [];
   const notes = [];
   const builds = [];
-  const listedMaintainers = maintainers ?? readMaintainers(() => maintainersOf(root), errors);
+  let confirmers = maintainers;
+  if (!confirmers) {
+    const confirmed = await confirmedMaintainers({ root, listed: readMaintainers(() => maintainersOf(root), errors), repo, request });
+    confirmers = confirmed.maintainers;
+    errors.push(...confirmed.problems);
+  }
   const indexPath = path.join(root, INDEX_FILE);
   const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : null;
   const listed = new Map((index?.plugins ?? []).map((plugin) => [plugin.name, plugin]));
@@ -274,11 +285,18 @@ export async function planPublish(root, { request = api, now = Date.now(), repo 
     const confirmations = [];
     const planned = [];
     for (const line of pending) {
-      const change = authorChange(submission, line, plugin);
+      const asked = { root, file, text: line.commit, repo, request };
+      const last = latestOf(plugin?.versions ?? []);
+      const ownsEntry = (login) => ownsRepository(login, (last ?? line).repository, request);
+      let change = authorChange(submission, line, plugin);
+      if (!plugin && !isOfficialName(submission.name)) {
+        const submitted = await ownerSubmitted({ ...asked, owns: ownsEntry });
+        if (!submitted.ok) change = `it is a first listing not shown to come from the owner of ${line.repository} (${submitted.reason.replace(/\.$/, "")})`;
+      }
       if (change) {
-        const confirmed = await maintainerConfirmed({ root, file, text: line.commit, repo, request, maintainers: listedMaintainers });
+        const confirmed = await maintainerConfirmed({ ...asked, maintainers: confirmers, ownsEntry });
         if (!confirmed.ok) {
-          errors.push(`${file}: version ${line.version} is held back: ${change}, and ${confirmed.reason} A maintainer must approve the pull request that brings it.`);
+          errors.push(`${file}: version ${line.version} is held back: ${change}, and ${confirmed.reason} A maintainer must approve the last commit of the pull request that brings it, or bring it in a pull request of its own.`);
           continue;
         }
         confirmations.push(`${line.version}: ${change}; let through by ${confirmed.by}.`);

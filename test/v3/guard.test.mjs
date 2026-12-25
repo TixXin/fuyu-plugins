@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { MIN_DRY_RUN_NODE, nodeAtLeast } from "../../scripts/v3/build.mjs";
 import { indexProblems } from "../../scripts/v3/lib/index-guard.mjs";
 import { isMaintainer, parseMaintainers } from "../../scripts/v3/lib/maintainers.mjs";
 import { releaseTag, versionEntry } from "../../scripts/v3/lib/market-index.mjs";
-import { DEMO, DEMO_REPO, authorKey, tempDir, versionLine } from "./helpers.mjs";
+import { DEMO, DEMO_FILE, DEMO_REPO, authorKey, commitAll, initRepo, tempDir, versionLine } from "./helpers.mjs";
 
 const A = "a".repeat(40);
 const B = "b".repeat(40);
@@ -43,6 +45,7 @@ function fixture() {
   const doc = {
     format: 3,
     serial: 2,
+    generatedAt: at,
     plugins: [
       { name: OFFICIAL, publisher: { github: "TixXin", official: true }, authorKeys: [], versions: [entry(clock)] },
       { name: DEMO, publisher: { github: "TixXin", official: false }, authorKeys: [key], versions: [entry(demo)] },
@@ -55,7 +58,7 @@ function fixture() {
   return { doc, submissions, listings };
 }
 
-const check = (doc, { submissions, listings, previous = null }) => indexProblems({ doc, previous, submissions, listings, repo: REPO, root: tempDir() }).join("\n");
+const check = (doc, { submissions, listings, previous = null, root = tempDir(), now = Date.parse(at) + 60_000 }) => indexProblems({ doc, previous, submissions, listings, repo: REPO, root, now }).join("\n");
 
 test("the signing job signs only an index that agrees with main and the pack job's listings", () => {
   const { doc, submissions, listings } = fixture();
@@ -88,6 +91,76 @@ test("the signing job signs only an index that agrees with main and the pack job
   const stray = structuredClone(doc);
   stray.plugins.push({ ...structuredClone(doc.plugins[1]), name: "@someone/stray" });
   assert.match(check(stray, { submissions, listings }), /@someone\/stray has no submission on main/);
+});
+
+test("the publisher is worked out from the submission, for third-party plugins too", () => {
+  const { doc, submissions, listings } = fixture();
+  const claimed = structuredClone(doc);
+  claimed.plugins[1].publisher.github = "someone-else";
+  assert.match(check(claimed, { submissions, listings }), /@tixxin\/market-ci-demo: the publisher is not the owner of its newest version's repository/);
+  assert.match(check(claimed, { submissions, listings: new Map(), previous: claimed }), /the publisher is not the owner/);
+
+  const verified = structuredClone(doc);
+  verified.plugins[1].publisher.verified = { via: "domain", domain: "example.com" };
+  assert.match(check(verified, { submissions, listings }), /@tixxin\/market-ci-demo: the publisher is not/);
+
+  const official = structuredClone(doc);
+  official.plugins[0].publisher.github = "someone-else";
+  assert.match(check(official, { submissions, listings }), /@fuyu\/clock: the publisher is not/);
+});
+
+test("a new version is published when its index is made, which is neither ahead of the clock nor before main's index", () => {
+  const { doc, submissions, listings } = fixture();
+  const backdated = structuredClone(doc);
+  backdated.plugins[1].versions[0].publishedAt = "2026-11-01T00:00:00Z";
+  assert.match(check(backdated, { submissions, listings }), /@tixxin\/market-ci-demo@1\.0\.0 is new but "publishedAt" is not when the index was made/);
+
+  const old = { format: 3, serial: 1, generatedAt: "2026-11-14T00:00:00Z", plugins: [] };
+  assert.equal(check(doc, { submissions, listings, previous: old }), "");
+  const early = structuredClone(doc);
+  early.generatedAt = "2026-11-01T00:00:00Z";
+  for (const plugin of early.plugins) for (const version of plugin.versions) version.publishedAt = early.generatedAt;
+  assert.match(check(early, { submissions, listings, previous: old }), /"generatedAt" is before the index on main/);
+  assert.match(check(doc, { submissions, listings, now: Date.parse(at) - 3_600_000 }), /"generatedAt" is ahead of the clock/);
+  assert.match(check({ ...doc, generatedAt: "soon" }, { submissions, listings }), /"generatedAt" is not a time/);
+});
+
+test("the review time of a new version is when it reached main", () => {
+  const { doc, submissions, listings } = fixture();
+  const root = initRepo(tempDir());
+  mkdirSync(path.join(root, path.dirname(DEMO_FILE)), { recursive: true });
+  writeFileSync(path.join(root, DEMO_FILE), JSON.stringify(submissions[0]));
+  commitAll(root, "1.0.0", "2026-11-14T08:00:00Z");
+  assert.match(check(doc, { submissions, listings, root }), /@tixxin\/market-ci-demo@1\.0\.0 is not what its packed listing gives/);
+  const reviewed = structuredClone(doc);
+  reviewed.plugins[1].versions[0].reviewedAt = "2026-11-14T08:00:00Z";
+  assert.equal(check(reviewed, { submissions, listings, root }), "");
+});
+
+test("curation, bundles and the revocation serial are what the files on main give", () => {
+  const { doc, submissions, listings } = fixture();
+  const TIMER = "@fuyu/timer";
+  const timer = listing(TIMER, "1.0.0", B, "https://github.com/TixXin/fuyu");
+  submissions.push({ name: TIMER, versions: [{ version: "1.0.0", repository: timer.repository, commit: B }] });
+  listings.set(`${TIMER}@1.0.0`, timer);
+  doc.plugins.push({ name: TIMER, publisher: { github: "TixXin", official: true }, authorKeys: [], versions: [entry(timer)] });
+  const curation = { tier: "recommended", reviewedBy: "TixXin", reviewedAt: at };
+  const bundle = { id: "flow", displayName: { "zh-CN": "专注", en: "Focus" }, description: { "zh-CN": "专注", en: "Focus" }, plugins: [OFFICIAL, TIMER] };
+
+  const curated = structuredClone(doc);
+  curated.plugins[1].curation = curation;
+  assert.match(check(curated, { submissions, listings }), /@tixxin\/market-ci-demo: the curation is not the one on main/);
+  const bundled = { ...doc, bundles: [bundle] };
+  assert.match(check(bundled, { submissions, listings }), /the bundles are not the ones on main/);
+  assert.match(check({ ...doc, revokedSerial: 7 }, { submissions, listings }), /"revokedSerial" is not the serial of revoked\.v3\.json on main/);
+
+  const root = tempDir();
+  mkdirSync(path.join(root, "market", "v3"), { recursive: true });
+  mkdirSync(path.join(root, "bundles"));
+  writeFileSync(path.join(root, "market", "v3", "curation.json"), JSON.stringify({ plugins: { [DEMO]: curation } }));
+  writeFileSync(path.join(root, "bundles", "flow.json"), JSON.stringify(bundle));
+  assert.match(check(doc, { submissions, listings, root }), /the curation is not the one on main[^]*the bundles are not the ones on main/);
+  assert.equal(check({ ...curated, bundles: [bundle] }, { submissions, listings, root }), "");
 });
 
 test("a listed version stays exactly as main lists it, and is not dropped while submitted", () => {
