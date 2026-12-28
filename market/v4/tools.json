@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/TixXin/fuyu",
-  "commit": "0000000000000000000000000000000000000000",
+  "commit": "db160f39039a460f30ec78b72cfb49f35f105665",
   "rust": "1.100.0",
   "node": "26"
 }
