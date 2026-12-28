@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1798453031,
-  "generatedAt": "2026-12-28T10:17:11Z",
-  "expires": "2027-01-04T10:17:11Z",
+  "serial": 1798472819,
+  "generatedAt": "2026-12-28T15:46:59Z",
+  "expires": "2027-01-04T15:46:59Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -3566,7 +3566,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 566
+        "installs": 576
       },
       "versions": [
         {
@@ -11166,7 +11166,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 260
+        "installs": 261
       },
       "versions": [
         {
@@ -12134,7 +12134,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 158
+        "installs": 159
       },
       "versions": [
         {
@@ -14449,7 +14449,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 257
+        "installs": 258
       },
       "versions": [
         {
@@ -18724,7 +18724,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 646
+        "installs": 650
       },
       "versions": [
         {
@@ -22320,7 +22320,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 589
+        "installs": 590
       },
       "versions": [
         {
