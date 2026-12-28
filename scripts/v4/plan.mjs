@@ -6,7 +6,7 @@ import { api } from "../lib/github.mjs";
 import { confirmedMaintainers, maintainerConfirmed, ownerSubmitted } from "../v3/lib/confirm.mjs";
 import { changedFiles, fileAt } from "../v3/lib/git.mjs";
 import { isMaintainer, maintainersNow, maintainersOf } from "../v3/lib/maintainers.mjs";
-import { FILE_PATTERN, INDEX_FILE, V4_DIR, compareSubmissions, latestOf, ownerOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
+import { FILE_PATTERN, INDEX_FILE, REVOKED_FILE, V4_DIR, compareSubmissions, latestOf, ownerOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
 import { ROOT, TOOLS_FILE, checkToolsPin, toolsPin } from "./lib/tools.mjs";
 
 export async function ownsRepository(user, repository, request = api) {
@@ -82,8 +82,8 @@ export async function planPublish(root, { request = api, repo = process.env.GITH
   const notes = [];
   const builds = [];
   const indexPath = path.join(root, INDEX_FILE);
-  if (!existsSync(indexPath)) {
-    notes.push({ name: INDEX_FILE, lines: ["The v4 market is not online yet: its first index is signed by hand."] });
+  if (!existsSync(indexPath) && !existsSync(path.join(root, REVOKED_FILE))) {
+    notes.push({ name: INDEX_FILE, lines: [`The v4 market is not online yet: it starts once a maintainer adds a signed ${REVOKED_FILE}.`] });
     return { mode: "publish", online: false, errors, notes, builds };
   }
   let confirmers = maintainers;
@@ -92,7 +92,8 @@ export async function planPublish(root, { request = api, repo = process.env.GITH
     confirmers = confirmed.maintainers;
     errors.push(...confirmed.problems);
   }
-  const listed = new Map(JSON.parse(readFileSync(indexPath, "utf8")).plugins.map((plugin) => [plugin.id, plugin]));
+  const plugins = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")).plugins : [];
+  const listed = new Map(plugins.map((plugin) => [plugin.id, plugin]));
   for (const { file, text } of submissionFiles(root)) {
     const submission = parse(text, file, errors);
     if (!submission) continue;

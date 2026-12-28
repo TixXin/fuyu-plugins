@@ -86,8 +86,9 @@ export async function signAll({ root = ROOT, plan, builds, out, repo, ephemeral 
     if (!verifyText(text, readJson(path.join(root, `${name}.sig`)), keys)) throw new Error(`${name} on this branch is not signed by a trusted key.`);
     return JSON.parse(text);
   };
-  const old = existsSync(oldFile) ? read(INDEX_FILE) : ephemeral ? { plugins: [] } : null;
-  if (!old) throw new Error(`there is no ${INDEX_FILE} yet.`);
+  const starting = ephemeral || existsSync(path.join(root, REVOKED_FILE));
+  const old = existsSync(oldFile) ? read(INDEX_FILE) : starting ? { plugins: [] } : null;
+  if (!old) throw new Error(`there is neither ${INDEX_FILE} nor ${REVOKED_FILE} yet.`);
   const revoked = existsSync(path.join(root, REVOKED_FILE)) ? read(REVOKED_FILE) : { serial: 1 };
   let indexKey = process.env[KEY_ENV];
   if (ephemeral) indexKey = generateKeyPairSync("ed25519").privateKey.export({ format: "pem", type: "pkcs8" });
