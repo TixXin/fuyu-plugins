@@ -30,9 +30,9 @@ export async function all(request, url) {
   return items;
 }
 
-export async function postReport({ repo, number, headSha, body, request = api }) {
+export async function postReport({ repo, number, headSha, body, request = api, marker = MARKER }) {
   if (!Number.isSafeInteger(number) || number <= 0) throw new Error("no pull request number.");
-  if (!body.startsWith(MARKER)) throw new Error("the report does not start with the v3 marker.");
+  if (!body.startsWith(marker)) throw new Error("the report does not start with its marker.");
   const pull = await request(`/repos/${repo}/pulls/${number}`);
   if (pull.status !== 200) throw new Error(`pull request #${number} answered ${pull.status}.`);
   if (headSha && pull.body.head?.sha !== headSha) return { skipped: `#${number}'s head is ${pull.body.head?.sha}, not the checked ${headSha}.` };
@@ -42,9 +42,9 @@ export async function postReport({ repo, number, headSha, body, request = api })
   const warning = outside.length
     ? `> ⚠️ 这个 PR 还改了 ${outside.slice(0, 5).map((name) => `\`${name}\``).join("、")}${outside.length > 5 ? ` 等 ${outside.length} 个文件` : ""}：下面的报告由 PR 自己的代码生成，不能当作市场的结论。 / This pull request also changes files outside plugins/, themes/ and actions/, so the report below was made by its own code and proves nothing.\n\n`
     : "";
-  const text = body.replace(MARKER, `${MARKER}\n${warning}`.trimEnd() + "\n");
+  const text = body.replace(marker, `${marker}\n${warning}`.trimEnd() + "\n");
   const comments = await all(request, `/repos/${repo}/issues/${number}/comments`);
-  const mine = comments.find((comment) => comment.user?.login === BOT && comment.body?.startsWith(MARKER));
+  const mine = comments.find((comment) => comment.user?.login === BOT && comment.body?.startsWith(marker));
   const result = mine
     ? await request(`/repos/${repo}/issues/comments/${mine.id}`, { method: "PATCH", body: { body: text } })
     : await request(`/repos/${repo}/issues/${number}/comments`, { method: "POST", body: { body: text } });
@@ -53,7 +53,7 @@ export async function postReport({ repo, number, headSha, body, request = api })
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const { values } = parseArgs({ options: { body: { type: "string" }, pr: { type: "string" }, "pr-file": { type: "string" }, "head-sha": { type: "string" } } });
+  const { values } = parseArgs({ options: { body: { type: "string" }, pr: { type: "string" }, "pr-file": { type: "string" }, "head-sha": { type: "string" }, marker: { type: "string" } } });
   const fromFile = values["pr-file"] ? JSON.parse(readFileSync(values["pr-file"], "utf8")) : {};
   const number = Number(values.pr ?? fromFile.number);
   if (!values.body || !process.env.GITHUB_REPOSITORY) {
@@ -64,6 +64,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.log("Nothing to report on this pull request.");
     process.exit(0);
   }
-  const result = await postReport({ repo: process.env.GITHUB_REPOSITORY, number, headSha: values["head-sha"] ?? null, body: readFileSync(values.body, "utf8") });
+  const result = await postReport({ repo: process.env.GITHUB_REPOSITORY, number, headSha: values["head-sha"] ?? null, body: readFileSync(values.body, "utf8"), ...(values.marker ? { marker: values.marker } : {}) });
   console.log(result.skipped ? `Not commented: ${result.skipped}` : `${result.updated ? "Updated" : "Posted"} ${result.url}`);
 }
