@@ -16,17 +16,17 @@ const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const plain = (value) => String(value).replace(/[`|<>\r\n]/g, " ").slice(0, 300);
 
 function sourceChanges(entry, work) {
-  const now = fetchCommit(entry.repository, entry.commit, path.join(work, "new"));
+  fetchCommit(entry.repository, entry.commit, path.join(work, "new"));
   const old = path.join(work, "old");
   if (entry.previous) fetchCommit(entry.previous.repository, entry.previous.commit, old);
   else mkdirSync(old, { recursive: true });
-  const diff = spawnSync("git", ["diff", "--no-index", "--numstat", "--no-renames", old, now], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const diff = spawnSync("git", ["-c", "core.quotepath=false", "diff", "--no-index", "--numstat", "--no-renames", "old", "new"], { cwd: work, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   return String(diff.stdout ?? "")
     .split("\n")
     .filter(Boolean)
     .map((line) => {
       const [added, removed, ...rest] = line.split("\t");
-      const file = rest.join("\t").replace(`${old}/`, "").replace(`${now}/`, "").replace(/^.* => /, "").replace(`${now}/`, "").replace(/}$/, "");
+      const file = rest.join("\t").replace(/^\{old => new\}\//, "").replace(/^.* => /, "").replace(/^(old|new)\//, "");
       return { file, added, removed };
     });
 }

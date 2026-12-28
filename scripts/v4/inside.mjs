@@ -35,7 +35,7 @@ function patchSdk() {
 
 if (phase === "fetch" && runtime === "rust") {
   patchSdk();
-  run("cargo", ["fetch", "--target", "wasm32-wasip1", "--manifest-path", path.join(plugin, "Cargo.toml")]);
+  run("cargo", ["fetch", "--manifest-path", path.join(plugin, "Cargo.toml")]);
 } else if (phase === "fetch") {
   run("npm", ["ci", "--prefix", plugin, "--ignore-scripts", "--no-audit", "--no-fund", "--registry=https://registry.npmjs.org/"]);
   const installed = path.join(plugin, "node_modules", "@fuyu", "plugin");
