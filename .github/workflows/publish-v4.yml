@@ -1,0 +1,223 @@
+name: Publish v4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/v4/**"
+      - "revoked.v4.json"
+      - "revoked.v4.json.sig"
+      - "market/v4/**"
+      - "scripts/v4/**"
+      - ".github/workflows/publish-v4.yml"
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-v4-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+      count: ${{ steps.plan.outputs.count }}
+      online: ${{ steps.plan.outputs.online }}
+      sha: ${{ steps.sha.outputs.sha }}
+      plan-sha256: ${{ steps.hash.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
+          fetch-depth: 0
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - name: Plan
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v4/plan.mjs --mode publish --out "$RUNNER_TEMP/v4-plan"
+      - id: hash
+        run: echo "sha256=$(sha256sum "$RUNNER_TEMP/v4-plan/plan.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v4-plan
+          path: ${{ runner.temp }}/v4-plan
+          retention-days: 7
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - name: Fetch the market tools
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v4/lib/tools.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: v4-plan
+          path: ${{ runner.temp }}/v4-plan
+      - name: Check the plan
+        env:
+          PLAN_SHA256: ${{ needs.plan.outputs.plan-sha256 }}
+        run: echo "$PLAN_SHA256  $RUNNER_TEMP/v4-plan/plan.json" | sha256sum --check --strict
+      - name: Build the plugin without secrets and offline
+        env:
+          ID: ${{ matrix.id }}
+        run: node scripts/v4/build.mjs --plan "$RUNNER_TEMP/v4-plan/plan.json" --id "$ID" --out "$RUNNER_TEMP/v4-builds" --work "$RUNNER_TEMP/v4-work"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: v4-build-${{ matrix.id }}
+          path: ${{ runner.temp }}/v4-builds
+          retention-days: 7
+
+  sign:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.online == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    outputs:
+      signed-sha256: ${{ steps.hash.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - name: Fetch the market tools
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/v4/lib/tools.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: v4-plan
+          path: ${{ runner.temp }}/v4-plan
+      - name: Check the plan
+        env:
+          PLAN_SHA256: ${{ needs.plan.outputs.plan-sha256 }}
+        run: echo "$PLAN_SHA256  $RUNNER_TEMP/v4-plan/plan.json" | sha256sum --check --strict
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.plan.outputs.count != '0'
+        continue-on-error: true
+        with:
+          pattern: v4-build-*
+          path: ${{ runner.temp }}/v4-builds
+      - name: Pack and sign
+        env:
+          FUYU_INDEX_V3_SIGNING_KEY: ${{ secrets.FUYU_INDEX_V3_SIGNING_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/v4-builds"
+          node scripts/v4/publish.mjs sign --plan "$RUNNER_TEMP/v4-plan/plan.json" --builds "$RUNNER_TEMP/v4-builds" --out "$RUNNER_TEMP/v4-signed"
+      - id: hash
+        run: echo "sha256=$(cd "$RUNNER_TEMP/v4-signed" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: v4-signed
+          path: ${{ runner.temp }}/v4-signed
+          retention-days: 7
+
+  release:
+    needs: [plan, sign]
+    if: always() && needs.sign.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: v4-signed
+          path: ${{ runner.temp }}/v4-signed
+      - name: Publish the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ needs.plan.outputs.sha }}
+          SIGNED_SHA256: ${{ needs.sign.outputs.signed-sha256 }}
+        run: |
+          got=$(cd "$RUNNER_TEMP/v4-signed" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          test "$got" = "$SIGNED_SHA256"
+          node scripts/v4/publish.mjs upload --out "$RUNNER_TEMP/v4-signed" --target "$TARGET"
+
+  push:
+    needs: [sign, release]
+    if: always() && needs.sign.result == 'success' && needs.release.result == 'success'
+    runs-on: ubuntu-latest
+    environment: ci-push
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          ssh-key: ${{ secrets.CI_PUSH_DEPLOY_KEY }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: v4-signed
+          path: ${{ runner.temp }}/v4-signed
+      - name: Commit
+        env:
+          SIGNED_SHA256: ${{ needs.sign.outputs.signed-sha256 }}
+        run: |
+          got=$(cd "$RUNNER_TEMP/v4-signed" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          test "$got" = "$SIGNED_SHA256"
+          cp "$RUNNER_TEMP/v4-signed/index.v4.json" "$RUNNER_TEMP/v4-signed/index.v4.json.sig" .
+          git add index.v4.json index.v4.json.sig
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(index): update the v4 plugin index"
+          git pull --rebase --quiet
+          git push
+
+  result:
+    needs: [plan, build, sign, release, push]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: v4-signed
+          path: ${{ runner.temp }}/v4-signed
+      - name: Report failures
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          node -e '
+            const needs = JSON.parse(process.env.RESULTS);
+            const failed = Object.entries(needs).filter(([, job]) => job.result === "failure").map(([name]) => name);
+            let made = {};
+            try { made = require(process.env.RUNNER_TEMP + "/v4-signed/packages.json"); } catch {}
+            for (const line of made.failed ?? []) console.log("::error::" + line);
+            if (failed.length) console.log("::error::Failed jobs: " + failed.join(", "));
+            if (failed.length || made.failed?.length) process.exit(1);
+          '
