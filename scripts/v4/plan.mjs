@@ -49,7 +49,7 @@ export async function planPullRequest(root, { base, author, association, request
   const maintainer = isMaintainer(author, { maintainers: maintainers ?? maintainersNow(base, root), association });
   const changes = changedFiles(base, root);
   for (const { file } of changes) {
-    if (file.startsWith(`${V4_DIR}/`) && !FILE_PATTERN.test(file)) errors.push(`${file}: submissions go in ${V4_DIR}/<scope>/<name>.json.`);
+    if (file.startsWith(`${V4_DIR}/`) && file !== `${V4_DIR}/README.md` && !FILE_PATTERN.test(file)) errors.push(`${file}: submissions go in ${V4_DIR}/<scope>/<name>.json.`);
     if ((file.startsWith("market/v4/") || file.startsWith("scripts/v4/")) && !maintainer) errors.push(`${file}: only maintainers may change the market.`);
   }
   if (changes.some(({ file }) => file === TOOLS_FILE)) {
