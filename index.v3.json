@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "serial": 1798624192,
-  "generatedAt": "2026-12-30T09:49:52Z",
-  "expires": "2027-01-06T09:49:52Z",
+  "serial": 1798640797,
+  "generatedAt": "2026-12-30T14:26:37Z",
+  "expires": "2027-01-06T14:26:37Z",
   "plugins": [
     {
       "name": "@abramovathekla621/antigravity-usage",
@@ -3566,7 +3566,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 634
+        "installs": 637
       },
       "versions": [
         {
@@ -4375,6 +4375,122 @@
         "installs": 239
       },
       "versions": [
+        {
+          "version": "1.4.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "01a936f5bf23ccc0dfa6395caefd39c069af87fa",
+          "engines": {
+            "fuyu": ">=0.3.18-beta.1"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.fuyu",
+          "sha256": "3545baa12b93ad6c761cf4574b5a7eff71a451fa6abddb35f80f8db7d55f63a3",
+          "size": 197744,
+          "publishedAt": "2026-12-30T14:26:37Z",
+          "reviewedAt": "2026-12-30T14:24:53Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "全能计算器",
+              "en": "Calculator"
+            },
+            "description": {
+              "zh-CN": "岛上的全能计算器：算式、汇率、长度面积体积重量等单位换算、日期、进制、大写数字、个税、房贷、亲戚称呼和 BMI。",
+              "en": "Expressions, exchange rates, units, dates, number bases, income tax, mortgages, kinship terms and BMI."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "open.er-api.com",
+              "cdn.jsdelivr.net"
+            ],
+            "inject": {
+              "required": [],
+              "optional": [
+                "http",
+                "island",
+                "search.sources"
+              ]
+            },
+            "provides": [],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "open",
+                "title": {
+                  "zh-CN": "打开计算器",
+                  "en": "Open Calculator"
+                }
+              }
+            ],
+            "categories": [
+              "utilities",
+              "productivity"
+            ],
+            "keywords": [
+              "计算器",
+              "汇率",
+              "单位换算",
+              "个税",
+              "房贷",
+              "亲戚称呼",
+              "大写数字",
+              "进制转换",
+              "稿纸",
+              "草稿纸",
+              "calculator",
+              "currency",
+              "unit converter",
+              "mortgage",
+              "scratch paper",
+              "BMI"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.icon.svg",
+            "sha256": "d69f4e55667d27f465db61cb06d4eb9ed7828a90df04f64a623aef2f4b300992"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.screenshot-1.png",
+              "sha256": "ad6198d7e1af9225b5a0cfd17ddf1da670af855346fd6193bcd9a345a9940cab",
+              "caption": {
+                "zh-CN": "岛上页面：左边选分类，右边算",
+                "en": "Island page: pick a category on the left, work it out on the right"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "6ed2eff2e3af46ed5dedc94e7b613dd1b5f9a772fe885ea2fc21f93af1143ffb",
+            "README.md": "1f2a67a478bdc0d5e7b4d9ee0c7c39b7e8c73718e55ba06579e27fa51390d546"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.try-page.html",
+              "sha256": "b0ef3fd01125366fa0e527deea3879fbef0b38515f3f1fe801ab09753510862a",
+              "size": 413
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.try.js",
+              "sha256": "3556c26fa958ec94ffa2a668ac647346c9493924194ece6902e223ad05160a47",
+              "size": 280966
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.calculator@1.4.0/fuyu-calculator-1.4.0.try.css",
+              "sha256": "57bda5262696c023518e4bf3c382e8535ee6c81ff753e21ad55baeaf2f464279",
+              "size": 20569
+            }
+          }
+        },
         {
           "version": "1.3.8",
           "repository": "https://github.com/TixXin/fuyu",
@@ -6623,7 +6739,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 129
+        "installs": 130
       },
       "versions": [
         {
@@ -12134,7 +12250,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 178
+        "installs": 182
       },
       "versions": [
         {
@@ -17459,6 +17575,139 @@
       },
       "versions": [
         {
+          "version": "1.7.0",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "01a936f5bf23ccc0dfa6395caefd39c069af87fa",
+          "engines": {
+            "fuyu": ">=0.3.17-beta.3"
+          },
+          "platforms": [
+            "windows",
+            "macos"
+          ],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.fuyu",
+          "sha256": "723a5a2e141562b7ebdaa2aeb01bd7039a4927d235533c7465fd4fab97647631",
+          "size": 212097,
+          "publishedAt": "2026-12-30T14:26:37Z",
+          "reviewedAt": "2026-12-30T14:24:53Z",
+          "manifest": {
+            "displayName": {
+              "zh-CN": "自选股",
+              "en": "Stocks"
+            },
+            "description": {
+              "zh-CN": "在岛上看自选股：A 股、港股、美股在收起条上轮流显示，点开看完整列表。",
+              "en": "Your watchlist on the island: A-share, Hong Kong and US quotes take turns on the bar, the page lists them all."
+            },
+            "license": "MIT",
+            "nodeApis": [
+              "fs",
+              "path"
+            ],
+            "network": [
+              "push2.eastmoney.com",
+              "searchapi.eastmoney.com",
+              "qt.gtimg.cn",
+              "web.ifzq.gtimg.cn"
+            ],
+            "inject": {
+              "required": [
+                "commands"
+              ],
+              "optional": [
+                "http",
+                "settings"
+              ]
+            },
+            "provides": [
+              "fuyu.stock/v1"
+            ],
+            "replaces": [],
+            "slots": [
+              "island.page/v1",
+              "island.collapsed/v1",
+              "island.widget/v1",
+              "settings.section/v1"
+            ],
+            "commands": [
+              {
+                "id": "refresh",
+                "title": {
+                  "zh-CN": "立即刷新行情",
+                  "en": "Refresh quotes now"
+                }
+              }
+            ],
+            "categories": [
+              "information"
+            ],
+            "keywords": [
+              "股票",
+              "自选股",
+              "行情",
+              "分时图",
+              "成交量",
+              "股价",
+              "A股",
+              "港股",
+              "美股",
+              "指数",
+              "基金",
+              "ETF",
+              "stock",
+              "stocks",
+              "watchlist",
+              "quote",
+              "volume",
+              "market",
+              "index"
+            ]
+          },
+          "icon": {
+            "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.icon.svg",
+            "sha256": "9abd68cd698126be2fadc7d2fa5223ab4ee4da6746f5c5852983b90d77786147"
+          },
+          "screenshots": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.screenshot-1.png",
+              "sha256": "9f1bf27f363e5804cb0be18a8e183db31c97dcbabeca13cd5f32c35444cacc04",
+              "caption": {
+                "zh-CN": "岛上页面：自选股的现价和涨跌",
+                "en": "Island page: price and change for each stock on the watchlist"
+              }
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.screenshot-2.png",
+              "sha256": "196483dce76befa4b610c8fff4b6d10c0bd427cb0a8bb08049d4720cda113800",
+              "caption": {
+                "zh-CN": "收起条：自选股轮流显示涨跌幅",
+                "en": "Collapsed bar: the watchlist takes turns showing its change"
+              }
+            }
+          ],
+          "docs": {
+            "CHANGELOG.md": "4547e1e38855f068a01977dbd57f04af1a5af6a5652a27d0135dbe546e9588cc",
+            "README.md": "6ff46450f38ebe48e7bb4862966d49920533423b933023b29adaa043c891513d"
+          },
+          "try": {
+            "page": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.try-page.html",
+              "sha256": "e2a6b48cec3b7515de8544760be48794de03b6ff5a44b39609701925e6daeda0",
+              "size": 408
+            },
+            "script": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.try.js",
+              "sha256": "16ec53c888d5f41814d3bf371deeb3d65c3cfab71faecae1003c5bdb4f11f809",
+              "size": 257047
+            },
+            "style": {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v3.fuyu.stock@1.7.0/fuyu-stock-1.7.0.try.css",
+              "sha256": "d45ee807eb85d4e6800fca125028af6ce408183c53aef34e21764ba41f37b8b7",
+              "size": 44321
+            }
+          }
+        },
+        {
           "version": "1.6.5",
           "repository": "https://github.com/TixXin/fuyu",
           "commit": "938752c30f8957c1c9394f129d35e43197933f16",
@@ -18724,7 +18973,7 @@
       },
       "authorKeys": [],
       "stats": {
-        "installs": 693
+        "installs": 696
       },
       "versions": [
         {
