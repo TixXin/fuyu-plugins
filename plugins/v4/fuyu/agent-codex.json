@@ -1,0 +1,16 @@
+{
+  "name": "@fuyu/agent-codex",
+  "path": "src/fuyu/plugins/agent-codex",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+      "notes": {
+        "zh-CN": "第一版。",
+        "en": "First version."
+      }
+    }
+  ]
+}

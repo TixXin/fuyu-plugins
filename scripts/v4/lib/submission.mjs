@@ -15,12 +15,17 @@ const COMMIT = /^[0-9a-f]{40}$/;
 const SPKI = Buffer.from("302a300506032b6570032100", "hex");
 const PLUGIN_KEYS = new Set(["name", "path", "authorKeys", "versions"]);
 const VERSION_KEYS = new Set(["version", "runtime", "repository", "commit", "authorSignature", "urgent"]);
+const OFFICIAL_PLUGIN_KEYS = new Set(["name", "path", "versions"]);
+const OFFICIAL_VERSION_KEYS = new Set(["version", "runtime", "repository", "commit", "urgent", "notes"]);
 const MOST_KEYS = 5;
+
+export const OFFICIAL_REPOSITORY = "https://github.com/TixXin/fuyu";
 
 export const parseName = (name) => {
   const found = typeof name === "string" ? NAME.exec(name) : null;
   return found ? { scope: found[1], name: found[2] } : null;
 };
+export const isOfficial = (name) => parseName(name)?.scope === "fuyu";
 export const ownerOf = (repository) => REPOSITORY.exec(repository ?? "")?.[1] ?? null;
 export const fileFor = (name) => `${V4_DIR}/${parseName(name).scope}/${parseName(name).name}.json`;
 
@@ -63,16 +68,20 @@ const isWords = (value) => isObject(value) && ["zh-CN", "en"].every((locale) => 
 function versionProblems(name, line, keys) {
   if (!isObject(line)) return ['every entry of "versions" must be an object.'];
   const label = `version ${line.version}`;
+  const official = isOfficial(name);
   const errors = [];
-  for (const field of Object.keys(line)) if (!VERSION_KEYS.has(field)) errors.push(`${label}: unknown field "${field}".`);
+  for (const field of Object.keys(line)) if (!(official ? OFFICIAL_VERSION_KEYS : VERSION_KEYS).has(field)) errors.push(`${label}: unknown field "${field}".`);
   if (!VERSION.test(line.version ?? "")) errors.push(`${label}: "version" must look like 1.2.0.`);
   if (line.runtime !== "rust" && line.runtime !== "node") errors.push(`${label}: "runtime" must be "rust" or "node".`);
   const owner = ownerOf(line.repository);
-  if (!owner) errors.push(`${label}: "repository" must be https://github.com/<owner>/<repo>.`);
+  if (official) {
+    if (line.repository !== OFFICIAL_REPOSITORY) errors.push(`${label}: official plugins come from ${OFFICIAL_REPOSITORY}.`);
+    if (!isWords(line.notes)) errors.push(`${label}: "notes" must be { "zh-CN", "en" }.`);
+  } else if (!owner) errors.push(`${label}: "repository" must be https://github.com/<owner>/<repo>.`);
   else if (owner.toLowerCase() !== parseName(name).scope) errors.push(`${label}: ${name} must come from a repository of @${parseName(name).scope}, not @${owner}.`);
   if (!COMMIT.test(line.commit ?? "")) errors.push(`${label}: "commit" must be the full 40-digit commit id in lowercase.`);
   if (line.urgent !== undefined && !(isObject(line.urgent) && isWords(line.urgent.reason))) errors.push(`${label}: "urgent" must be { "reason": { "zh-CN", "en" } }.`);
-  if (errors.length === 0 && signerOf(name, line, keys) === null) {
+  if (!official && errors.length === 0 && signerOf(name, line, keys) === null) {
     errors.push(`${label}: "authorSignature" does not sign this id, version, repository, commit and runtime with one of "authorKeys" ("fuyu plugin sign" makes it).`);
   }
   return errors;
@@ -81,14 +90,15 @@ function versionProblems(name, line, keys) {
 export function submissionProblems(submission, file) {
   if (!isObject(submission)) return ["must be a JSON object."];
   const errors = [];
-  for (const field of Object.keys(submission)) if (!PLUGIN_KEYS.has(field)) errors.push(`unknown field "${field}".`);
   const { name, path: folder, authorKeys, versions } = submission;
   const parsed = parseName(name);
+  const official = isOfficial(name);
+  for (const field of Object.keys(submission)) if (!(official ? OFFICIAL_PLUGIN_KEYS : PLUGIN_KEYS).has(field)) errors.push(`unknown field "${field}".`);
   if (!parsed) return [...errors, '"name" must be @<scope>/<name> in lowercase, the scope being the GitHub owner of the repository.'];
-  if (parsed.scope === "fuyu") errors.push("@fuyu/ is reserved for official plugins.");
+  if (official && !/^src\/fuyu\/plugins\/[a-z0-9-]+$/.test(folder ?? "")) errors.push('"path" of an official plugin must be src/fuyu/plugins/<name>.');
   if (file !== undefined && file !== fileFor(name)) errors.push(`the file must be ${fileFor(name)}.`);
   if (folder !== undefined && (typeof folder !== "string" || folder.length > 200 || !FOLDER.test(folder))) errors.push('"path" must be a folder inside the repository.');
-  if (!Array.isArray(authorKeys) || authorKeys.length === 0 || authorKeys.length > MOST_KEYS || !authorKeys.every((key) => isObject(key) && rawKey(key))) {
+  if (!official && (!Array.isArray(authorKeys) || authorKeys.length === 0 || authorKeys.length > MOST_KEYS || !authorKeys.every((key) => isObject(key) && rawKey(key)))) {
     errors.push(`"authorKeys" must list 1-${MOST_KEYS} keys as "fuyu plugin keygen" prints them.`);
   }
   if (!Array.isArray(versions) || versions.length === 0) return [...errors, '"versions" must list at least one version.'];
@@ -112,7 +122,7 @@ export function compareSubmissions(before, after, { maintainer = false } = {}) {
   for (const line of after.versions ?? []) {
     const listed = old.get(line.version);
     if (!listed) added.push(line);
-    else if (["runtime", "repository", "commit", "authorSignature"].some((field) => !same(listed[field], line[field]))) {
+    else if (["runtime", "repository", "commit", "authorSignature", "notes"].some((field) => !same(listed[field], line[field]))) {
       errors.push(`version ${line.version} is already submitted and cannot change; publish a new version.`);
     }
     if (!same(listed?.urgent, line.urgent) && (listed || line.urgent) && !maintainer) errors.push(`version ${line.version}: only maintainers may mark a version urgent.`);

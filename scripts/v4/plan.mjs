@@ -6,7 +6,8 @@ import { api } from "../lib/github.mjs";
 import { confirmedMaintainers, maintainerConfirmed, ownerSubmitted } from "../v3/lib/confirm.mjs";
 import { changedFiles, fileAt } from "../v3/lib/git.mjs";
 import { isMaintainer, maintainersNow, maintainersOf } from "../v3/lib/maintainers.mjs";
-import { FILE_PATTERN, INDEX_FILE, REVOKED_FILE, V4_DIR, compareSubmissions, latestOf, ownerOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
+import { onProtectedMain } from "../v3/lib/official.mjs";
+import { FILE_PATTERN, INDEX_FILE, REVOKED_FILE, V4_DIR, compareSubmissions, isOfficial, latestOf, ownerOf, signerOf, submissionFiles, submissionProblems } from "./lib/submission.mjs";
 import { ROOT, TOOLS_FILE, checkToolsPin, toolsPin } from "./lib/tools.mjs";
 
 export async function ownsRepository(user, repository, request = api) {
@@ -34,11 +35,15 @@ const buildEntry = (submission, line, previous) => ({
   repository: line.repository,
   commit: line.commit,
   path: submission.path ?? "",
-  authorKeys: submission.authorKeys,
-  authorSignature: line.authorSignature,
+  ...(isOfficial(submission.name) ? { official: true, notes: line.notes } : { authorKeys: submission.authorKeys, authorSignature: line.authorSignature }),
   ...(line.urgent ? { urgent: line.urgent } : {}),
   previous: previous ? { version: previous.version, repository: previous.repository, commit: previous.commit, path: submission.path ?? "" } : null,
 });
+
+async function unvouched(line, request) {
+  const onMain = await onProtectedMain(line.commit, line.repository, { request });
+  return onMain.ok ? [] : [`version ${line.version}: ${onMain.reason}`];
+}
 
 const before = (version, lines) => latestOf(lines.filter((line) => line.version !== version));
 
@@ -65,7 +70,11 @@ export async function planPullRequest(root, { base, author, association, request
       const compared = compareSubmissions(old, now, { maintainer });
       own.push(...compared.errors);
       notes.push({ name: (now ?? old)?.name ?? file, lines: compared.notes });
-      if (now && !maintainer) {
+      const official = isOfficial((now ?? old)?.name);
+      if (official && !maintainer) own.push("only maintainers may submit official plugins.");
+      else if (now && official) {
+        for (const line of compared.added) own.push(...(await unvouched(line, request)));
+      } else if (now && !maintainer) {
         for (const repository of new Set(compared.added.map((line) => line.repository))) {
           if (!(await ownsRepository(author, repository, request))) own.push(`@${author} must own ${repository}.`);
         }
@@ -108,6 +117,12 @@ export async function planPublish(root, { request = api, repo = process.env.GITH
       const entry = known.get(line.version);
       if (entry) {
         if (entry.commit !== line.commit || entry.repository !== line.repository) errors.push(`${file}: version ${line.version} is listed from ${entry.repository}@${entry.commit}.`);
+        continue;
+      }
+      if (isOfficial(submission.name)) {
+        const problems = await unvouched(line, request);
+        if (problems.length > 0) errors.push(...problems.map((problem) => `${file}: ${problem}`));
+        else builds.push(buildEntry(submission, line, before(line.version, submission.versions)));
         continue;
       }
       const last = latestOf(plugin?.versions ?? []);
