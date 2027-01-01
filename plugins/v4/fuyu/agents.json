@@ -1,0 +1,16 @@
+{
+  "name": "@fuyu/agents",
+  "path": "src/fuyu/plugins/agents",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+      "notes": {
+        "zh-CN": "第一版：各家 AI 代理的会话、审批和提问都在岛上看、在岛上答。装它会一起装好 Claude Code、Codex 等十家的适配，没用到的不启动。想点一下跳回终端或编辑器，再装「终端和编辑器」。",
+        "en": "First version: see the sessions of your AI agents on the island and answer their approvals and questions there. It brings along the ten agents it knows, such as Claude Code and Codex; those you do not use never start. To jump back to a terminal or editor with one click, add Terminals and editors."
+      }
+    }
+  ]
+}
