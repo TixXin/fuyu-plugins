@@ -1,8 +1,686 @@
 {
   "format": 4,
-  "serial": 5,
-  "generatedAt": "2027-01-01T11:00:56.468Z",
-  "expires": "2027-01-08T11:00:56.468Z",
+  "serial": 6,
+  "generatedAt": "2027-01-01T12:45:08.717Z",
+  "expires": "2027-01-08T12:45:08.717Z",
   "revokedSerial": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "@fuyu/agent-antigravity",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-antigravity.0.1.0/agent-antigravity-0.1.0.fuyu",
+          "sha256": "f133087ae219febad52fb19e919703f0891be226d89311f9b513a8a8970b2d7c",
+          "size": 375745,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Antigravity",
+            "en": "Antigravity"
+          },
+          "summary": {
+            "zh": "在岛上看 Antigravity 会话状态，审批命令、接听提问",
+            "en": "See Antigravity sessions on the island, approve commands and catch questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3L4 20h3.5l1.8-4h5.4l1.8 4H20L12 3z\"/>\n  <path d=\"M10.4 13L12 9.2 13.6 13\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-claude",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-claude.0.1.0/agent-claude-0.1.0.fuyu",
+          "sha256": "bdfeaf444ce2d900ed617435622e39fcf9acf9a941676242d430cbd17842a95e",
+          "size": 348505,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Claude Code",
+            "en": "Claude Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Claude Code 的会话、答它的审批和提问",
+            "en": "See Claude Code sessions on the island and answer its approvals and questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M7 10l3 2.5L7 15\"/>\n  <path d=\"M13 15h4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-codex",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-codex.0.1.0/agent-codex-0.1.0.fuyu",
+          "sha256": "bfd117b4103a284a908a9b6d0dd0f864eccf6fa2910c3f54e286ac87b8cebd97",
+          "size": 331223,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Codex",
+            "en": "Codex"
+          },
+          "summary": {
+            "zh": "在岛上看 Codex 的会话、答它的审批",
+            "en": "See Codex sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9.5 9L7 12l2.5 3\"/>\n  <path d=\"M14.5 9l2.5 3-2.5 3\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-copilot",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-copilot.0.1.0/agent-copilot-0.1.0.fuyu",
+          "sha256": "dc80e0e2b02bdd953e6e53aacc09a74d2d93f68b5d835fa3b05bcbdcef9f44c9",
+          "size": 330872,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Copilot CLI",
+            "en": "Copilot CLI"
+          },
+          "summary": {
+            "zh": "在岛上看 Copilot CLI 的会话、答它的审批",
+            "en": "See Copilot CLI sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"8\" width=\"18\" height=\"11\" rx=\"5\"/>\n  <path d=\"M7 8c0-2.5 1.5-4 5-4s5 1.5 5 4\"/>\n  <path d=\"M9.5 12.5v2\"/>\n  <path d=\"M14.5 12.5v2\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-cursor",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-cursor.0.1.0/agent-cursor-0.1.0.fuyu",
+          "sha256": "a3f1d60221379ad45f8b9770af579fb7493df9573c14cf931149445f7bc31d40",
+          "size": 334026,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Cursor",
+            "en": "Cursor"
+          },
+          "summary": {
+            "zh": "在岛上看 Cursor 里代理会话的状态",
+            "en": "See the state of Cursor agent sessions on the island"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/>\n  <path d=\"M4 7.5l8 4.5 8-4.5\"/>\n  <path d=\"M12 12v9\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-droid",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-droid.0.1.0/agent-droid-0.1.0.fuyu",
+          "sha256": "f09ae9ac81fc63faea148d70ed642d859ad8c51c71a99c564c8cc1fd8c57badc",
+          "size": 330610,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Droid",
+            "en": "Droid"
+          },
+          "summary": {
+            "zh": "在岛上看 Droid 的会话、答它的审批",
+            "en": "See Droid sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9.5 8.5v7h1.5a3.5 3.5 0 0 0 0-7z\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-grok",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-grok.0.1.0/agent-grok-0.1.0.fuyu",
+          "sha256": "29c489d7f45fe8d54e64f6aae6dee266d4f1a458418105c8066568c6dcf0fa37",
+          "size": 330101,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Grok CLI",
+            "en": "Grok CLI"
+          },
+          "summary": {
+            "zh": "在岛上看 Grok CLI 的会话，做完、出错、等你时提醒",
+            "en": "See Grok CLI sessions on the island, with notices when one is done, fails or waits for you"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"7\"/>\n  <path d=\"M5 19L19 5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-history",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-history.0.1.0/agent-history-0.1.0.fuyu",
+          "sha256": "6a997f29671f691c15c9c13941728dabef8e1d3cc09a948ed52d18ffe02c4376",
+          "size": 242431,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "会话历史",
+            "en": "Session history"
+          },
+          "summary": {
+            "zh": "记下岛上看到过的 AI 代理会话，按天回看几天前的会话，可搜索、可跳转",
+            "en": "Browse the AI agent sessions of past days, recorded from the session list the island already has"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/></svg>",
+          "categories": [
+            "productivity",
+            "developer"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-kimi",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-kimi.0.1.0/agent-kimi-0.1.0.fuyu",
+          "sha256": "d79909cf6a42ffb0d4da5935db76ec20d5c7bb06eedb228ac2fdca6cc9717016",
+          "size": 337905,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Kimi Code",
+            "en": "Kimi Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Kimi Code 的会话，做完、出错、等你时提醒",
+            "en": "See Kimi Code sessions on the island, with notices when one is done, fails or waits for you"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9 8.5v7\"/>\n  <path d=\"M15 8.5L9.5 12l5.5 3.5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-notices",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "audio/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "timer/v1",
+            "windows/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-notices.0.1.0/agent-notices-0.1.0.fuyu",
+          "sha256": "3c306cf286ac62290fb3d11c954a7fcdd5daad750716e408c369d0cc58226fa4",
+          "size": 341814,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "会话提醒",
+            "en": "Agent notices"
+          },
+          "summary": {
+            "zh": "AI 会话做完、出错或等你确认和回答时，在岛上弹提醒、出声，也能回看刚收起的提醒",
+            "en": "Banners, sounds and a recent list when an AI session finishes, fails or waits for your approval or answer"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/></svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-opencode",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-opencode.0.1.0/agent-opencode-0.1.0.fuyu",
+          "sha256": "c7a5f222be1310f5bdc5f46f14432896752a161a698b01ef999d2810c05bf27e",
+          "size": 288679,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "opencode、MiMo Code",
+            "en": "opencode, MiMo Code"
+          },
+          "summary": {
+            "zh": "在岛上看 opencode 和 MiMo Code 的会话、答它们的审批和提问",
+            "en": "See opencode and MiMo Code sessions on the island and answer their approvals and questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"2.6\"/>\n  <path d=\"M17.5 10a2.8 2.8 0 1 0 0 4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agent-qoder",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-qoder.0.1.0/agent-qoder-0.1.0.fuyu",
+          "sha256": "9ad415bde428c1479842871a56e007df96a7cb101199a8918abb66f9a7916b9e",
+          "size": 335778,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "Qoder、CodeBuddy、Qwen Code",
+            "en": "Qoder, CodeBuddy, Qwen Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Qoder、CodeBuddy、Qwen Code 的会话、答它们的审批",
+            "en": "See Qoder, CodeBuddy and Qwen Code sessions on the island and answer their approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <circle cx=\"12\" cy=\"11.5\" r=\"3.5\"/>\n  <path d=\"M13 13l3.5 3.5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版。",
+            "en": "First version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/agents",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "clipboard/v1",
+            "commands/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "process/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "widget/v2",
+            "windows/v1"
+          ],
+          "provides": [
+            "agents.approvals/v1",
+            "agents.control/v1",
+            "agents.harness/v1",
+            "agents.transcript/v1",
+            "agents/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agents.0.1.0/agents-0.1.0.fuyu",
+          "sha256": "a999d6bd96e15fd65fb129cf2752a92f82f6297360147e09b76ca125000cb20b",
+          "size": 473797,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "AI 会话",
+            "en": "AI sessions"
+          },
+          "summary": {
+            "zh": "各家 AI 代理的会话、审批和提问都在这里，点一下跳回它的窗口",
+            "en": "The sessions, approvals and questions of every AI agent in one place, one click back to each"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <rect x=\"4\" y=\"14\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <path d=\"M8 7h.01\"/>\n  <path d=\"M8 17h.01\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版：各家 AI 代理的会话、审批和提问都在岛上看、在岛上答。装它会一起装好 Claude Code、Codex 等十家的适配，没用到的不启动。想点一下跳回终端或编辑器，再装「终端和编辑器」。",
+            "en": "First version: see the sessions of your AI agents on the island and answer their approvals and questions there. It brings along the ten agents it knows, such as Claude Code and Codex; those you do not use never start. To jump back to a terminal or editor with one click, add Terminals and editors."
+          }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/terminals",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "684bb5bb800b62bd8d645a82f1f1a2a454e02904",
+          "needs": [
+            "fs/v1",
+            "net/v1",
+            "process/v1",
+            "shell-integration/v1",
+            "windows/v1"
+          ],
+          "provides": [
+            "terminals/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.terminals.0.1.0/terminals-0.1.0.fuyu",
+          "sha256": "cacdc6bc9c3861f787298d7a0993b7ad4e41ebc712b546f8f42750600e135ba2",
+          "size": 281744,
+          "changesData": false,
+          "publishedAt": "2027-01-01T12:45:08.717Z",
+          "urgent": false,
+          "title": {
+            "zh": "终端和编辑器",
+            "en": "Terminals and editors"
+          },
+          "summary": {
+            "zh": "点 AI 会话就跳到它所在的终端标签、编辑器窗口",
+            "en": "Jump from an AI session to its terminal tab or editor window"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M8 9l3 3-3 3\"/>\n  <path d=\"M13 9h3v3\"/>\n  <path d=\"M16 9l-4 4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一版：点 AI 会话就跳到它所在的终端标签或编辑器窗口。",
+            "en": "First version: click an AI session to jump to its terminal tab or editor window."
+          }
+        }
+      ]
+    }
+  ]
 }
