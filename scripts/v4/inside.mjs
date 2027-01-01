@@ -34,8 +34,9 @@ function patchSdk() {
 }
 
 if (phase === "fetch" && runtime === "rust") {
-  patchSdk();
-  run("cargo", ["fetch", "--manifest-path", path.join(plugin, "Cargo.toml")]);
+  if (process.env.FUYU_OFFICIAL) mkdirSync(process.env.CARGO_HOME, { recursive: true });
+  else patchSdk();
+  run("cargo", ["fetch", ...(process.env.FUYU_OFFICIAL ? ["--locked"] : []), "--manifest-path", path.join(plugin, "Cargo.toml")]);
 } else if (phase === "fetch") {
   run("npm", ["ci", "--prefix", plugin, "--ignore-scripts", "--no-audit", "--no-fund", "--registry=https://registry.npmjs.org/"]);
   const installed = path.join(plugin, "node_modules", "@fuyu", "plugin");

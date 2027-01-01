@@ -28,6 +28,7 @@ function inContainer(work, phase, entry, folder) {
       "run", "--rm", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--pids-limit", "4096", "--memory", "6g",
       ...(phase === "build" ? ["--network", "none"] : []),
       ...user,
+      ...(entry.official ? ["-e", "FUYU_OFFICIAL=1"] : []),
       "-e", "HOME=/work/home", "-e", "CARGO_HOME=/work/cargo",
       "-v", `${work}:/work`, "-v", `${path.join(ROOT, "scripts/v4/inside.mjs")}:/inside.mjs:ro`, "-w", "/work",
       IMAGE, "node", "/inside.mjs", phase, entry.runtime, path.posix.join("/work/src", folder),

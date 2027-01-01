@@ -50,25 +50,31 @@ export async function assemble({ plan, builds, old, revoked, indexKey, repo, out
       const manifest = checkBuilt(entry, folder, parseToml);
       const one = packed(folder, indexKey);
       const tag = tagOf(entry);
+      const words = entry.urgent?.reason ?? entry.notes;
       const release = {
         ...releaseOf(one, {
           packagesUrl: `https://github.com/${repo}/releases/download/${tag}`,
           commit: entry.commit,
           now,
-          about: { systems: manifest.systems ?? [], urgent: Boolean(entry.urgent), ...(entry.urgent ? { notes: { zh: entry.urgent.reason["zh-CN"], en: entry.urgent.reason.en } } : {}) },
+          about: { systems: manifest.systems ?? [], urgent: Boolean(entry.urgent), ...(words ? { notes: { zh: words["zh-CN"], en: words.en } } : {}) },
         }),
         repository: entry.repository,
-        authorSignature: entry.authorSignature,
+        ...(entry.official ? {} : { authorSignature: entry.authorSignature }),
       };
       const mine = plugins.find((plugin) => plugin.id === entry.name);
       if (mine?.versions.some((version) => version.version === entry.version)) continue;
       const versions = [release, ...(mine?.versions ?? [])].sort((left, right) => compareVersions(right.version, left.version)).slice(0, KEPT);
-      const listing = { id: entry.name, publisher: { github: ownerOf(entry.repository), official: false }, authorKeys: entry.authorKeys, versions };
+      const publisher = { github: ownerOf(entry.repository), official: Boolean(entry.official) };
+      const listing = { id: entry.name, publisher, ...(entry.official ? {} : { authorKeys: entry.authorKeys }), versions };
       plugins = [...plugins.filter((plugin) => plugin.id !== entry.name), listing].sort((left, right) => (left.id < right.id ? -1 : 1));
-      const file = path.basename(new URL(release.url).pathname);
       mkdirSync(path.join(out, "packages", tag), { recursive: true });
-      writeFileSync(path.join(out, "packages", tag, file), one.bytes);
-      packages.push({ tag, file, sha256: release.sha256, title: `${entry.name} ${entry.version}` });
+      const keep = ({ url, sha256 }, bytes) => {
+        const file = path.basename(new URL(url).pathname);
+        writeFileSync(path.join(out, "packages", tag, file), bytes);
+        packages.push({ tag, file, sha256, title: `${entry.name} ${entry.version}` });
+      };
+      keep(release, one.bytes);
+      (release.pictures ?? []).forEach((picture, at) => keep(picture, one.pictures[at].data));
     } catch (error) {
       failed.push(`${entry.name} ${entry.version}: ${error.message}`);
     }
@@ -128,7 +134,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const repo = process.env.GITHUB_REPOSITORY;
   if (positionals[0] === "sign" && values.plan && values.builds && values.out && repo) {
     const made = await signAll({ plan: readJson(values.plan), builds: values.builds, out: values.out, repo, ephemeral: values.ephemeral });
-    for (const item of made.packages) console.log(`listed ${item.title}`);
+    for (const item of made.packages) console.log(`listed ${item.title}: ${item.file}`);
     for (const line of made.failed) console.error(`not listed: ${line}`);
     console.log(`index ${made.index.serial}, expires ${made.index.expires}`);
   } else if (positionals[0] === "upload" && values.out && values.target && repo) {
