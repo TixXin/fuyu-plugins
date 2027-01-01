@@ -1,8 +1,8 @@
 {
   "format": 4,
-  "serial": 6,
-  "generatedAt": "2027-01-01T12:45:08.717Z",
-  "expires": "2027-01-08T12:45:08.717Z",
+  "serial": 7,
+  "generatedAt": "2027-01-01T13:57:38.142Z",
+  "expires": "2027-01-08T13:57:38.142Z",
   "revokedSerial": 1,
   "plugins": [
     {
@@ -12,6 +12,45 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-antigravity.0.1.1/agent-antigravity-0.1.1.fuyu",
+          "sha256": "3455b8f277f08c7ad62539ef0bcf705604649c3be44f03fdc38638d7ebb8b352",
+          "size": 375712,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Antigravity",
+            "en": "Antigravity"
+          },
+          "summary": {
+            "zh": "在岛上看 Antigravity 会话状态，审批命令、接听提问",
+            "en": "See Antigravity sessions on the island, approve commands and catch questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3L4 20h3.5l1.8-4h5.4l1.8 4H20L12 3z\"/>\n  <path d=\"M10.4 13L12 9.2 13.6 13\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
@@ -61,6 +100,44 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-claude.0.1.1/agent-claude-0.1.1.fuyu",
+          "sha256": "18f81927009beda67d0dbf071e0dff5a06cc12b5d3b690ea631a81f46c259ff3",
+          "size": 356407,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Claude Code",
+            "en": "Claude Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Claude Code 的会话、答它的审批和提问",
+            "en": "See Claude Code sessions on the island and answer its approvals and questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M7 10l3 2.5L7 15\"/>\n  <path d=\"M13 15h4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "会话摘要改用 Claude 自己写的小结或问题；子代理显示自己的名字，做完就收起；很久没动静的会话标成「可能停了」。",
+            "en": "Sessions are summed up in Claude's own closing words or question. Subagents carry their own names and fold when done. A session that went quiet long ago is marked as possibly stopped."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -107,6 +184,44 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-codex.0.1.1/agent-codex-0.1.1.fuyu",
+          "sha256": "10f5cad2826f70dea5a11671dd5a81a6e38382ed5a2447737e48262074d40301",
+          "size": 336969,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Codex",
+            "en": "Codex"
+          },
+          "summary": {
+            "zh": "在岛上看 Codex 的会话、答它的审批",
+            "en": "See Codex sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9.5 9L7 12l2.5 3\"/>\n  <path d=\"M14.5 9l2.5 3-2.5 3\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
@@ -155,6 +270,43 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-copilot.0.1.1/agent-copilot-0.1.1.fuyu",
+          "sha256": "16c4e15210634eb15997b77d352a00c050244b6c690d61ea18e7fbe25ab3337c",
+          "size": 336674,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Copilot CLI",
+            "en": "Copilot CLI"
+          },
+          "summary": {
+            "zh": "在岛上看 Copilot CLI 的会话、答它的审批",
+            "en": "See Copilot CLI sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"8\" width=\"18\" height=\"11\" rx=\"5\"/>\n  <path d=\"M7 8c0-2.5 1.5-4 5-4s5 1.5 5 4\"/>\n  <path d=\"M9.5 12.5v2\"/>\n  <path d=\"M14.5 12.5v2\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -200,6 +352,43 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-cursor.0.1.1/agent-cursor-0.1.1.fuyu",
+          "sha256": "13a12d2f687b54ec219d7c1b1a63024c6442735f257d4b83a405ce24d13656bb",
+          "size": 339531,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Cursor",
+            "en": "Cursor"
+          },
+          "summary": {
+            "zh": "在岛上看 Cursor 里代理会话的状态",
+            "en": "See the state of Cursor agent sessions on the island"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/>\n  <path d=\"M4 7.5l8 4.5 8-4.5\"/>\n  <path d=\"M12 12v9\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
@@ -247,6 +436,43 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-droid.0.1.1/agent-droid-0.1.1.fuyu",
+          "sha256": "e1a073a16696ed24ab82d29506342ec920ec355323b47cebaa5c87a44f6248b7",
+          "size": 336517,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Droid",
+            "en": "Droid"
+          },
+          "summary": {
+            "zh": "在岛上看 Droid 的会话、答它的审批",
+            "en": "See Droid sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9.5 8.5v7h1.5a3.5 3.5 0 0 0 0-7z\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -292,6 +518,43 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-grok.0.1.1/agent-grok-0.1.1.fuyu",
+          "sha256": "364a1276e1ed0344f36bf16bf8a4648ca9e0c39196cc10ecb07e91bd407d5941",
+          "size": 336098,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Grok CLI",
+            "en": "Grok CLI"
+          },
+          "summary": {
+            "zh": "在岛上看 Grok CLI 的会话，做完、出错、等你时提醒",
+            "en": "See Grok CLI sessions on the island, with notices when one is done, fails or waits for you"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"7\"/>\n  <path d=\"M5 19L19 5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
@@ -387,6 +650,43 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-kimi.0.1.1/agent-kimi-0.1.1.fuyu",
+          "sha256": "7725c1d84946c00ce6bb62fba11cfc98b58104ff7dfc17d63a35c7f11fe2d0d5",
+          "size": 343426,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Kimi Code",
+            "en": "Kimi Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Kimi Code 的会话，做完、出错、等你时提醒",
+            "en": "See Kimi Code sessions on the island, with notices when one is done, fails or waits for you"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9 8.5v7\"/>\n  <path d=\"M15 8.5L9.5 12l5.5 3.5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
@@ -487,6 +787,43 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-opencode.0.1.1/agent-opencode-0.1.1.fuyu",
+          "sha256": "0889d22e23ffef8d4fe080dea2f29e142ddeb2a3d401ae3d16f953a00044a84b",
+          "size": 296425,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "opencode、MiMo Code",
+            "en": "opencode, MiMo Code"
+          },
+          "summary": {
+            "zh": "在岛上看 opencode 和 MiMo Code 的会话、答它们的审批和提问",
+            "en": "See opencode and MiMo Code sessions on the island and answer their approvals and questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <circle cx=\"9\" cy=\"12\" r=\"2.6\"/>\n  <path d=\"M17.5 10a2.8 2.8 0 1 0 0 4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -533,6 +870,43 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "fs/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-qoder.0.1.1/agent-qoder-0.1.1.fuyu",
+          "sha256": "4410d679f021db02f179d6bae83f744a8dc54fe83b0863de7bb1f05107ca1c26",
+          "size": 340899,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "Qoder、CodeBuddy、Qwen Code",
+            "en": "Qoder, CodeBuddy, Qwen Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Qoder、CodeBuddy、Qwen Code 的会话、答它们的审批",
+            "en": "See Qoder, CodeBuddy and Qwen Code sessions on the island and answer their approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <circle cx=\"12\" cy=\"11.5\" r=\"3.5\"/>\n  <path d=\"M13 13l3.5 3.5\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "浮屿没在听时漏掉的变化会补上：很久没动静的会话标成「可能停了」，不再一直显示进行中。",
+            "en": "Catches up on what was missed while Fuyu was not listening: a session that went quiet long ago is marked as possibly stopped and no longer shows as working."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -578,6 +952,59 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+          "needs": [
+            "clipboard/v1",
+            "commands/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "process/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "widget/v2",
+            "windows/v1"
+          ],
+          "provides": [
+            "agents.approvals/v1",
+            "agents.control/v1",
+            "agents.harness/v1",
+            "agents.transcript/v1",
+            "agents/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agents.0.1.1/agents-0.1.1.fuyu",
+          "sha256": "1041804454500e359be3dcda67f3a2d3f77f9a99f88b5ed50bb409be7a6ae9e4",
+          "size": 446331,
+          "changesData": false,
+          "publishedAt": "2027-01-01T13:57:38.142Z",
+          "urgent": false,
+          "title": {
+            "zh": "AI 会话",
+            "en": "AI sessions"
+          },
+          "summary": {
+            "zh": "各家 AI 代理的会话、审批和提问都在这里，点一下跳回它的窗口",
+            "en": "The sessions, approvals and questions of every AI agent in one place, one click back to each"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <rect x=\"4\" y=\"14\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <path d=\"M8 7h.01\"/>\n  <path d=\"M8 17h.01\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "会话列表重排：子代理收进所属的会话，等你的直接写出问题，做完的按时间排；新增紧凑视图和「归档已完成的」。命令和工具名写成看得懂的话。",
+            "en": "A tidier session list: subagents fold into their session, those waiting for you show the question itself, finished ones are sorted by time. Adds a compact view and archiving all finished sessions at once. Commands and tools are told in plain words."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
