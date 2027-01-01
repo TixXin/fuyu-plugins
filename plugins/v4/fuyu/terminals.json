@@ -11,6 +11,16 @@
         "zh-CN": "第一版：点 AI 会话就跳到它所在的终端标签或编辑器窗口。",
         "en": "First version: click an AI session to jump to its terminal tab or editor window."
       }
+    },
+    {
+      "version": "0.1.1",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "e15c6473b9d96c74c3c66c9fabbfba4083d392cd",
+      "notes": {
+        "zh-CN": "成为「AI 会话」的子插件，跟着它一起装、一起开关。",
+        "en": "Now a part of AI sessions: installed with it, and on only while it is on."
+      }
     }
   ]
 }

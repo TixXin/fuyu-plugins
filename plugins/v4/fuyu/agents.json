@@ -21,6 +21,16 @@
         "zh-CN": "会话列表重排：子代理收进所属的会话，等你的直接写出问题，做完的按时间排；新增紧凑视图和「归档已完成的」。命令和工具名写成看得懂的话。",
         "en": "A tidier session list: subagents fold into their session, those waiting for you show the question itself, finished ones are sorted by time. Adds a compact view and archiving all finished sessions at once. Commands and tools are told in plain words."
       }
+    },
+    {
+      "version": "0.1.2",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "e15c6473b9d96c74c3c66c9fabbfba4083d392cd",
+      "notes": {
+        "zh-CN": "装「AI 会话」时会一起装上「终端和编辑器」，点会话就能跳回它的窗口。",
+        "en": "Installing AI sessions now brings Terminals and editors along, so a click on a session takes you back to its window."
+      }
     }
   ]
 }
