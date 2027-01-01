@@ -45,7 +45,7 @@ if (phase === "fetch" && runtime === "rust") {
 } else if (phase === "build") {
   const folder = path.join(work, "out", "package");
   run(cli, ["plugin", "build", plugin, "--target-dir", path.join(work, "target"), "--out", folder], { CARGO_NET_OFFLINE: "true" });
-  run(cli, ["plugin", "pack", folder, "--out", path.join(work, "out", "check.fuyu")]);
+  if (!process.env.FUYU_OFFICIAL) run(cli, ["plugin", "pack", folder, "--out", path.join(work, "out", "check.fuyu")]);
 } else {
   console.error("Usage: node inside.mjs fetch|build rust|node <plugin folder>");
   process.exit(2);
