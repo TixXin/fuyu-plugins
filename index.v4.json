@@ -1,8 +1,8 @@
 {
   "format": 4,
-  "serial": 7,
-  "generatedAt": "2027-01-01T13:57:38.142Z",
-  "expires": "2027-01-08T13:57:38.142Z",
+  "serial": 8,
+  "generatedAt": "2027-01-01T14:51:19.576Z",
+  "expires": "2027-01-08T14:51:19.576Z",
   "revokedSerial": 1,
   "plugins": [
     {
@@ -12,6 +12,52 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.2",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "e15c6473b9d96c74c3c66c9fabbfba4083d392cd",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "betterWith": [
+            {
+              "service": "ai/v1",
+              "zh": "自动放过低风险的命令，少问你几次",
+              "en": "Let low-risk commands pass so that it asks less"
+            }
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-antigravity.0.1.2/agent-antigravity-0.1.2.fuyu",
+          "sha256": "4123d42b5b9957d97721d126d0643af6f1f42b6775ac50c8ce7ca81bf8fb0d1c",
+          "size": 375831,
+          "changesData": false,
+          "publishedAt": "2027-01-01T14:51:19.576Z",
+          "urgent": false,
+          "title": {
+            "zh": "Antigravity",
+            "en": "Antigravity"
+          },
+          "summary": {
+            "zh": "在岛上看 Antigravity 会话状态，审批命令、接听提问",
+            "en": "See Antigravity sessions on the island, approve commands and catch questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3L4 20h3.5l1.8-4h5.4l1.8 4H20L12 3z\"/>\n  <path d=\"M10.4 13L12 9.2 13.6 13\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "写明和「AI 服务」配合能做什么：自动放过低风险的命令，少问你几次。",
+            "en": "Says what AI services add to it: low-risk commands pass by themselves, so it asks less."
+          }
+        },
         {
           "version": "0.1.1",
           "runtime": "rust",
@@ -953,6 +999,74 @@
       },
       "versions": [
         {
+          "version": "0.1.2",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "e15c6473b9d96c74c3c66c9fabbfba4083d392cd",
+          "needs": [
+            "clipboard/v1",
+            "commands/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "process/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "widget/v2",
+            "windows/v1"
+          ],
+          "parts": [
+            "@fuyu/agent-notices",
+            "@fuyu/agent-history",
+            "@fuyu/terminals",
+            "@fuyu/agent-claude",
+            "@fuyu/agent-codex",
+            "@fuyu/agent-antigravity",
+            "@fuyu/agent-copilot",
+            "@fuyu/agent-cursor",
+            "@fuyu/agent-droid",
+            "@fuyu/agent-grok",
+            "@fuyu/agent-kimi",
+            "@fuyu/agent-opencode",
+            "@fuyu/agent-qoder"
+          ],
+          "provides": [
+            "agents.approvals/v1",
+            "agents.control/v1",
+            "agents.harness/v1",
+            "agents.transcript/v1",
+            "agents/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agents.0.1.2/agents-0.1.2.fuyu",
+          "sha256": "462485b9418a8bf6a5491f54fad5d06bc24561c341f5b97318fc587382851e40",
+          "size": 446443,
+          "changesData": false,
+          "publishedAt": "2027-01-01T14:51:19.576Z",
+          "urgent": false,
+          "title": {
+            "zh": "AI 会话",
+            "en": "AI sessions"
+          },
+          "summary": {
+            "zh": "各家 AI 代理的会话、审批和提问都在这里，点一下跳回它的窗口",
+            "en": "The sessions, approvals and questions of every AI agent in one place, one click back to each"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <rect x=\"4\" y=\"14\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <path d=\"M8 7h.01\"/>\n  <path d=\"M8 17h.01\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "装「AI 会话」时会一起装上「终端和编辑器」，点会话就能跳回它的窗口。",
+            "en": "Installing AI sessions now brings Terminals and editors along, so a click on a session takes you back to its window."
+          }
+        },
+        {
           "version": "0.1.1",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -1067,6 +1181,47 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "e15c6473b9d96c74c3c66c9fabbfba4083d392cd",
+          "needs": [
+            "fs/v1",
+            "net/v1",
+            "process/v1",
+            "shell-integration/v1",
+            "windows/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [
+            "terminals/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.terminals.0.1.1/terminals-0.1.1.fuyu",
+          "sha256": "676ee381d4ceb3032d6e3914996a2bdb6bd19cd9572f6f6c85ab8059e841c920",
+          "size": 281745,
+          "changesData": false,
+          "publishedAt": "2027-01-01T14:51:19.576Z",
+          "urgent": false,
+          "title": {
+            "zh": "终端和编辑器",
+            "en": "Terminals and editors"
+          },
+          "summary": {
+            "zh": "点 AI 会话就跳到它所在的终端标签、编辑器窗口",
+            "en": "Jump from an AI session to its terminal tab or editor window"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M8 9l3 3-3 3\"/>\n  <path d=\"M13 9h3v3\"/>\n  <path d=\"M16 9l-4 4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "成为「AI 会话」的子插件，跟着它一起装、一起开关。",
+            "en": "Now a part of AI sessions: installed with it, and on only while it is on."
+          }
+        },
         {
           "version": "0.1.0",
           "runtime": "rust",
