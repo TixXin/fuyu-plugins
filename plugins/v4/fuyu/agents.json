@@ -11,6 +11,16 @@
         "zh-CN": "第一版：各家 AI 代理的会话、审批和提问都在岛上看、在岛上答。装它会一起装好 Claude Code、Codex 等十家的适配，没用到的不启动。想点一下跳回终端或编辑器，再装「终端和编辑器」。",
         "en": "First version: see the sessions of your AI agents on the island and answer their approvals and questions there. It brings along the ten agents it knows, such as Claude Code and Codex; those you do not use never start. To jump back to a terminal or editor with one click, add Terminals and editors."
       }
+    },
+    {
+      "version": "0.1.1",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+      "notes": {
+        "zh-CN": "会话列表重排：子代理收进所属的会话，等你的直接写出问题，做完的按时间排；新增紧凑视图和「归档已完成的」。命令和工具名写成看得懂的话。",
+        "en": "A tidier session list: subagents fold into their session, those waiting for you show the question itself, finished ones are sorted by time. Adds a compact view and archiving all finished sessions at once. Commands and tools are told in plain words."
+      }
     }
   ]
 }

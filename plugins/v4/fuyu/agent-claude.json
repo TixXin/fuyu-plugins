@@ -11,6 +11,16 @@
         "zh-CN": "第一版。",
         "en": "First version."
       }
+    },
+    {
+      "version": "0.1.1",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "9f59f5f72789b5931bb802713f9f21bfd338cb95",
+      "notes": {
+        "zh-CN": "会话摘要改用 Claude 自己写的小结或问题；子代理显示自己的名字，做完就收起；很久没动静的会话标成「可能停了」。",
+        "en": "Sessions are summed up in Claude's own closing words or question. Subagents carry their own names and fold when done. A session that went quiet long ago is marked as possibly stopped."
+      }
     }
   ]
 }
