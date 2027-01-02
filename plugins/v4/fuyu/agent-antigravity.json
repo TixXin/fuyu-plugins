@@ -41,6 +41,16 @@
         "zh-CN": "会话会显示每秒生成多少 token。标题会跳过「你的角色」这类开头，直接显示要做的事。",
         "en": "Sessions show how many tokens a second they write. Titles skip openings like \"Your role\" and say what was asked."
       }
+    },
+    {
+      "version": "0.1.4",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+      "notes": {
+        "zh-CN": "会话中途被关掉后不再一直显示「工作中」；计时从这一轮开始算起。",
+        "en": "A session that was cut off no longer shows as working forever, and its time counts from the start of the turn."
+      }
     }
   ]
 }

@@ -11,6 +11,16 @@
         "zh-CN": "第一版。",
         "en": "First version."
       }
+    },
+    {
+      "version": "0.1.1",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+      "notes": {
+        "zh-CN": "「最近提醒」不再过一会儿就清空，插件闲置、更新和浮屿重启后都还在。",
+        "en": "Recent notices no longer vanish after a while; they stay through idling, updates and restarts of Fuyu."
+      }
     }
   ]
 }
