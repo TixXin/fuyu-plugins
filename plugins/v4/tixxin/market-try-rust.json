@@ -1,0 +1,21 @@
+{
+  "authorKeys": [
+    {
+      "keyId": "30759f8a88ee17f4",
+      "publicKey": "zMI/aRK312wOb1kAj30SaEwDaCcCXMuZGqN29Hoipeg="
+    }
+  ],
+  "name": "@tixxin/market-try-rust",
+  "versions": [
+    {
+      "authorSignature": {
+        "keyId": "30759f8a88ee17f4",
+        "signature": "EdPHnhBxNd1LCPF/aLij4lRHBw8K3tT8HwbQBUk9vtA1emDfuTKw/bQo12VnHfwbcxGzf9vB+JblGW305DhlDg=="
+      },
+      "commit": "45f45247da7efee3a01f66db850713226860c6a1",
+      "repository": "https://github.com/TixXin/market-try-rust",
+      "runtime": "rust",
+      "version": "0.1.0"
+    }
+  ]
+}
