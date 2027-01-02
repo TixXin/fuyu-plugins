@@ -1,0 +1,16 @@
+{
+  "name": "@fuyu/todos",
+  "path": "src/fuyu/plugins/todos",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+      "notes": {
+        "zh-CN": "第一次上架。",
+        "en": "First release."
+      }
+    }
+  ]
+}
