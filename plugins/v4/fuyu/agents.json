@@ -41,6 +41,16 @@
         "zh-CN": "已完成的会话和工作中的一样显示模型、时间、速度、上下文和内容。速度加了图标，图标和文字对齐。重名的会话前面会带上文件夹名。",
         "en": "Finished sessions show model, time, speed, context and reply like running ones. Speed has an icon, and icons line up with the text. Sessions with the same title start with their folder name."
       }
+    },
+    {
+      "version": "0.1.4",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+      "notes": {
+        "zh-CN": "按状态排序时，已完成的会话不再插到还在工作的前面。",
+        "en": "Sorted by status, finished sessions no longer appear above ones still working."
+      }
     }
   ]
 }
