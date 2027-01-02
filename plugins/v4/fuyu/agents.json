@@ -31,6 +31,16 @@
         "zh-CN": "装「AI 会话」时会一起装上「终端和编辑器」，点会话就能跳回它的窗口。",
         "en": "Installing AI sessions now brings Terminals and editors along, so a click on a session takes you back to its window."
       }
+    },
+    {
+      "version": "0.1.3",
+      "runtime": "rust",
+      "repository": "https://github.com/TixXin/fuyu",
+      "commit": "2076136b7bd71b627abe17b8b083ffa2ec743d99",
+      "notes": {
+        "zh-CN": "已完成的会话和工作中的一样显示模型、时间、速度、上下文和内容。速度加了图标，图标和文字对齐。重名的会话前面会带上文件夹名。",
+        "en": "Finished sessions show model, time, speed, context and reply like running ones. Speed has an icon, and icons line up with the text. Sessions with the same title start with their folder name."
+      }
     }
   ]
 }
