@@ -1,8 +1,8 @@
 {
   "format": 4,
-  "serial": 9,
-  "generatedAt": "2027-01-02T10:20:16.256Z",
-  "expires": "2027-01-09T10:20:16.256Z",
+  "serial": 10,
+  "generatedAt": "2027-01-02T13:14:33.571Z",
+  "expires": "2027-01-09T13:14:33.571Z",
   "revokedSerial": 1,
   "plugins": [
     {
