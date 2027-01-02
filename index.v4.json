@@ -1,8 +1,8 @@
 {
   "format": 4,
-  "serial": 13,
-  "generatedAt": "2027-01-02T16:23:44.592Z",
-  "expires": "2027-01-09T16:23:44.592Z",
+  "serial": 14,
+  "generatedAt": "2027-01-02T16:32:27.492Z",
+  "expires": "2027-01-09T16:32:27.492Z",
   "revokedSerial": 1,
   "plugins": [
     {
@@ -1858,6 +1858,225 @@
       ]
     },
     {
+      "id": "@fuyu/calculator",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "clipboard/v1",
+            "fs/v1",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "net/v1",
+            "timer/v1"
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.calculator.0.1.0/calculator-0.1.0.fuyu",
+          "sha256": "34c789ae5996bc17cb8aada36726a0543cfed0e83cf2bcbaff6b75c024909a39",
+          "size": 315189,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "全能计算器",
+            "en": "Calculator"
+          },
+          "summary": {
+            "zh": "岛上的全能计算器：算式、汇率、单位换算、日期、进制、大写数字、个税、房贷、亲戚称呼和 BMI",
+            "en": "Expressions, exchange rates, units, dates, number bases, income tax, mortgages, kinship terms and BMI"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/></svg>",
+          "categories": [
+            "utilities",
+            "productivity"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.calculator.0.1.0/calculator-0.1.0-1.png",
+              "sha256": "d00d053f0fc8fba024783b224372b822f099c7be504e920faf1c1b4e3f0cc4e8",
+              "size": 210828,
+              "width": 1200,
+              "height": 644
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.calculator.0.1.0/calculator-0.1.0-2.png",
+              "sha256": "9223a35a0c08061eaa891d3beb17c9be6bdea6ede91bc7baeee7ca703391b86a",
+              "size": 185385,
+              "width": 1200,
+              "height": 644
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/countdown",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "db/v1",
+            "fs/v1",
+            "image/v1",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "settings.page/v2",
+            "timer/v1",
+            "widget/v2"
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.countdown.0.1.0/countdown-0.1.0.fuyu",
+          "sha256": "8257e9dcc7d8ec00b59605b2f1d8a071837cf9cdc7e3bbb69a0a6186d714e6cf",
+          "size": 263402,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "倒数日",
+            "en": "Day counter"
+          },
+          "summary": {
+            "zh": "记着生日、纪念日和截止日，自动续上，收起条上一眼看到还剩几天",
+            "en": "Keeps track of birthdays, anniversaries and deadlines with automatic repeats and days left on the bar"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/></svg>",
+          "categories": [
+            "productivity",
+            "utilities"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.countdown.0.1.0/countdown-0.1.0-1.png",
+              "sha256": "7ac25014e750925f50bec165f1151b2726f9e0bdeb8965c1f88fb3822f7fe3ec",
+              "size": 112467,
+              "width": 1200,
+              "height": 615
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.countdown.0.1.0/countdown-0.1.0-2.png",
+              "sha256": "bf36fb042cf8a4c22cb677fb6e8ec90c9e5a6bb1a7ac1648199c04be9dbce8ae",
+              "size": 137404,
+              "width": 1200,
+              "height": 615
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/notes",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "blob/v1",
+            "db/v1",
+            "fs/v1",
+            "image/v1",
+            "island.page/v2",
+            "legacy/v1",
+            "timer/v1"
+          ],
+          "betterWith": [
+            {
+              "service": "ai/v1",
+              "zh": "让 AI 给笔记起标题",
+              "en": "Let AI name a note"
+            },
+            {
+              "service": "screenshot.actions/v1",
+              "zh": "截图直接放进今天的笔记",
+              "en": "Put a screenshot into the note of today"
+            },
+            {
+              "service": "sync.data/v1",
+              "zh": "在几台电脑之间同步笔记",
+              "en": "Sync notes between computers"
+            }
+          ],
+          "provides": [
+            "notes/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.notes.0.1.0/notes-0.1.0.fuyu",
+          "sha256": "6f23018d2a12872ab666287e786b9c80958fe88a68e84b36844b82aa17ae3230",
+          "size": 334139,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "每日笔记",
+            "en": "Daily notes"
+          },
+          "summary": {
+            "zh": "每天一篇笔记，也能另写几篇、置顶",
+            "en": "A note for each day, and more you can keep and pin"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M8 13h8\" />\n  <path d=\"M8 17h5\" />\n</svg>",
+          "categories": [
+            "productivity"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.notes.0.1.0/notes-0.1.0-1.png",
+              "sha256": "c9a0f2ee2f583d61a00629c734207d6aef8980bbc86a392e9e2f2d54bd33e7a6",
+              "size": 182264,
+              "width": 1200,
+              "height": 615
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.notes.0.1.0/notes-0.1.0-2.png",
+              "sha256": "af2db0a756da45e0602501b99346d2bb47b902f623d2ce7b129cda8a9b420305",
+              "size": 139273,
+              "width": 1200,
+              "height": 615
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "@fuyu/terminals",
       "publisher": {
         "github": "TixXin",
@@ -1944,6 +2163,275 @@
             "zh": "第一版：点 AI 会话就跳到它所在的终端标签或编辑器窗口。",
             "en": "First version: click an AI session to jump to its terminal tab or editor window."
           }
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/timer",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "timer/v1"
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.timer.0.1.0/timer-0.1.0.fuyu",
+          "sha256": "404a90fc80da9eaa864f236bd7d774929414b23a903b9e3ef1bd8564e3a34490",
+          "size": 161956,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "计时器",
+            "en": "Timer"
+          },
+          "summary": {
+            "zh": "倒计时和秒表，到点一定响",
+            "en": "Countdowns and stopwatches that ring even when the plugin is not running"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/></svg>",
+          "categories": [
+            "productivity"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.timer.0.1.0/timer-0.1.0-1.png",
+              "sha256": "0413c13a036cdecb5233f8a971de2b0ceaa6446e084b076ce22f21762040c69a",
+              "size": 167736,
+              "width": 1200,
+              "height": 615
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/todos",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "db/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "timer/v1",
+            "widget/v2"
+          ],
+          "betterWith": [
+            {
+              "service": "holidays/v1",
+              "zh": "重复的待办能避开节假日",
+              "en": "Let repeating tasks skip holidays"
+            },
+            {
+              "service": "screenshot.actions/v1",
+              "zh": "截图直接建成待办",
+              "en": "Turn a screenshot into a task"
+            },
+            {
+              "service": "sync.data/v1",
+              "zh": "在几台电脑之间同步待办",
+              "en": "Sync tasks between computers"
+            }
+          ],
+          "provides": [
+            "todos/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.todos.0.1.0/todos-0.1.0.fuyu",
+          "sha256": "b6dd01fff9df2cc1df856d85d4cc5e6f20e878eb89beccd9b64e2ec61566f20d",
+          "size": 415251,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "待办",
+            "en": "To-dos"
+          },
+          "summary": {
+            "zh": "今天要做的事，带项目、重复和提醒",
+            "en": "Today's to-dos with projects, repeats and reminders"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/></svg>",
+          "categories": [
+            "productivity"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.todos.0.1.0/todos-0.1.0-1.png",
+              "sha256": "77659706f612ed0328bca67f5af777f8806126efcb527cb8e55fb89405317de1",
+              "size": 143538,
+              "width": 1200,
+              "height": 761
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.todos.0.1.0/todos-0.1.0-2.png",
+              "sha256": "3b257e6287f84c01417d4e1da1f7a82c134ee63a6fd86552da016be15ab36edb",
+              "size": 181638,
+              "width": 1200,
+              "height": 761
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/weather",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "net/v1",
+            "settings.page/v2",
+            "timer/v1",
+            "widget/v2"
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.weather.0.1.0/weather-0.1.0.fuyu",
+          "sha256": "58bf17410d8477ee9bbd8422d0a2ca922d3e9ecf91b0a4d48069403c0ad3eb21",
+          "size": 263511,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "天气",
+            "en": "Weather"
+          },
+          "summary": {
+            "zh": "在岛上看现在的天气和未来几天的预报，快下雨时提醒你带伞",
+            "en": "Current weather and the next few days' forecast on the island, with a heads-up before it rains"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"M20 12h2\"/><path d=\"m19.07 4.93-1.41 1.41\"/><path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\"/></svg>",
+          "categories": [
+            "information"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.weather.0.1.0/weather-0.1.0-1.png",
+              "sha256": "10b74044ba9262fa32102c4af7a0e531066de54a3a0bba9ac5b2344c22e7efca",
+              "size": 197877,
+              "width": 1200,
+              "height": 556
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "@fuyu/world-clock",
+      "publisher": {
+        "github": "TixXin",
+        "official": true
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "fs/v1",
+            "island.collapsed/v2",
+            "island.hover/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "settings.page/v2",
+            "timer/v1",
+            "widget/v2"
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.world-clock.0.1.0/world-clock-0.1.0.fuyu",
+          "sha256": "af73332fa219d107cbb56dd237e5cb8942d6ed5f701d5572a1cfd5ba520ce658",
+          "size": 235335,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:32:27.492Z",
+          "urgent": false,
+          "title": {
+            "zh": "世界时钟",
+            "en": "World clock"
+          },
+          "summary": {
+            "zh": "同时看几个城市的时间和时差，收起条也能放本机或关注城市时钟",
+            "en": "See the time and offset in several cities at once, with local or starred city clock on the collapsed bar"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 11.23A9 9 0 1 0 11.23 20\"/><path d=\"M11 2a13 13 0 0 0 0 18\"/><path d=\"M11 2a13 13 0 0 1 3.58 8\"/><path d=\"M2 11h12\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/><path d=\"M17 15v2.2l1.4.9\"/></svg>",
+          "categories": [
+            "productivity"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "第一次上架。",
+            "en": "First release."
+          },
+          "pictures": [
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.world-clock.0.1.0/world-clock-0.1.0-1.png",
+              "sha256": "09bf1ee0f916374f71ceda0f67b56f24cf176e43c77f54a64048e57c5de5f9a6",
+              "size": 144026,
+              "width": 1200,
+              "height": 615
+            },
+            {
+              "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.world-clock.0.1.0/world-clock-0.1.0-2.png",
+              "sha256": "275f51a0a246f33b2dade230a9c8049a6c1adf87df58b4b512ffdb99414ea8ad",
+              "size": 137021,
+              "width": 1200,
+              "height": 615
+            }
+          ]
         }
       ]
     }
