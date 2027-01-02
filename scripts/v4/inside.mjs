@@ -39,7 +39,7 @@ if (phase === "fetch" && runtime === "rust") {
   run("cargo", ["fetch", ...(process.env.FUYU_OFFICIAL ? ["--locked"] : []), "--manifest-path", path.join(plugin, "Cargo.toml")]);
 } else if (phase === "fetch") {
   run("npm", ["ci", "--prefix", plugin, "--ignore-scripts", "--no-audit", "--no-fund", "--registry=https://registry.npmjs.org/"]);
-  const installed = path.join(plugin, "node_modules", "@fuyu", "plugin");
+  const installed = path.join(plugin, "node_modules", "@fuyu-app", "plugin");
   rmSync(installed, { recursive: true, force: true });
   cpSync(path.join(sdk, "sdk", "node"), installed, { recursive: true });
 } else if (phase === "build") {
