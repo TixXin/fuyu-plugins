@@ -113,7 +113,7 @@ export function compareSubmissions(before, after, { maintainer = false } = {}) {
   const errors = [];
   const notes = [];
   if (!after) {
-    if (maintainer) notes.push("The submission is removed; revoke the plugin in revoked.v4.json if it is harmful.");
+    if (maintainer) notes.push("The submission is removed, so the plugin leaves the market; those who installed it keep it. Revoke it in revoked.v4.json if it is harmful.");
     else errors.push("only maintainers may remove a plugin (open an issue).");
     return { errors, notes, added: [] };
   }

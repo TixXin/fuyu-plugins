@@ -8,7 +8,7 @@ import { fetchCommit, lockfilePlan } from "../v3/lib/source.mjs";
 import { ROOT, toolsDir, toolsPin } from "./lib/tools.mjs";
 
 const IMAGE = "fuyu-market-v4";
-const SDK = "@fuyu/plugin";
+const SDK = "@fuyu-app/plugin";
 const MINUTES = 30;
 
 function docker(args, what) {

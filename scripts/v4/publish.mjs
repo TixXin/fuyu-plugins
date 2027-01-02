@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { plainFiles } from "./build.mjs";
-import { INDEX_FILE, REVOKED_FILE, compareVersions, ownerOf } from "./lib/submission.mjs";
+import { INDEX_FILE, REVOKED_FILE, compareVersions, fileFor, ownerOf } from "./lib/submission.mjs";
 import { ROOT, loadTool } from "./lib/tools.mjs";
 
 export const KEY_ENV = "FUYU_INDEX_V3_SIGNING_KEY";
@@ -82,6 +82,8 @@ export async function assemble({ plan, builds, old, revoked, indexKey, repo, out
   return { index: indexAfter(old, { now, revokedSerial: revoked.serial, plugins }), packages, failed };
 }
 
+export const stillSubmitted = (root, plugins) => plugins.filter((plugin) => existsSync(path.join(root, fileFor(plugin.id))));
+
 export async function signAll({ root = ROOT, plan, builds, out, repo, ephemeral = false, now = Date.now() }) {
   const { signText, verifyText, publicKeyOf } = await tools();
   const oldFile = path.join(root, INDEX_FILE);
@@ -101,7 +103,8 @@ export async function signAll({ root = ROOT, plan, builds, out, repo, ephemeral 
   if (!indexKey?.trim()) throw new Error(`${KEY_ENV} is not set.`);
   const keys = ephemeral ? [publicKeyOf(indexKey)] : trust.index;
   mkdirSync(out, { recursive: true });
-  const made = await assemble({ plan, builds, old, revoked, indexKey, repo, out, now });
+  const kept = { ...old, plugins: stillSubmitted(root, old.plugins) };
+  const made = await assemble({ plan, builds, old: kept, revoked, indexKey, repo, out, now });
   const text = `${JSON.stringify(made.index, null, 2)}\n`;
   const signature = signText(text, indexKey);
   if (!verifyText(text, signature, keys)) throw new Error("the signing key is not one the islands trust.");

@@ -5,12 +5,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { fetchCommit } from "../v3/lib/source.mjs";
+import { risksOf } from "./lib/risks.mjs";
 import { INDEX_FILE } from "./lib/submission.mjs";
 import { ROOT, loadTool } from "./lib/tools.mjs";
 import { signAll } from "./publish.mjs";
 
 export const MARKER = "<!-- fuyu-market-v4-report -->";
 const MOST_FILES = 60;
+const MOST_RISKS = 40;
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const plain = (value) => String(value).replace(/[`|<>\r\n]/g, " ").slice(0, 300);
@@ -41,6 +43,35 @@ function manifestLines(entry, manifest, listed) {
   return lines;
 }
 
+const some = (items) => `${items.slice(0, MOST_RISKS).map((item) => `\`${plain(item)}\``).join(", ")}${items.length > MOST_RISKS ? ` … ${items.length - MOST_RISKS} more` : ""}`;
+
+async function reviewTools() {
+  const review = "packages/plugin-review/src";
+  const { scanCode, diffLockfiles, parsePackageLock, executableKind } = await loadTool(`${review}/index.mjs`);
+  const { SENSITIVE_LABELS } = await loadTool(`${review}/rules.mjs`);
+  return { scanCode, diffLockfiles, parsePackageLock, executableKind, labels: SENSITIVE_LABELS };
+}
+
+function byScope(items) {
+  const scopes = Map.groupBy(items, ({ name }) => (name.startsWith("@") ? name.split("/")[0] : name));
+  return [...scopes].flatMap(([scope, group]) => (group.length > 3 ? [`${scope}/* (${group.length})`] : group.map(({ name, versions }) => `${name} ${versions.join(" ")}`)));
+}
+
+export function riskLines(risks, labels = {}) {
+  const lines = [];
+  const say = (title, items) => items.length > 0 && lines.push(`- ${title}: ${some(items)}`);
+  say("新增的依赖 / new dependencies", byScope(risks.added));
+  say("换了版本的依赖 / dependencies with another version", risks.changed.map(({ name, from, to }) => `${name} ${from.join(" ")} → ${to.join(" ")}`));
+  say("⚠️ 版本没变但内容变了的依赖 / same version, other content", risks.tampered.map(({ name, version }) => `${name} ${version}`));
+  say("⚠️ 不是从 crates.io 来的依赖 / dependencies from outside crates.io", risks.elsewhere);
+  say("⚠️ 带安装脚本的依赖，市场不跑 / dependencies with install scripts, which the market does not run", risks.installScripts.map(({ name, version }) => `${name} ${version}`));
+  say("新出现的网址 / new addresses", risks.hosts);
+  say("⚠️ 敏感调用 / sensitive calls", risks.calls.map(({ file, kind, lines: at }) => `${labels[kind] ?? kind} ${file}:${at.join(",")}`));
+  say("⚠️ 像混淆的代码 / code that looks obfuscated", risks.odd.map(({ file, kind, lines: at }) => `${kind} ${file}:${at.join(",")}`));
+  if (lines.length === 0) lines.push("- 没有新增的依赖、网址和敏感调用 / no new dependencies, addresses or sensitive calls");
+  return lines;
+}
+
 async function buildSection(entry, builds, listed, work) {
   const lines = [`### ${plain(entry.name)} ${plain(entry.version)}`, "", `${entry.repository}/tree/${entry.commit}`, ""];
   const dir = path.join(builds, `v4-build-${entry.id}`, entry.id);
@@ -51,18 +82,27 @@ async function buildSection(entry, builds, listed, work) {
   } else {
     lines.push(`**构建没过 / build failed**: ${plain(status.error)}`);
   }
+  let refused = [];
   try {
     const changes = sourceChanges(entry, path.join(work, entry.id));
     const runsAtBuild = changes.filter(({ file }) => /(^|\/)(build\.rs|\.cargo\/|rust-toolchain)/.test(file));
     if (runsAtBuild.length > 0) lines.push(`- ⚠️ 编译时会执行 / runs while building: ${runsAtBuild.map(({ file }) => `\`${plain(file)}\``).join(", ")}`);
+    if (!entry.official) {
+      const tools = await reviewTools();
+      const risks = risksOf(path.join(work, entry.id, "old"), path.join(work, entry.id, "new"), tools);
+      lines.push(...riskLines(risks, tools.labels));
+      refused = risks.refused;
+      lines.push(...refused.map((reason) => `- ❌ 不收 / refused: ${plain(reason)}`));
+    }
     lines.push("", `<details><summary>源码改动 / source changes (${changes.length})${entry.previous ? ` since ${plain(entry.previous.version)}` : ""}</summary>`, "");
     lines.push(...changes.slice(0, MOST_FILES).map(({ file, added, removed }) => `- \`${plain(file)}\` +${added} −${removed}`));
     if (changes.length > MOST_FILES) lines.push(`- … ${changes.length - MOST_FILES} more`);
     lines.push("", "</details>");
   } catch (error) {
     lines.push(`- 源码对比失败 / source comparison failed: ${plain(error.message)}`);
+    if (!entry.official) refused = ["the source could not be compared."];
   }
-  return { ok: status.ok, lines };
+  return { ok: status.ok && refused.length === 0, lines };
 }
 
 export async function report({ root = ROOT, plan, builds, out, repo }) {
