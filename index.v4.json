@@ -1,8 +1,8 @@
 {
   "format": 4,
-  "serial": 12,
-  "generatedAt": "2027-01-02T16:01:40.814Z",
-  "expires": "2027-01-09T16:01:40.814Z",
+  "serial": 13,
+  "generatedAt": "2027-01-02T16:23:44.592Z",
+  "expires": "2027-01-09T16:23:44.592Z",
   "revokedSerial": 1,
   "plugins": [
     {
@@ -12,6 +12,52 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.4",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "betterWith": [
+            {
+              "service": "ai/v1",
+              "zh": "自动放过低风险的命令，少问你几次",
+              "en": "Let low-risk commands pass so that it asks less"
+            }
+          ],
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-antigravity.0.1.4/agent-antigravity-0.1.4.fuyu",
+          "sha256": "a2299678d99312bb5f7b0e956707d08f1ffc994f8db6882d4f20d6fe39385220",
+          "size": 383403,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:23:44.592Z",
+          "urgent": false,
+          "title": {
+            "zh": "Antigravity",
+            "en": "Antigravity"
+          },
+          "summary": {
+            "zh": "在岛上看 Antigravity 会话状态，审批命令、接听提问",
+            "en": "See Antigravity sessions on the island, approve commands and catch questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3L4 20h3.5l1.8-4h5.4l1.8 4H20L12 3z\"/>\n  <path d=\"M10.4 13L12 9.2 13.6 13\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "会话中途被关掉后不再一直显示「工作中」；计时从这一轮开始算起。",
+            "en": "A session that was cut off no longer shows as working forever, and its time counts from the start of the turn."
+          }
+        },
         {
           "version": "0.1.3",
           "runtime": "rust",
@@ -192,6 +238,44 @@
       },
       "versions": [
         {
+          "version": "0.1.3",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-claude.0.1.3/agent-claude-0.1.3.fuyu",
+          "sha256": "f67730e4f59eab4e1c2c178156b4a43654ff98d5eca2f818dbc345b4a7f42ae6",
+          "size": 366095,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:23:44.592Z",
+          "urgent": false,
+          "title": {
+            "zh": "Claude Code",
+            "en": "Claude Code"
+          },
+          "summary": {
+            "zh": "在岛上看 Claude Code 的会话、答它的审批和提问",
+            "en": "See Claude Code sessions on the island and answer its approvals and questions"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M7 10l3 2.5L7 15\"/>\n  <path d=\"M13 15h4\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "会话干活途中，速度和上下文会跟着更新。",
+            "en": "Speed and context now update while a session works."
+          }
+        },
+        {
           "version": "0.1.2",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -314,6 +398,44 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.3",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "fs/v1",
+            "legacy/v1",
+            "relay/v1",
+            "timer/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-codex.0.1.3/agent-codex-0.1.3.fuyu",
+          "sha256": "32e8b0e612bb2a58de7019742454fc3cd89d79c9f7d35d6ea162eee65eea4bd6",
+          "size": 353973,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:23:44.592Z",
+          "urgent": false,
+          "title": {
+            "zh": "Codex",
+            "en": "Codex"
+          },
+          "summary": {
+            "zh": "在岛上看 Codex 的会话、答它的审批",
+            "en": "See Codex sessions on the island and answer its approvals"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>\n  <path d=\"M9.5 9L7 12l2.5 3\"/>\n  <path d=\"M14.5 9l2.5 3-2.5 3\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "会话干活途中，速度和上下文会跟着更新。",
+            "en": "Speed and context now update while a session works."
+          }
+        },
         {
           "version": "0.1.2",
           "runtime": "rust",
@@ -1087,6 +1209,50 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "audio/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "timer/v1",
+            "windows/v1"
+          ],
+          "partOf": "@fuyu/agents",
+          "provides": [],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agent-notices.0.1.1/agent-notices-0.1.1.fuyu",
+          "sha256": "d015f66153d1fdb90103da666076a6b7cc4f8e35d2e00021834622147aecba1e",
+          "size": 354593,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:23:44.592Z",
+          "urgent": false,
+          "title": {
+            "zh": "会话提醒",
+            "en": "Agent notices"
+          },
+          "summary": {
+            "zh": "AI 会话做完、出错或等你确认和回答时，在岛上弹提醒、出声，也能回看刚收起的提醒",
+            "en": "Banners, sounds and a recent list when an AI session finishes, fails or waits for your approval or answer"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/></svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "「最近提醒」不再过一会儿就清空，插件闲置、更新和浮屿重启后都还在。",
+            "en": "Recent notices no longer vanish after a while; they stay through idling, updates and restarts of Fuyu."
+          }
+        },
+        {
           "version": "0.1.0",
           "runtime": "rust",
           "repository": "https://github.com/TixXin/fuyu",
@@ -1379,6 +1545,74 @@
         "official": true
       },
       "versions": [
+        {
+          "version": "0.1.4",
+          "runtime": "rust",
+          "repository": "https://github.com/TixXin/fuyu",
+          "commit": "97d1e1bba5affed43048ae080c1f2a0edd839164",
+          "needs": [
+            "clipboard/v1",
+            "commands/v1",
+            "fs/v1",
+            "island.banner/v2",
+            "island.collapsed/v2",
+            "island.page/v2",
+            "island/v1",
+            "legacy/v1",
+            "process/v1",
+            "relay/v1",
+            "settings.page/v2",
+            "shell-integration/v1",
+            "widget/v2",
+            "windows/v1"
+          ],
+          "parts": [
+            "@fuyu/agent-notices",
+            "@fuyu/agent-history",
+            "@fuyu/terminals",
+            "@fuyu/agent-claude",
+            "@fuyu/agent-codex",
+            "@fuyu/agent-antigravity",
+            "@fuyu/agent-copilot",
+            "@fuyu/agent-cursor",
+            "@fuyu/agent-droid",
+            "@fuyu/agent-grok",
+            "@fuyu/agent-kimi",
+            "@fuyu/agent-opencode",
+            "@fuyu/agent-qoder"
+          ],
+          "provides": [
+            "agents.approvals/v1",
+            "agents.control/v1",
+            "agents.harness/v1",
+            "agents.transcript/v1",
+            "agents/v1"
+          ],
+          "systems": [],
+          "url": "https://github.com/TixXin/fuyu-plugins/releases/download/v4.fuyu.agents.0.1.4/agents-0.1.4.fuyu",
+          "sha256": "d3538f027610d16b449543423d9b2efe4403ed503101f5e38cd366962e75c4e3",
+          "size": 447589,
+          "changesData": false,
+          "publishedAt": "2027-01-02T16:23:44.592Z",
+          "urgent": false,
+          "title": {
+            "zh": "AI 会话",
+            "en": "AI sessions"
+          },
+          "summary": {
+            "zh": "各家 AI 代理的会话、审批和提问都在这里，点一下跳回它的窗口",
+            "en": "The sessions, approvals and questions of every AI agent in one place, one click back to each"
+          },
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"4\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <rect x=\"4\" y=\"14\" width=\"16\" height=\"6\" rx=\"3\"/>\n  <path d=\"M8 7h.01\"/>\n  <path d=\"M8 17h.01\"/>\n</svg>",
+          "categories": [
+            "ai"
+          ],
+          "license": "AGPL-3.0-only",
+          "notes": {
+            "zh": "按状态排序时，已完成的会话不再插到还在工作的前面。",
+            "en": "Sorted by status, finished sessions no longer appear above ones still working."
+          }
+        },
         {
           "version": "0.1.3",
           "runtime": "rust",
